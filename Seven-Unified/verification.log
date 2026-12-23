@@ -1,0 +1,776 @@
+Lean (version 4.29.0, x86_64-unknown-linux-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
+Mathlib v4.29.0 | 8a178386ffc0f5fef0b77738bb5449d50efeea95
+Local dependency mapping, empty Lake project build directory.
+
+=== Lake build Seven.Unified ===
+✔ [2330/2410] Built Seven.Imports (4.1s)
+✔ [2331/2410] Built Seven.Octants (5.7s)
+✔ [2332/2410] Built Seven.Triangles (6.9s)
+✔ [2333/2410] Built Seven.Bounds (5.3s)
+✔ [2334/2410] Built Seven.Tiling (7.6s)
+✔ [2335/2410] Built Seven.Sphere (8.8s)
+✔ [2336/2410] Built Seven.Pattern (28s)
+✔ [2337/2410] Built Seven.Overlap (9.8s)
+✔ [2338/2410] Built Seven.Matching (9.6s)
+✔ [2339/2410] Built Seven.Contact (8.1s)
+✔ [2340/2410] Built Seven.Polar (6.9s)
+✔ [2341/2410] Built Seven.Singleton (8.8s)
+✔ [2342/2410] Built Seven.Opposite (4.0s)
+✔ [2343/2410] Built Seven.Strict (9.1s)
+✔ [2344/2410] Built Seven.Grid (8.3s)
+✔ [2345/2410] Built Seven.Parity (5.1s)
+✔ [2346/2410] Built Seven.Arcs (6.3s)
+✔ [2347/2410] Built Seven.Trace (9.9s)
+✔ [2348/2410] Built Seven.NoCross (11s)
+✔ [2349/2410] Built Seven.Det (17s)
+✔ [2350/2410] Built Seven.Meridian (14s)
+✔ [2351/2410] Built Seven.Cross (7.2s)
+✔ [2352/2410] Built Seven.Link (6.7s)
+✔ [2353/2410] Built Seven.FinalCases (6.4s)
+✔ [2354/2410] Built Seven.Longitude (8.0s)
+✔ [2355/2410] Built Seven.Axis (5.8s)
+✔ [2356/2410] Built Seven.General (8.3s)
+✔ [2357/2410] Built Seven.Types (5.4s)
+✔ [2358/2410] Built Seven.Rows (14s)
+✔ [2359/2410] Built Seven.Reduction (4.0s)
+✔ [2360/2410] Built Seven.Slice (5.7s)
+✔ [2361/2410] Built Seven.Safe (8.8s)
+✔ [2362/2410] Built Seven.Compass (11s)
+✔ [2363/2410] Built Seven.Choose (14s)
+✔ [2364/2410] Built Seven.Nonplanar (14s)
+✔ [2365/2410] Built Seven.Corner (15s)
+✔ [2366/2410] Built Seven.Direction (8.4s)
+✔ [2367/2410] Built Seven.Cut (4.7s)
+✔ [2368/2410] Built Seven.Poles (5.6s)
+✔ [2369/2410] Built Seven.Centers (5.3s)
+✔ [2370/2410] Built Seven.Short (4.4s)
+✔ [2371/2410] Built Seven.Strand (5.5s)
+✔ [2372/2410] Built Seven.Reach (5.4s)
+✔ [2373/2410] Built Seven.Obstruction (2.7s)
+✔ [2374/2410] Built Seven.Bands (6.1s)
+✔ [2375/2410] Built Seven.Bar (5.6s)
+✔ [2376/2410] Built Seven.Spacing (5.2s)
+✔ [2377/2410] Built Seven.Index (4.1s)
+✔ [2378/2410] Built Seven.Base (2.9s)
+✔ [2379/2410] Built Seven.Bank (4.6s)
+✔ [2380/2410] Built Seven.Labels (4.6s)
+✔ [2381/2410] Built Seven.Charts (2.8s)
+✔ [2382/2410] Built Seven (3.5s)
+✔ [2383/2410] Built Seven.Three (3.2s)
+✔ [2384/2410] Built Seven.Corners (3.7s)
+✔ [2385/2410] Built Seven.Circle (4.1s)
+✔ [2386/2410] Built Seven.Tilt (3.0s)
+✔ [2387/2410] Built Seven.Spin (4.1s)
+✔ [2388/2410] Built Seven.Slide (5.0s)
+✔ [2389/2410] Built Seven.Cap (5.1s)
+✔ [2390/2410] Built Seven.Assemble (4.2s)
+✔ [2391/2410] Built Seven.Finish (3.4s)
+✔ [2392/2410] Built Seven.Freedom (4.6s)
+✔ [2393/2410] Built Seven.Switch (6.4s)
+✔ [2394/2410] Built Seven.Criterion (4.2s)
+✔ [2395/2410] Built Seven.Example (5.1s)
+✔ [2396/2410] Built Seven.Surface (3.6s)
+✔ [2397/2410] Built Seven.Eight (3.1s)
+✔ [2398/2410] Built Seven.Rotations (3.9s)
+✔ [2399/2410] Built Seven.Review8 (5.8s)
+✔ [2400/2410] Built Seven.Timetable (6.5s)
+✔ [2401/2410] Built Seven.Stages (4.2s)
+✔ [2402/2410] Built Seven.Motion (3.2s)
+✔ [2403/2410] Built Seven.Complete (3.9s)
+✔ [2404/2410] Built Seven.Orbit (4.4s)
+✔ [2405/2410] Built Seven.MotionAudit (7.0s)
+✔ [2406/2410] Built Seven.OctaOrbit (6.7s)
+✔ [2407/2410] Built Seven.SameTurn (4.5s)
+✔ [2408/2410] Built Seven.Moduli (3.0s)
+✔ [2409/2410] Built Seven.Relative (4.6s)
+✔ [2410/2410] Built Seven.Unified (2.6s)
+Build completed successfully (2410 jobs).
+
+=== Check.lean ===
+Seven.Eight.unified_result :
+  Seven.MainTheorem ∧
+    Seven.Eight.SectionEight ∧
+      Seven.Eight.IndependentNorth ∧
+        Seven.Eight.Reorientation ∧
+          Seven.Eight.SouthVertex ∧
+            Seven.Eight.AxisLimit ∧
+              Seven.Eight.ExactExample ∧
+                Seven.Eight.AllParameters ∧
+                  Seven.Eight.AllMotions ∧
+                    Seven.Eight.FixedLabels ∧
+                      Seven.Eight.UniqueRotations ∧
+                        Seven.Eight.ExactStarts ∧
+                          Seven.Eight.EveryTurn ∧ Seven.Eight.AllSynchronized ∧ PathConnectedSpace Seven.Eight.Moduli
+'Seven.Eight.unified_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.Eight.moduli_path_connected : PathConnectedSpace Seven.Eight.Moduli
+'Seven.Eight.moduli_path_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.Eight.shared_turn {p : Seven.V} {G : ℝ → Seven.N → Seven.Frame} {R : ℝ → Seven.N → ↥Seven.Eight.SO3}
+  {l : Seven.Four} (d : Continuous fun t => Seven.Eight.pts (G t)) (k : Seven.Eight.Clock G p l)
+  (h : Seven.Eight.Rotates G l R) : Seven.Eight.SharedTurn G p l R
+'Seven.Eight.shared_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.Eight.synchronized_iff (X : Seven.Eight.Points) (q : Seven.S) (l : Seven.Four) :
+  Seven.Eight.Synchronized X q l ↔ Seven.Eight.Timed X q l
+'Seven.Eight.synchronized_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Seven.Eight.Optimal : Type :=
+{ X // Seven.Arrangement X (sSup Seven.Angles) }
+def Seven.Eight.Congruent : Seven.Eight.Points → Seven.Eight.Points → Prop :=
+fun X Y => ∃ U σ τ, ∀ (n : Seven.N) (j : Seven.I), (↑U).mulVec (X n j).ofLp = (Y (σ n) ((τ n) j)).ofLp
+def Seven.Eight.orbitSetoid : Setoid Seven.Eight.Optimal :=
+{ r := fun x y => Seven.Eight.Congruent ↑x ↑y, iseqv := Seven.Eight.orbitSetoid._proof_1 }
+@[reducible] def Seven.Eight.Moduli : Type :=
+Quotient Seven.Eight.orbitSetoid
+def Seven.Eight.orbit : Seven.Eight.Optimal → Seven.Eight.Moduli :=
+fun X => ⟦X⟧
+def Seven.Eight.FixedLabels : Prop :=
+∀ (A : Seven.Eight.Track) (x : ℝ → Seven.V),
+  Seven.Eight.Tracks A →
+    Continuous x →
+      (∀ t ∈ Seven.Eight.UnitTime, Seven.Vertex (A t) (x t)) → ∃ j, ∀ t ∈ Seven.Eight.UnitTime, (A t) j = x t
+def Seven.Eight.UniqueRotations : Prop :=
+∀ (G : ℝ → Seven.N → Seven.Frame) (l : Seven.Four) (R S : ℝ → Seven.N → ↥Seven.Eight.SO3),
+  Seven.Eight.Rotates G l R → Seven.Eight.Rotates G l S → R = S
+def Seven.Eight.ExactStarts : Prop :=
+∀ (p : Seven.V) (v : ℝ → Seven.V) (A B C : Seven.Eight.Track),
+  Seven.Eight.OrderedRun p v A B C →
+    ∃ s a b,
+      0 ≤ a ∧
+        0 ≤ b ∧
+          a + b ≤ 1 ∧
+            ∀ r ∈ Seven.Eight.UnitTime,
+              Seven.Eight.Wheel (A (r / 2)) p v s ∧
+                Seven.Eight.Wheel (B (r / 2)) p v (s + 1 + (1 - r) * a) ∧
+                  Seven.Eight.Wheel (C (r / 2)) p v (s + 2 + (1 - r) * (a + b)) ∧
+                    Seven.Eight.Wheel (A ((1 + r) / 2)) p v ((1 - r) * s) ∧
+                      Seven.Eight.Wheel (B ((1 + r) / 2)) p v ((1 - r) * s + 1) ∧
+                        Seven.Eight.Wheel (C ((1 + r) / 2)) p v ((1 - r) * s + 2)
+def Seven.Eight.EveryTurn : Prop :=
+∀ (G : ℝ → Seven.N → Seven.Frame) (p : Seven.V) (l : Seven.Four) (R : ℝ → Seven.N → ↥Seven.Eight.SO3),
+  (Continuous fun t => Seven.Eight.pts (G t)) →
+    Seven.Eight.Clock G p l → Seven.Eight.Rotates G l R → Seven.Eight.SharedTurn G p l R
+def Seven.Eight.turnStart : (Seven.N → Seven.Frame) → Seven.V → Seven.Four → ℝ :=
+fun F p l => if ∀ n ∉ Set.range ⇑l, Seven.Vertex (F n) (-p) then 1 / 2 else 3 / 4
+def Seven.Eight.SharedTurn : (ℝ → Seven.N → Seven.Frame) →
+  Seven.V → Seven.Four → (ℝ → Seven.N → ↥Seven.Eight.SO3) → Prop :=
+fun G p l R =>
+  have a := Seven.Eight.turnStart (G 0) p l;
+  ∀ t ∈ Set.Icc a 1,
+    ∀ (n m : Seven.N),
+      n ∉ Set.range ⇑l → m ∉ Set.range ⇑l → ↑(R t n) * (↑(R a n)).transpose = ↑(R t m) * (↑(R a m)).transpose
+def Seven.Eight.Synchronized : Seven.Eight.Points → Seven.S → Seven.Four → Prop :=
+fun X q l =>
+  ∃ G R,
+    Seven.Eight.pts (G 0) = X ∧
+      (Continuous fun t => Seven.Eight.pts (G t)) ∧
+        (∀ (t : ℝ) (o : Fin 4), Seven.Eight.pts (G t) (l o) = X (l o)) ∧
+          (∀ t ∈ Seven.Eight.UnitTime,
+              Seven.Arrangement (Seven.Eight.pts (G t)) (sSup Seven.Angles) ∧
+                Seven.Eight.Full (Seven.Eight.pts (G t)) q l ∧ Seven.Eight.Opposite (Seven.Eight.pts (G t)) q l) ∧
+            Seven.Eight.Deleted (G 1) ∧
+              Seven.Eight.Clock G (↑q) l ∧ Seven.Eight.Rotates G l R ∧ Seven.Eight.SharedTurn G (↑q) l R
+def Seven.Eight.AllSynchronized : Prop :=
+∀ (X : Seven.Eight.Points),
+  Seven.Arrangement X (sSup Seven.Angles) →
+    ∀ (q : Seven.S) (l : Seven.Four), Seven.Eight.Full X q l → Seven.Eight.Synchronized X q l
+
+=== Audit.lean ===
+def Seven.MainTheorem : Prop :=
+sSup Seven.Angles = Real.pi / 2 ∧
+  Real.pi / 2 ∈ Seven.Angles ∧
+    ∀ (v : Seven.N → Seven.I → Seven.V), Seven.Arrangement v (sSup Seven.Angles) → Seven.SphericalTiles v
+def Seven.Angles : Set ℝ :=
+{θ | ∃ v, Seven.Arrangement v θ}
+def Seven.tangent : Seven.V → Seven.V → Seven.V :=
+fun x y => y - inner ℝ x y • x
+def Seven.Triangle : (Seven.I → Seven.V) → Set Seven.S :=
+fun v => Subtype.val ⁻¹' Seven.Hull v
+def Seven.Hull : (Seven.I → Seven.V) → Set Seven.V :=
+fun v => {x | ∃ w, (∀ (i : Seven.I), 0 ≤ w i) ∧ ∑ i, w i • v i = x}
+@[reducible] def Seven.Four : Type :=
+Fin 4 ↪ Seven.N
+@[reducible] def Seven.S : Type :=
+{ x // ‖x‖ = 1 }
+@[reducible] def Seven.V : Type :=
+EuclideanSpace ℝ Seven.I
+@[reducible] def Seven.I : Type :=
+Fin 3
+@[reducible] def Seven.N : Type :=
+Fin 7
+theorem Seven.hass_schlafly_5_12 : Seven.MainTheorem :=
+Seven.main_of_charts Seven.chart_realization
+def Seven.Arrangement : (Seven.N → Seven.I → Seven.V) → ℝ → Prop :=
+fun v θ =>
+  (∀ (i : Seven.N), LinearIndependent ℝ (v i)) ∧
+    (∀ (i : Seven.N) (j : Seven.I), ‖v i j‖ = 1) ∧
+      (∃ d, ∀ (i : Seven.N) (j k : Seven.I), j ≠ k → InnerProductGeometry.angle (v i j) (v i k) = d) ∧
+        (∀ ⦃i j : Seven.N⦄, i ≠ j → Disjoint (interior (Seven.Triangle (v i))) (interior (Seven.Triangle (v j)))) ∧
+          ∀ (i : Seven.N) (j k l : Seven.I),
+            j ≠ k →
+              j ≠ l →
+                k ≠ l → InnerProductGeometry.angle (Seven.tangent (v i j) (v i k)) (Seven.tangent (v i j) (v i l)) = θ
+def Seven.SphericalTiles : (Seven.N → Seven.I → Seven.V) → Prop :=
+fun t =>
+  ∃ p s,
+    (∀ (i : Fin 4), ∃ k, t (s i) k = ↑p) ∧
+      (∀ (y : Seven.S), 0 ≤ inner ℝ ↑p ↑y ↔ ∃ i, y ∈ Seven.Triangle (t (s i))) ∧
+        ∀ j ∉ Set.range ⇑s, ∀ y ∈ Seven.Triangle (t j), inner ℝ ↑p ↑y ≤ 0
+def Seven.GridObstruction : Prop :=
+∀ (r s : Seven.I → Seven.Frame), ¬Seven.Grid r s
+structure Seven.Grid (r s : Seven.I → Seven.Frame) : Prop
+number of parameters: 2
+fields:
+  Seven.Grid.red : ∀ ⦃i j : Seven.I⦄, i ≠ j → Disjoint (Seven.Strict (r i)) (Seven.Strict (r j))
+  Seven.Grid.blue : ∀ ⦃i j : Seven.I⦄, i ≠ j → Disjoint (Seven.Strict (s i)) (Seven.Strict (s j))
+  Seven.Grid.meet : ∀ (i j : Seven.I), ∃ x, x ≠ 0 ∧ x ∈ Seven.Closed (r i) ∧ x ∈ Seven.Closed (s j)
+  Seven.Grid.ordinary : ∀ (i j : Seven.I), ¬Seven.Special (r i) (s j)
+  Seven.Grid.single : ∀ (i j k l : Seven.I) (x : Seven.V),
+      Seven.PointOnly (r i) (s j) x → Seven.PointOnly (r k) (s l) x → i = k ∨ j = l
+constructor:
+  Seven.Grid.mk {r s : Seven.I → Seven.Frame}
+    (red : ∀ ⦃i j : Seven.I⦄, i ≠ j → Disjoint (Seven.Strict (r i)) (Seven.Strict (r j)))
+    (blue : ∀ ⦃i j : Seven.I⦄, i ≠ j → Disjoint (Seven.Strict (s i)) (Seven.Strict (s j)))
+    (meet : ∀ (i j : Seven.I), ∃ x, x ≠ 0 ∧ x ∈ Seven.Closed (r i) ∧ x ∈ Seven.Closed (s j))
+    (ordinary : ∀ (i j : Seven.I), ¬Seven.Special (r i) (s j))
+    (single :
+      ∀ (i j k l : Seven.I) (x : Seven.V),
+        Seven.PointOnly (r i) (s j) x → Seven.PointOnly (r k) (s l) x → i = k ∨ j = l) :
+    Seven.Grid r s
+def Seven.ChartRealization : Prop :=
+∀ (F : Seven.N → Seven.Frame) (p : Seven.V),
+  Seven.Packing F →
+    ‖p‖ = 1 →
+      Seven.Typed F p →
+        2 ≤ (Seven.poles F p).card →
+          1 ≤ (Seven.poles F (-p)).card →
+            (Seven.poles F (-p)).card ≤ (Seven.poles F p).card →
+              (Seven.poles F p).card ≤ 3 →
+                Seven.Layout F (Seven.poles F p).card (Seven.poles F (-p)).card (Seven.north F p).card
+                  (Seven.south F p).card (Seven.crossers F p).card
+def Seven.Layout : (Seven.N → Seven.Frame) → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun F a b u d x =>
+  match x with
+  | 0 => Nonempty (Seven.Uncut.Chart a b u d)
+  | t.succ => Nonempty (Seven.Crossing.Chart F a b u d t)
+Seven.lower_bound : Real.pi / 2 ∈ Seven.Angles
+Seven.Polar.strict_endpoints {p : Seven.V} {a b : Seven.Frame} (d : Seven.Polar.D a p) (e : Seven.Polar.D b p)
+  (hu : ‖p‖ = 1) (h : Disjoint (Seven.Strict a) (Seven.Strict b)) :
+  (inner ℝ (Seven.Polar.L a p) (Seven.Polar.L b p) < 0 ∨ inner ℝ (Seven.Polar.R a p) (Seven.Polar.R b p) < 0) ∧
+    (inner ℝ (Seven.Polar.L a p) (Seven.Polar.R b p) < 0 ∨ inner ℝ (Seven.Polar.R a p) (Seven.Polar.L b p) < 0)
+Seven.first_of_grid (g : Seven.GridObstruction) : sSup Seven.Angles = Real.pi / 2
+Seven.no_grid : Seven.GridObstruction
+Seven.optimal_angle : sSup Seven.Angles = Real.pi / 2
+Seven.chart_realization : Seven.ChartRealization
+Seven.optimal_structure (v : Seven.N → Seven.I → Seven.V) (h : Seven.Arrangement v (Real.pi / 2)) :
+  Seven.SphericalTiles v
+Seven.hass_schlafly_5_12 : Seven.MainTheorem
+Seven.Wedge.separation {b : Seven.Frame} {p : Seven.V} (w : Seven.Wedge b p) {n : ℕ} (hu : ‖p‖ = 1)
+  (o : ℕ → Seven.Frame) (hd : ∀ i < n, Seven.Polar.D (o i) p)
+  (ha : ∀ (i j : ℕ), i < n → j < n → i ≠ j → Disjoint (Seven.Strict (o i)) (Seven.Strict (o j))) :
+  ∃ z,
+    (∀ i < n, 0 ≤ (z i).l ∧ (z i).l < 4 ∧ Seven.Rays w.dir p (o i) (z i)) ∧
+      ∀ (i j : ℕ), i < n → j < n → i ≠ j → 1 < max |(z i).l - (z j).l| |(z i).r - (z j).r|
+'Seven.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.triangle_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.grid_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Polar.strict_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Wedge.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.four_of_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.first_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.no_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.optimal_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.chart_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.optimal_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.hass_schlafly_5_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Seven.Eight.Full : Seven.Eight.Points → Seven.S → Seven.Four → Prop :=
+fun X p l => ∀ (z : Seven.S), 0 ≤ inner ℝ ↑p ↑z ↔ ∃ i, z ∈ Seven.Triangle (X (l i))
+def Seven.Eight.Common : Seven.Eight.Points → Seven.Four → Seven.S → Prop :=
+fun X l z => ∀ n ∉ Set.range ⇑l, z ∈ Seven.Triangle (X n)
+def Seven.Eight.ContainsRest : Seven.Eight.Points → Seven.Four → Seven.S → Prop :=
+fun X l z => ∀ n ∉ Set.range ⇑l, ∀ w ∈ Seven.Triangle (X n), 0 ≤ inner ℝ ↑z ↑w
+def Seven.Eight.Shared : Seven.Eight.Points → Seven.Four → Prop :=
+fun X l => ∃ z, ∀ n ∉ Set.range ⇑l, ∃ j, X n j = ↑z
+def Seven.Eight.Strong : Seven.Eight.Points → Prop :=
+fun X => ∃ p l, Seven.Eight.Full X p l ∧ Seven.Eight.Shared X l
+structure Seven.Eight.Rest (l : Seven.Four) (i j k : Seven.N) : Prop
+number of parameters: 4
+fields:
+  Seven.Eight.Rest.ij : i ≠ j
+  Seven.Eight.Rest.ik : i ≠ k
+  Seven.Eight.Rest.jk : j ≠ k
+  Seven.Eight.Rest.other : ∀ (n : Seven.N), n ∉ Set.range ⇑l ↔ n = i ∨ n = j ∨ n = k
+constructor:
+  Seven.Eight.Rest.mk {l : Seven.Four} {i j k : Seven.N} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k)
+    (other : ∀ (n : Seven.N), n ∉ Set.range ⇑l ↔ n = i ∨ n = j ∨ n = k) : Seven.Eight.Rest l i j k
+structure Seven.Eight.Trio (p : Seven.V) (a b c : Seven.Frame) : Prop
+number of parameters: 4
+fields:
+  Seven.Eight.Trio.unit : ‖p‖ = 1
+  Seven.Eight.Trio.one : p ∈ Seven.Closed a
+  Seven.Eight.Trio.two : p ∈ Seven.Closed b
+  Seven.Eight.Trio.three : p ∈ Seven.Closed c
+  Seven.Eight.Trio.ab : Seven.Eight.Sep a b
+  Seven.Eight.Trio.ac : Seven.Eight.Sep a c
+  Seven.Eight.Trio.bc : Seven.Eight.Sep b c
+constructor:
+  Seven.Eight.Trio.mk {p : Seven.V} {a b c : Seven.Frame} (unit : ‖p‖ = 1) (one : p ∈ Seven.Closed a)
+    (two : p ∈ Seven.Closed b) (three : p ∈ Seven.Closed c) (ab : Seven.Eight.Sep a b) (ac : Seven.Eight.Sep a c)
+    (bc : Seven.Eight.Sep b c) : Seven.Eight.Trio p a b c
+def Seven.Eight.Fan : Seven.Frame → Seven.V → Seven.V → Seven.V → Prop :=
+fun a p x y => ∀ (z : Seven.V), Seven.Vertex a z ↔ z = p ∨ z = x ∨ z = y
+@[reducible] def Seven.Eight.Wheel : Seven.Frame → Seven.V → (ℝ → Seven.V) → ℝ → Prop :=
+fun a p v s => Seven.Eight.Fan a p (v s) (v (s + 1))
+def Seven.Eight.TripleRow : Seven.V → (ℝ → Seven.V) → Seven.Frame → Seven.Frame → Seven.Frame → Prop :=
+fun p v a b c =>
+  ∃ s t u,
+    s + 1 ≤ t ∧
+      t + 1 ≤ u ∧ u ≤ s + 3 ∧ Seven.Eight.Wheel a p v s ∧ Seven.Eight.Wheel b p v t ∧ Seven.Eight.Wheel c p v u
+structure Seven.Eight.Hinged (p : Seven.V) (a b : Seven.Frame) (y : Seven.V) (v : ℝ → Seven.V) : Prop
+number of parameters: 5
+fields:
+  Seven.Eight.Hinged.circle : Seven.Compass (-y) v
+  Seven.Eight.Hinged.atOne : v 1 = p
+  Seven.Eight.Hinged.left : Seven.Eight.Fan a p y (v 0)
+  Seven.Eight.Hinged.right : Seven.Eight.Fan b p y (-v 0)
+constructor:
+  Seven.Eight.Hinged.mk {p : Seven.V} {a b : Seven.Frame} {y : Seven.V} {v : ℝ → Seven.V}
+    (circle : Seven.Compass (-y) v) (atOne : v 1 = p) (left : Seven.Eight.Fan a p y (v 0))
+    (right : Seven.Eight.Fan b p y (-v 0)) : Seven.Eight.Hinged p a b y v
+def Seven.Eight.Tilt : Seven.V → Seven.Frame → Seven.Frame → Seven.Frame → Prop :=
+fun p a b c => ∃ y v s, Seven.Eight.Hinged p a b y v ∧ 0 < s ∧ s < 1 ∧ Seven.Eight.Wheel c (-y) v s
+def Seven.Eight.Forms : Seven.V → (ℝ → Seven.V) → Seven.Frame → Seven.Frame → Seven.Frame → Prop :=
+fun p v a b c =>
+  Seven.Eight.TripleRow p v a b c ∨
+    Seven.Eight.TripleRow p v a c b ∨ Seven.Eight.Tilt p a b c ∨ Seven.Eight.Tilt p b c a ∨ Seven.Eight.Tilt p c a b
+def Seven.Eight.ThreeCases : Seven.V → Seven.Frame → Seven.Frame → Seven.Frame → Prop :=
+fun p a b c =>
+  Seven.Vertex a p ∧ Seven.Vertex b p ∧ Seven.Vertex c p ∨
+    (Seven.Vertex a p ∧ Seven.Vertex b p ∧ ¬Seven.Vertex c p ∧ ∃ t, Seven.EdgeAt c p t) ∨
+      (Seven.Vertex b p ∧ Seven.Vertex c p ∧ ¬Seven.Vertex a p ∧ ∃ t, Seven.EdgeAt a p t) ∨
+        Seven.Vertex c p ∧ Seven.Vertex a p ∧ ¬Seven.Vertex b p ∧ ∃ t, Seven.EdgeAt b p t
+structure Seven.Eight.Slant (F : Seven.N → Seven.Frame) (p : Seven.V) (l : Seven.Four) (i j k : Seven.N) (y : Seven.V)
+  (v : ℝ → Seven.V) (s : ℝ) : Prop
+number of parameters: 9
+fields:
+  Seven.Eight.Slant.cap : Seven.Eight.Cap F p l
+  Seven.Eight.Slant.rest : Seven.Eight.Rest l i j k
+  Seven.Eight.Slant.hinge : Seven.Eight.Hinged (-p) (F i) (F j) y v
+  Seven.Eight.Slant.lo : 0 < s
+  Seven.Eight.Slant.hi : s < 1
+  Seven.Eight.Slant.last : Seven.Eight.Wheel (F k) (-y) v s
+constructor:
+  Seven.Eight.Slant.mk {F : Seven.N → Seven.Frame} {p : Seven.V} {l : Seven.Four} {i j k : Seven.N} {y : Seven.V}
+    {v : ℝ → Seven.V} {s : ℝ} (cap : Seven.Eight.Cap F p l) (rest : Seven.Eight.Rest l i j k)
+    (hinge : Seven.Eight.Hinged (-p) (F i) (F j) y v) (lo : 0 < s) (hi : s < 1)
+    (last : Seven.Eight.Wheel (F k) (-y) v s) : Seven.Eight.Slant F p l i j k y v s
+def Seven.Eight.SwitchCriterion : (Seven.N → Seven.Frame) → Seven.V → Seven.Four → Seven.N → Seven.N → Seven.N → Prop :=
+fun F p l i j k =>
+  ∀ (y : Seven.V) (v : ℝ → Seven.V) (s : ℝ),
+    Seven.Eight.Slant F p l i j k y v s →
+      (∀ (x : Seven.V), (∃ m, Seven.Eight.Cap F x m) ↔ x = p ∨ x = y ∧ ∃ t, Seven.Vertex (F (l t)) y) ∧
+        (Seven.Eight.Strong (Seven.Eight.pts F) ↔ ∃ t, Seven.Vertex (F (l t)) y) ∧
+          ((∃ t, Seven.Vertex (F (l t)) y) → ∃ m, Seven.Eight.Cap F y m ∧ ∀ n ∉ Set.range ⇑m, Seven.Vertex (F n) (-y))
+def Seven.Eight.Classified : Seven.Eight.Points → Seven.S → Seven.Four → Prop :=
+fun X q l =>
+  ∃ F,
+    Seven.Eight.pts F = X ∧
+      Seven.Eight.Cap F (↑q) l ∧
+        (∃ i j k, Seven.Eight.Rest l i j k) ∧
+          (∃ v, Seven.Compass (-↑q) v) ∧
+            ∀ (i j k : Seven.N),
+              Seven.Eight.Rest l i j k →
+                Seven.Eight.ThreeCases (-↑q) (F i) (F j) (F k) ∧
+                  Seven.Eight.SwitchCriterion F (↑q) l i j k ∧
+                    ∀ (v : ℝ → Seven.V),
+                      Seven.Compass (-↑q) v →
+                        Seven.Eight.Forms (-↑q) v (F i) (F j) (F k) ∧
+                          ∀ (a b c : Seven.Frame),
+                            Seven.Eight.Cap (Seven.Eight.paste F i j k a b c) (↑q) l ↔ Seven.Eight.Forms (-↑q) v a b c
+def Seven.Eight.Six : Seven.Frame → Seven.Frame → Prop :=
+fun b a => ∀ (i : Seven.I), ∃ j, a i = b j ∨ a i = -b j
+def Seven.Eight.Deleted : (Seven.N → Seven.Frame) → Prop :=
+fun F =>
+  Seven.Packing F ∧
+    ∃ E d,
+      (∀ (n : Seven.N), Seven.Eight.Six E (F n)) ∧
+        Seven.Eight.Six E d ∧
+          (∀ (n : Seven.N), Seven.Eight.Sep (F n) d) ∧ ∀ (x : Seven.V), x ∈ Seven.Closed d ∨ ∃ n, x ∈ Seven.Closed (F n)
+def Seven.Eight.Octahedral : Seven.Eight.Points → Prop :=
+fun X => ∃ F, Seven.Eight.pts F = X ∧ Seven.Eight.Deleted F
+def Seven.Eight.Deforms : Seven.Eight.Points → Seven.S → Seven.Four → Prop :=
+fun X q l =>
+  ∃ Y,
+    Y 0 = X ∧
+      Continuous Y ∧
+        (∀ (t : ℝ) (i : Fin 4), Y t (l i) = X (l i)) ∧
+          (∀ t ∈ Set.Icc 0 1,
+              Seven.Arrangement (Y t) (sSup Seven.Angles) ∧
+                Seven.Eight.Full (Y t) q l ∧ Seven.Eight.Opposite (Y t) q l) ∧
+            Seven.Eight.Octahedral (Y 1)
+def Seven.Eight.SectionEight : Prop :=
+(∀ (X : Seven.Eight.Points),
+    Seven.Arrangement X (sSup Seven.Angles) →
+      (∃ q l, Seven.Eight.Full X q l) ∧
+        ∀ (q : Seven.S) (l : Seven.Four),
+          Seven.Eight.Full X q l →
+            (∀ (z : Seven.S), (Seven.Eight.Common X l z ↔ ↑z = -↑q) ∧ (Seven.Eight.ContainsRest X l z ↔ ↑z = -↑q)) ∧
+              Seven.Eight.Classified X q l ∧ Seven.Eight.Deforms X q l) ∧
+  ∃ X, Seven.Arrangement X (sSup Seven.Angles) ∧ Seven.SphericalTiles X ∧ ¬Seven.Eight.Strong X
+theorem Seven.Eight.full_result : Seven.MainTheorem ∧ Seven.Eight.SectionEight :=
+⟨Seven.hass_schlafly_5_12, Seven.Eight.section_eight⟩
+Seven.Eight.classification {a b c : Seven.Frame} {p : Seven.V} {v : ℝ → Seven.V} (g : Seven.Compass p v) :
+  Seven.Eight.Trio p a b c ↔ Seven.Eight.Forms p v a b c
+Seven.Eight.both_unique {l : Seven.Four} {X : Seven.Eight.Points} {q : Seven.S}
+  (h : Seven.Arrangement X (sSup Seven.Angles)) (f : Seven.Eight.Full X q l) (z : Seven.S) :
+  (Seven.Eight.Common X l z ↔ ↑z = -↑q) ∧ (Seven.Eight.ContainsRest X l z ↔ ↑z = -↑q)
+Seven.Eight.gap_equivalence {a b c : Seven.Frame} {p : Seven.V} {v : ℝ → Seven.V} :
+  Seven.Eight.TripleRow p v a b c ↔
+    ∃ o g₁ g₂ g₃,
+      0 ≤ g₁ ∧
+        0 ≤ g₂ ∧
+          0 ≤ g₃ ∧
+            g₁ + g₂ + g₃ = 1 ∧
+              Seven.Eight.Wheel a p v o ∧
+                Seven.Eight.Wheel b p v (o + 1 + g₁) ∧ Seven.Eight.Wheel c p v (o + 2 + g₁ + g₂)
+Seven.Eight.any_gaps {p : Seven.V} {v : ℝ → Seven.V} (g : Seven.Compass p v) (o u w z : ℝ) (l : 0 ≤ u) (m : 0 ≤ w)
+  (n : 0 ≤ z) (d : u + w + z = 1) :
+  ∃ a b c,
+    Seven.Eight.Trio p a b c ∧
+      Seven.Eight.Wheel a p v o ∧ Seven.Eight.Wheel b p v (o + 1 + u) ∧ Seven.Eight.Wheel c p v (o + 2 + u + w)
+Seven.Eight.any_tilt {p : Seven.V} {v : ℝ → Seven.V} (g : Seven.Compass p v) (s : ℝ) (l : 0 < s) (u : s < 1) :
+  ∃ a b c w,
+    Seven.Eight.Trio p a b c ∧
+      Seven.Eight.Hinged p a b (v 1) w ∧ w 0 = v 0 ∧ Seven.Eight.Wheel c (-v 1) w s ∧ ¬Seven.Vertex c p
+Seven.Eight.tilt_coordinates {a b : Seven.Frame} {p y : Seven.V} {v : ℝ → Seven.V} (h : Seven.Eight.Hinged p a b y v)
+  (s : ℝ) :
+  v s = Real.cos (s * (Real.pi / 2)) • v 0 + Real.sin (s * (Real.pi / 2)) • p ∧
+    v (s + 1) = -Real.sin (s * (Real.pi / 2)) • v 0 + Real.cos (s * (Real.pi / 2)) • p
+Seven.Eight.arbitrary_replacement {a b c : Seven.Frame} {p : Seven.V} {v : ℝ → Seven.V} {F : Seven.N → Seven.Frame}
+  {l : Seven.Four} {i j k : Seven.N} (h : Seven.Eight.Cap F p l) (r : Seven.Eight.Rest l i j k)
+  (g : Seven.Compass (-p) v) : Seven.Eight.Cap (Seven.Eight.paste F i j k a b c) p l ↔ Seven.Eight.Forms (-p) v a b c
+Seven.Eight.Slant.poles {p y : Seven.V} {v : ℝ → Seven.V} {s : ℝ} {F : Seven.N → Seven.Frame} {l : Seven.Four}
+  {i j k : Seven.N} (d : Seven.Eight.Slant F p l i j k y v s) (x : Seven.V) :
+  (∃ m, Seven.Eight.Cap F x m) ↔ x = p ∨ x = y ∧ ∃ t, Seven.Vertex (F (l t)) y
+Seven.Eight.Slant.rigid_iff {p y : Seven.V} {v : ℝ → Seven.V} {s : ℝ} {F : Seven.N → Seven.Frame} {l : Seven.Four}
+  {i j k : Seven.N} (d : Seven.Eight.Slant F p l i j k y v s) : Seven.Eight.Rigid F ↔ ∃ t, Seven.Vertex (F (l t)) y
+Seven.Eight.counter_model {p : Seven.V} {v : ℝ → Seven.V} (g : Seven.Compass p v) :
+  ∃ F w,
+    Seven.Eight.Slant F p Seven.Eight.first 4 5 6 (v 1) w (1 / 2) ∧
+      w 0 = v 0 ∧ (∀ (t : Fin 4), ¬Seven.Vertex (F (Seven.Eight.first t)) (v 1)) ∧ ¬Seven.Eight.Rigid F
+Seven.Eight.gap_law (s t u r : ℝ) (_h : 0 ≤ r) (k : r ≤ 1) :
+  have A := Seven.Eight.shift s s 0 (r / 2);
+  have B := Seven.Eight.shift s t 1 (r / 2);
+  have C := Seven.Eight.shift s u 2 (r / 2);
+  A = s ∧
+    B - A - 1 = (1 - r) * (t - s - 1) ∧
+      C - B - 1 = (1 - r) * (u - t - 1) ∧ A + 3 - C = s + 3 - u + r * (t - s - 1 + (u - t - 1))
+Seven.Eight.turn_law (s t j r : ℝ) (h : 0 ≤ r) : Seven.Eight.shift s t j ((1 + r) / 2) = s + j - r * s
+Seven.Eight.complete_classification {l : Seven.Four} {X : Seven.Eight.Points} {q : Seven.S}
+  (h : Seven.Arrangement X (sSup Seven.Angles)) (f : Seven.Eight.Full X q l) : Seven.Eight.Classified X q l
+Seven.Eight.rigidity_counterexample :
+  ∃ X, Seven.Arrangement X (sSup Seven.Angles) ∧ Seven.SphericalTiles X ∧ ¬Seven.Eight.Strong X
+Seven.Eight.deformation {l : Seven.Four} {X : Seven.Eight.Points} {q : Seven.S}
+  (h : Seven.Arrangement X (sSup Seven.Angles)) (f : Seven.Eight.Full X q l) : Seven.Eight.Deforms X q l
+Seven.Eight.section_eight : Seven.Eight.SectionEight
+Seven.Eight.full_result : Seven.MainTheorem ∧ Seven.Eight.SectionEight
+'Seven.Eight.complete_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Eight.any_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Eight.any_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Eight.rigidity_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Eight.deformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Eight.section_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.Eight.full_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Seven.Eight.IndependentNorth : Prop :=
+∀ (F : Seven.N → Seven.Frame) (q : Seven.S) (l : Seven.Four) (i j k : Seven.N) (v : ℝ → Seven.V),
+  Seven.Eight.Full (Seven.Eight.pts F) q l →
+    (∀ (t u : Fin 4), t ≠ u → Seven.Eight.Sep (F (l t)) (F (l u))) →
+      Seven.Eight.Rest l i j k → Seven.Compass (-↑q) v → (Seven.Packing F ↔ Seven.Eight.Forms (-↑q) v (F i) (F j) (F k))
+def Seven.Eight.Reorientation : Prop :=
+∀ (F G : Seven.N → Seven.Frame),
+  Seven.Packing F →
+    ¬Seven.Eight.Strong (Seven.Eight.pts F) →
+      Seven.Packing G →
+        ∀ (T : Seven.V ≃ Seven.V),
+          (∀ (n : Seven.N) (j : Seven.I), (G n) j = T ((F n) j)) → ¬Seven.Eight.Strong (Seven.Eight.pts G)
+def Seven.Eight.SouthVertex : Prop :=
+∀ (F : Seven.N → Seven.Frame) (p : Seven.V) (l : Seven.Four),
+  Seven.Eight.Cap F p l → Seven.Eight.Deleted F → ∀ n ∉ Set.range ⇑l, Seven.Vertex (F n) (-p)
+def Seven.Eight.AxisLimit : Prop :=
+∀ (F G : Seven.N → Seven.Frame) (p : Seven.V) (l : Seven.Four) (k : Seven.N),
+  Seven.Eight.Cap F p l →
+    k ∉ Set.range ⇑l →
+      ¬Seven.Vertex (F k) (-p) →
+        Seven.Packing G →
+          (∀ (t : Fin 4), G (l t) = F (l t)) →
+            ∀ (T : Seven.V ≃ Seven.V), T (-p) = -p → (∀ (j : Seven.I), (G k) j = T ((F k) j)) → ¬Seven.Eight.Deleted G
+def Seven.Eight.ExactExample : Prop :=
+∀ (p : Seven.V) (v : ℝ → Seven.V),
+  Seven.Compass p v →
+    ∃ F w,
+      Seven.Eight.Slant F p Seven.Eight.first 4 5 6 (v 1) w (1 / 2) ∧
+        w 0 = v 0 ∧
+          (∀ (t : Fin 4), ¬Seven.Vertex (F (Seven.Eight.first t)) (v 1)) ∧
+            Seven.Eight.Wheel (F 0) p v (1 / 2) ∧
+              Seven.Eight.Wheel (F 1) p v (3 / 2) ∧
+                Seven.Eight.Wheel (F 2) p v (5 / 2) ∧ Seven.Eight.Wheel (F 3) p v (7 / 2) ∧ ¬Seven.Eight.Rigid F
+def Seven.Eight.AllParameters : Prop :=
+∀ (p : Seven.V) (v : ℝ → Seven.V),
+  Seven.Compass p v →
+    (∀ (o u w z : ℝ),
+        0 ≤ u →
+          0 ≤ w →
+            0 ≤ z →
+              u + w + z = 1 →
+                ∃ a b c,
+                  Seven.Eight.Trio p a b c ∧
+                    Seven.Eight.Wheel a p v o ∧
+                      Seven.Eight.Wheel b p v (o + 1 + u) ∧ Seven.Eight.Wheel c p v (o + 2 + u + w)) ∧
+      ∀ (s : ℝ),
+        0 < s →
+          s < 1 →
+            ∃ a b c w,
+              Seven.Eight.Trio p a b c ∧
+                Seven.Eight.Hinged p a b (v 1) w ∧ w 0 = v 0 ∧ Seven.Eight.Wheel c (-v 1) w s ∧ ¬Seven.Vertex c p
+def Seven.Eight.AllMotions : Prop :=
+∀ (X : Seven.Eight.Points),
+  Seven.Arrangement X (sSup Seven.Angles) →
+    ∀ (q : Seven.S) (l : Seven.Four), Seven.Eight.Full X q l → Seven.Eight.Timed X q l
+def Seven.Eight.Timed : Seven.Eight.Points → Seven.S → Seven.Four → Prop :=
+fun X q l =>
+  ∃ G R,
+    Seven.Eight.pts (G 0) = X ∧
+      (Continuous fun t => Seven.Eight.pts (G t)) ∧
+        (∀ (t : ℝ) (o : Fin 4), Seven.Eight.pts (G t) (l o) = X (l o)) ∧
+          (∀ t ∈ Seven.Eight.UnitTime,
+              Seven.Arrangement (Seven.Eight.pts (G t)) (sSup Seven.Angles) ∧
+                Seven.Eight.Full (Seven.Eight.pts (G t)) q l ∧ Seven.Eight.Opposite (Seven.Eight.pts (G t)) q l) ∧
+            Seven.Eight.Deleted (G 1) ∧ Seven.Eight.Clock G (↑q) l ∧ Seven.Eight.Rotates G l R
+def Seven.Eight.Clock : (ℝ → Seven.N → Seven.Frame) → Seven.V → Seven.Four → Prop :=
+fun G p l =>
+  ∃ v i j k,
+    Seven.Compass p v ∧
+      (∀ (t : Fin 4), Seven.Eight.Aligned p v (G 0 (l t))) ∧
+        Seven.Eight.Rest l i j k ∧ Seven.Eight.Schedule (-p) v (fun t => G t i) (fun t => G t j) fun t => G t k
+def Seven.Eight.Schedule : Seven.V → (ℝ → Seven.V) → Seven.Eight.Track → Seven.Eight.Track → Seven.Eight.Track → Prop :=
+fun p v A B C =>
+  Seven.Vertex (A 0) p ∧ Seven.Vertex (B 0) p ∧ Seven.Vertex (C 0) p ∧ Seven.Eight.RowRun p v A B C ∨
+    ∃ y w s,
+      Seven.Eight.Hinged p (A 0) (B 0) y w ∧
+        0 < s ∧
+          s < 1 ∧
+            ¬Seven.Vertex (C 0) p ∧
+              (∀ r ∈ Seven.Eight.UnitTime,
+                  A (r / 2) = A 0 ∧ B (r / 2) = B 0 ∧ Seven.Eight.Wheel (C (r / 2)) (-y) w ((1 - r) * s)) ∧
+                Seven.Eight.RowRun p v (Seven.Eight.latter A) (Seven.Eight.latter B) (Seven.Eight.latter C)
+def Seven.Eight.latter : Seven.Eight.Track → Seven.Eight.Track :=
+fun A r => A ((1 + r) / 2)
+def Seven.Eight.RowRun : Seven.V → (ℝ → Seven.V) → Seven.Eight.Track → Seven.Eight.Track → Seven.Eight.Track → Prop :=
+fun p v A B C => Seven.Eight.OrderedRun p v A B C ∨ Seven.Eight.OrderedRun p v A C B
+def Seven.Eight.OrderedRun : Seven.V →
+  (ℝ → Seven.V) → Seven.Eight.Track → Seven.Eight.Track → Seven.Eight.Track → Prop :=
+fun p v A B C =>
+  ∃ s g₁ g₂ g₃,
+    0 ≤ g₁ ∧
+      0 ≤ g₂ ∧
+        0 ≤ g₃ ∧
+          g₁ + g₂ + g₃ = 1 ∧
+            (∀ r ∈ Seven.Eight.UnitTime,
+                ∃ x y z,
+                  Seven.Eight.Wheel (A (r / 2)) p v x ∧
+                    Seven.Eight.Wheel (B (r / 2)) p v y ∧
+                      Seven.Eight.Wheel (C (r / 2)) p v z ∧
+                        x = s ∧ y - x - 1 = (1 - r) * g₁ ∧ z - y - 1 = (1 - r) * g₂ ∧ x + 3 - z = g₃ + r * (g₁ + g₂)) ∧
+              ∀ r ∈ Seven.Eight.UnitTime,
+                Seven.Eight.Wheel (A ((1 + r) / 2)) p v (s + 0 - r * s) ∧
+                  Seven.Eight.Wheel (B ((1 + r) / 2)) p v (s + 1 - r * s) ∧
+                    Seven.Eight.Wheel (C ((1 + r) / 2)) p v (s + 2 - r * s)
+def Seven.Eight.Rotates : (ℝ → Seven.N → Seven.Frame) → Seven.Four → (ℝ → Seven.N → ↥Seven.Eight.SO3) → Prop :=
+fun G l R =>
+  Continuous R ∧
+    (∀ (n : Seven.N), R 0 n = 1) ∧
+      (∀ (t : ℝ) (o : Fin 4), R t (l o) = 1) ∧
+        (∀ (t : ℝ) (n : Seven.N), ↑(R t n) = Seven.Eight.cols (G t n) * (Seven.Eight.cols (G 0 n)).transpose) ∧
+          ∀ (t : ℝ) (n : Seven.N) (j : Seven.I), (↑(R t n)).mulVec ((G 0 n) j).ofLp = ((G t n) j).ofLp
+@[reducible] def Seven.Eight.SO3 : Submonoid (Matrix Seven.I Seven.I ℝ) :=
+Matrix.specialOrthogonalGroup Seven.I ℝ
+def Seven.Eight.rot : Seven.Frame → Seven.Frame → Matrix Seven.I Seven.I ℝ :=
+fun a b => Seven.Eight.cols b * (Seven.Eight.cols a).transpose
+def Seven.Eight.rotationPath : {A : ℝ → Seven.Frame} → Seven.Eight.Tracks A → ℝ → ↥Seven.Eight.SO3 :=
+fun {A} d t => ⟨Seven.Eight.rot (A 0) (A t), ⋯⟩
+Seven.Eight.complete_result :
+  Seven.MainTheorem ∧
+    Seven.Eight.SectionEight ∧
+      Seven.Eight.IndependentNorth ∧
+        Seven.Eight.Reorientation ∧
+          Seven.Eight.SouthVertex ∧
+            Seven.Eight.AxisLimit ∧ Seven.Eight.ExactExample ∧ Seven.Eight.AllParameters ∧ Seven.Eight.AllMotions
+'Seven.Eight.complete_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.Eight.unified_result :
+  Seven.MainTheorem ∧
+    Seven.Eight.SectionEight ∧
+      Seven.Eight.IndependentNorth ∧
+        Seven.Eight.Reorientation ∧
+          Seven.Eight.SouthVertex ∧
+            Seven.Eight.AxisLimit ∧
+              Seven.Eight.ExactExample ∧
+                Seven.Eight.AllParameters ∧
+                  Seven.Eight.AllMotions ∧
+                    Seven.Eight.FixedLabels ∧
+                      Seven.Eight.UniqueRotations ∧
+                        Seven.Eight.ExactStarts ∧
+                          Seven.Eight.EveryTurn ∧ Seven.Eight.AllSynchronized ∧ PathConnectedSpace Seven.Eight.Moduli
+'Seven.Eight.unified_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.Eight.moduli_path_connected : PathConnectedSpace Seven.Eight.Moduli
+'Seven.Eight.moduli_path_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.Eight.shared_turn {p : Seven.V} {G : ℝ → Seven.N → Seven.Frame} {R : ℝ → Seven.N → ↥Seven.Eight.SO3}
+  {l : Seven.Four} (d : Continuous fun t => Seven.Eight.pts (G t)) (k : Seven.Eight.Clock G p l)
+  (h : Seven.Eight.Rotates G l R) : Seven.Eight.SharedTurn G p l R
+'Seven.Eight.shared_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven.Eight.synchronized_iff (X : Seven.Eight.Points) (q : Seven.S) (l : Seven.Four) :
+  Seven.Eight.Synchronized X q l ↔ Seven.Eight.Timed X q l
+'Seven.Eight.synchronized_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Seven.Eight.Optimal : Type :=
+{ X // Seven.Arrangement X (sSup Seven.Angles) }
+def Seven.Eight.Congruent : Seven.Eight.Points → Seven.Eight.Points → Prop :=
+fun X Y => ∃ U σ τ, ∀ (n : Seven.N) (j : Seven.I), (↑U).mulVec (X n j).ofLp = (Y (σ n) ((τ n) j)).ofLp
+def Seven.Eight.orbitSetoid : Setoid Seven.Eight.Optimal :=
+{ r := fun x y => Seven.Eight.Congruent ↑x ↑y, iseqv := Seven.Eight.orbitSetoid._proof_1 }
+@[reducible] def Seven.Eight.Moduli : Type :=
+Quotient Seven.Eight.orbitSetoid
+def Seven.Eight.orbit : Seven.Eight.Optimal → Seven.Eight.Moduli :=
+fun X => ⟦X⟧
+def Seven.Eight.FixedLabels : Prop :=
+∀ (A : Seven.Eight.Track) (x : ℝ → Seven.V),
+  Seven.Eight.Tracks A →
+    Continuous x →
+      (∀ t ∈ Seven.Eight.UnitTime, Seven.Vertex (A t) (x t)) → ∃ j, ∀ t ∈ Seven.Eight.UnitTime, (A t) j = x t
+def Seven.Eight.UniqueRotations : Prop :=
+∀ (G : ℝ → Seven.N → Seven.Frame) (l : Seven.Four) (R S : ℝ → Seven.N → ↥Seven.Eight.SO3),
+  Seven.Eight.Rotates G l R → Seven.Eight.Rotates G l S → R = S
+def Seven.Eight.ExactStarts : Prop :=
+∀ (p : Seven.V) (v : ℝ → Seven.V) (A B C : Seven.Eight.Track),
+  Seven.Eight.OrderedRun p v A B C →
+    ∃ s a b,
+      0 ≤ a ∧
+        0 ≤ b ∧
+          a + b ≤ 1 ∧
+            ∀ r ∈ Seven.Eight.UnitTime,
+              Seven.Eight.Wheel (A (r / 2)) p v s ∧
+                Seven.Eight.Wheel (B (r / 2)) p v (s + 1 + (1 - r) * a) ∧
+                  Seven.Eight.Wheel (C (r / 2)) p v (s + 2 + (1 - r) * (a + b)) ∧
+                    Seven.Eight.Wheel (A ((1 + r) / 2)) p v ((1 - r) * s) ∧
+                      Seven.Eight.Wheel (B ((1 + r) / 2)) p v ((1 - r) * s + 1) ∧
+                        Seven.Eight.Wheel (C ((1 + r) / 2)) p v ((1 - r) * s + 2)
+def Seven.Eight.EveryTurn : Prop :=
+∀ (G : ℝ → Seven.N → Seven.Frame) (p : Seven.V) (l : Seven.Four) (R : ℝ → Seven.N → ↥Seven.Eight.SO3),
+  (Continuous fun t => Seven.Eight.pts (G t)) →
+    Seven.Eight.Clock G p l → Seven.Eight.Rotates G l R → Seven.Eight.SharedTurn G p l R
+def Seven.Eight.turnStart : (Seven.N → Seven.Frame) → Seven.V → Seven.Four → ℝ :=
+fun F p l => if ∀ n ∉ Set.range ⇑l, Seven.Vertex (F n) (-p) then 1 / 2 else 3 / 4
+def Seven.Eight.SharedTurn : (ℝ → Seven.N → Seven.Frame) →
+  Seven.V → Seven.Four → (ℝ → Seven.N → ↥Seven.Eight.SO3) → Prop :=
+fun G p l R =>
+  have a := Seven.Eight.turnStart (G 0) p l;
+  ∀ t ∈ Set.Icc a 1,
+    ∀ (n m : Seven.N),
+      n ∉ Set.range ⇑l → m ∉ Set.range ⇑l → ↑(R t n) * (↑(R a n)).transpose = ↑(R t m) * (↑(R a m)).transpose
+def Seven.Eight.Synchronized : Seven.Eight.Points → Seven.S → Seven.Four → Prop :=
+fun X q l =>
+  ∃ G R,
+    Seven.Eight.pts (G 0) = X ∧
+      (Continuous fun t => Seven.Eight.pts (G t)) ∧
+        (∀ (t : ℝ) (o : Fin 4), Seven.Eight.pts (G t) (l o) = X (l o)) ∧
+          (∀ t ∈ Seven.Eight.UnitTime,
+              Seven.Arrangement (Seven.Eight.pts (G t)) (sSup Seven.Angles) ∧
+                Seven.Eight.Full (Seven.Eight.pts (G t)) q l ∧ Seven.Eight.Opposite (Seven.Eight.pts (G t)) q l) ∧
+            Seven.Eight.Deleted (G 1) ∧
+              Seven.Eight.Clock G (↑q) l ∧ Seven.Eight.Rotates G l R ∧ Seven.Eight.SharedTurn G (↑q) l R
+def Seven.Eight.AllSynchronized : Prop :=
+∀ (X : Seven.Eight.Points),
+  Seven.Arrangement X (sSup Seven.Angles) →
+    ∀ (q : Seven.S) (l : Seven.Four), Seven.Eight.Full X q l → Seven.Eight.Synchronized X q l
+Audited 480 declared theorems, dependencies [propext, Quot.sound, Classical.choice]
+
+=== LeanChecker project replay ===
+Read Seven.Imports, 0 constants
+Read Seven.Octants, 24 constants
+Read Seven.Triangles, 33 constants
+Read Seven.Bounds, 11 constants
+Read Seven.Tiling, 48 constants
+Read Seven.Pattern, 53 constants
+Read Seven.Overlap, 53 constants
+Read Seven.Matching, 5 constants
+Read Seven.Contact, 22 constants
+Read Seven.Singleton, 7 constants
+Read Seven.Grid, 34 constants
+Read Seven.Polar, 25 constants
+Read Seven.Strict, 6 constants
+Read Seven.Trace, 14 constants
+Read Seven.Arcs, 72 constants
+Read Seven.NoCross, 100 constants
+Read Seven.Cross, 113 constants
+Read Seven.FinalCases, 53 constants
+Read Seven.Opposite, 6 constants
+Read Seven.Axis, 23 constants
+Read Seven.Types, 36 constants
+Read Seven.Reduction, 11 constants
+Read Seven.Sphere, 25 constants
+Read Seven.Meridian, 14 constants
+Read Seven.Longitude, 14 constants
+Read Seven.Parity, 15 constants
+Read Seven.Det, 35 constants
+Read Seven.Link, 65 constants
+Read Seven.Rows, 25 constants
+Read Seven.General, 6 constants
+Read Seven.Safe, 8 constants
+Read Seven.Nonplanar, 9 constants
+Read Seven.Slice, 27 constants
+Read Seven.Corner, 1 constants
+Read Seven.Cut, 3 constants
+Read Seven.Centers, 2 constants
+Read Seven.Choose, 2 constants
+Read Seven.Strand, 17 constants
+Read Seven.Obstruction, 3 constants
+Read Seven.Compass, 10 constants
+Read Seven.Direction, 13 constants
+Read Seven.Poles, 17 constants
+Read Seven.Short, 14 constants
+Read Seven.Reach, 20 constants
+Read Seven.Bands, 20 constants
+Read Seven.Bar, 21 constants
+Read Seven.Spacing, 10 constants
+Read Seven.Index, 28 constants
+Read Seven.Base, 9 constants
+Read Seven.Bank, 21 constants
+Read Seven.Labels, 47 constants
+Read Seven.Charts, 5 constants
+Read Seven, 19 constants
+Read Seven.Three, 25 constants
+Read Seven.Corners, 11 constants
+Read Seven.Circle, 14 constants
+Read Seven.Tilt, 18 constants
+Read Seven.Spin, 13 constants
+Read Seven.Slide, 17 constants
+Read Seven.Cap, 33 constants
+Read Seven.Assemble, 10 constants
+Read Seven.Finish, 4 constants
+Read Seven.Switch, 11 constants
+Read Seven.Criterion, 22 constants
+Read Seven.Example, 21 constants
+Read Seven.Freedom, 5 constants
+Read Seven.Surface, 23 constants
+Read Seven.Eight, 10 constants
+Read Seven.Review8, 5 constants
+Read Seven.Rotations, 14 constants
+Read Seven.Timetable, 12 constants
+Read Seven.Stages, 3 constants
+Read Seven.Motion, 6 constants
+Read Seven.Complete, 13 constants
+Read Seven.MotionAudit, 3 constants
+Read Seven.Orbit, 12 constants
+Read Seven.OctaOrbit, 17 constants
+Read Seven.Moduli, 2 constants
+Read Seven.SameTurn, 8 constants
+Read Seven.Relative, 10 constants
+Read Seven.Unified, 9 constants
+Replaying 1623 constants, including 1124 theorem declarations
+LeanChecker.Replay accepted the combined declarations

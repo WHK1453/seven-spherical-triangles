@@ -1,0 +1,29 @@
+import Seven.Unified
+
+#print axioms Seven.Eight.Audit.fixed_label
+#print axioms Seven.Eight.Audit.unique_rotation
+#print axioms Seven.Eight.Audit.exact_starts
+#print axioms Seven.Eight.congr_refl
+#print axioms Seven.Eight.congr_symm
+#print axioms Seven.Eight.congr_trans
+#print axioms Seven.Eight.orbit_exact
+#print axioms Seven.Eight.orbit_continuous
+#print axioms Seven.Eight.match_frame
+#print axioms Seven.Eight.signed_order
+#print axioms Seven.Eight.bits_ne
+#print axioms Seven.Eight.enumerate_faces
+#print axioms Seven.Eight.bits_match
+#print axioms Seven.Eight.deleted_congruent
+#print axioms Seven.Eight.to_deleted
+#print axioms Seven.Eight.moduli_path_connected
+#print axioms Seven.Eight.rot_ext
+#print axioms Seven.Eight.follows
+#print axioms Seven.Eight.fan_action
+#print axioms Seven.Eight.together
+#print axioms Seven.Eight.tracks_final
+#print axioms Seven.Eight.ordered_sync
+#print axioms Seven.Eight.row_sync
+#print axioms Seven.Eight.relative_formula
+#print axioms Seven.Eight.shared_turn
+#print axioms Seven.Eight.synchronized_iff
+#print axioms Seven.Eight.unified_result
