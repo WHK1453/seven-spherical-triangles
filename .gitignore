@@ -1,0 +1,8 @@
+.lake/
+.check.*/
+*.olean
+*.ilean
+*.aux
+*.out
+*.synctex.gz
+papers/*.log
