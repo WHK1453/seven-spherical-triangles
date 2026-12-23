@@ -1,0 +1,989 @@
+% !TeX program = xelatex
+% UTF-8 源文件。请在同一目录下用 XeLaTeX 编译两遍以生成书签和交叉引用。
+% xelatex Hass-Schlafly-5.12-v8.tex
+% xelatex Hass-Schlafly-5.12-v8.tex
+% 所有图形均由 TikZ 绘制。文献条目已内置，不需要外部图片或 .bib 文件。
+% 本稿使用 Noto Serif CJK SC 和 Noto Sans CJK SC。未安装时可用 TeX Live 的 Fandol 字体。
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage{fancyhdr,booktabs,tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\defaultfontfeatures{Ligatures=TeX}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}[Script=CJK,Language=Chinese Simplified]
+  \setsansfont{Noto Sans CJK SC}[Script=CJK,Language=Chinese Simplified]
+}{
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+  \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\newfontfamily\latin{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .85pt minus .24pt
+\definecolor{ink}{HTML}{162332}
+\definecolor{petrol}{HTML}{145768}
+\definecolor{slate}{HTML}{485D6D}
+\definecolor{cool}{HTML}{21628A}
+\definecolor{warm}{HTML}{AB462E}
+\definecolor{mist}{HTML}{DAEBEE}
+\definecolor{rulecol}{HTML}{B8C9CD}
+\hypersetup{colorlinks=true,linkcolor=petrol,citecolor=petrol,urlcolor=petrol,
+  pdftitle={七个正球面三角形的最优排列——Hass–Schlafly 猜想 5.12 的初等证明与 Lean 4 形式化},
+  pdfsubject={七个闭卦限的公共顶点、半球铺砌与 Lean 4 形式化（第八稿）},pdfauthor={},
+  pdfkeywords={球面几何, 填充, 卦限, 平面图, Hass–Schlafly}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.4pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\linespread{1.365}
+\raggedbottom
+\renewcommand{\headrulewidth}{0.4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\sffamily\footnotesize 七个正球面三角形的最优排列}
+\fancyhead[R]{\color{petrol}\sffamily\footnotesize\rightmark}
+\fancyfoot[C]{\color{slate}\latin\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\color{slate}\latin\small\thepage}}
+\newcommand{\bld}[1]{{\sffamily\bfseries #1}}
+\newcommand{\lbl}[1]{{\sffamily\bfseries\color{petrol}#1}}
+\newcommand{\secx}[1]{\par\addvspace{9pt}\refstepcounter{section}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+  \markright{#1}\noindent{\sffamily\bfseries\fontsize{15}{21}\selectfont
+  \textcolor{petrol}{\thesection}\hspace{.8em}#1}\par\nobreak\vspace{3pt}}
+\newcounter{topic}
+\newcommand{\subx}[1]{\par\addvspace{8pt}\stepcounter{topic}%
+  \pdfbookmark[2]{#1}{topic.\arabic{topic}}\noindent{\sffamily\bfseries\color{petrol}%
+  \fontsize{12}{16}\selectfont #1}\par\nobreak}
+\newcommand{\step}[1]{\par\smallskip\noindent\bld{#1}\enspace}
+\newcounter{lem}
+\newcommand{\lem}[1]{\par\addvspace{6pt}\refstepcounter{lem}%
+  \noindent\lbl{引理 \thelem}\enspace\bld{（#1）}\enspace}
+\newcommand{\pf}{\par\noindent\lbl{证明}\quad}
+\newcommand{\fin}{\unskip\nobreak\hfill\mbox{\color{petrol}\tikz\draw[line width=.65pt] (0,0) rectangle (.58em,.58em);}\par}
+\newcommand{\figtxt}[2]{\par\nopagebreak\begingroup\centering\small\color{slate}%
+  \noindent\lbl{图 #1}\quad #2\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}^{2}}
+\newcommand{\inn}{\operatorname{int}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\HS}{{\latin Hass--Schlafly}}
+\newcommand{\arcxy}{\widehat{XY}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\C}{\mathrm{C}}
+% 固定版面分段。若改变纸型或字号，可把下式的 \clearpage 换成 \par。
+\newcommand{\nextr}{\clearpage}
+\begin{document}
+\color{ink}
+\thispagestyle{opening}
+\pdfbookmark[1]{摘要}{main}
+\begin{center}
+{\fontsize{21}{28}\selectfont\bfseries 七个正球面三角形的最优排列\par}
+\vspace{5pt}
+{\fontsize{13}{18}\selectfont\color{petrol}\HS\ 猜想 5.12 的初等证明与 Lean 4 形式化\par}
+\end{center}
+\vspace{3pt}
+{\color{rulecol}\hrule height .55pt}
+\vspace{8pt}
+\begingroup\small
+\noindent\lbl{摘要}\quad
+在单位球面上排列七个全等正球面三角形，允许边界接触，要求内部两两不交。
+本文证明其公共内角的最大值为 \(90^\circ\)，并证明每个最优排列都含有四个共同铺满一个半球的三角形。
+证明的核心是一个关于七个闭卦限的顶点重合引理。引入对跖像后，若不存在所需的顶点重合，就能得到完全二部图 \(K_{3,3}\) 的球面嵌入，与欧拉公式矛盾。
+以该引理给出的两个对跖点为极点，比较各卦限在赤道上的截弧和完整经度区间，即可确定等号情形。余下三片未必共有顶点，但总能连续移至八面体删面构型，故忽略编号与整体旋转后最优排列空间道路连通。主定理、分类、反例、分阶段的显式 \(\mathrm{SO}(3)\) 路径、末段相对旋转相等及商空间道路连通性均经 Lean 4 验证。形式证明用行列式符号的奇偶性代替平面图论证。
+\par\smallskip
+\noindent\lbl{关键词}\quad 正球面三角形\quad 球面填充\quad 卦限\quad 对跖点\quad 平面图
+\par\endgroup
+\vspace{8pt}
+{\color{rulecol}\hrule height .55pt}
+\secx{问题与主定理}
+在 \(\Sph=\{x\in\R^3:\norm{x}=1\}\) 上，取三条线性无关的单位向量，将它们的非负线性组合所成的锥与 \(\Sph\) 相交，得到闭凸球面三角形。三边均取短大圆弧，三边等长时称为正球面三角形。内部均指相对于球面的内部。
+
+按文献 \cite{HS} 的记法，以 \(\theta^*(7)\) 表示七个全等正球面三角形在内部两两不交的条件下，公共内角所能达到的上确界。猜想 5.12 中的半球分解及其与刚性的区别见第 8.3 节。
+\par\smallskip
+\noindent\lbl{主定理}\quad
+\(\theta^*(7)=90^\circ\)。在任一达到此值的排列中，都可选取一个单位向量 \(p\)，使其中四个三角形共有顶点 \(p\)，并恰好铺满半球
+\(H_p=\{x\in\Sph:x\cdot p\ge 0\}\)。
+其余三个均在 \(H_{-p}\) 内。
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[scale=1.32]
+\begin{scope}[shift={(-2.45,0)}]
+  \foreach \t/\c in {0/mist,90/cool!26,180/mist,270/cool!26}{
+    \fill[\c] (0,0)--(\t:1.2) arc[start angle=\t,delta angle=90,radius=1.2]--cycle;
+    \draw[petrol,semithick](0,0)--(\t:1.2);}
+  \draw[petrol,semithick] (0,0) circle(1.2);
+  \fill[petrol] (0,0) circle(1.55pt) node[above right,inner sep=2pt] {\small \(p\)};
+  \node[font=\small] at (0,-1.5){\(H_p\)};
+\end{scope}
+\begin{scope}[shift={(2.45,0)}]
+  \foreach \t in {10,125,253}{
+   \filldraw[fill=warm!13,draw=warm,semithick] (0,0)--(\t:1.2) arc[start angle=\t,delta angle=90,radius=1.2]--cycle;}
+  \draw[slate,semithick] (0,0) circle(1.2);
+  \fill[warm] (0,0) circle(1.55pt) node[above right,inner sep=2pt,yshift=4pt] {\small \(-p\)};
+  \node[font=\small] at (0,-1.5){\(H_{-p}\)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\figtxt{1}{分别沿极轴观察两个半球。右图是一种可行排列，三处空隙可以不等宽。}
+主定理只要求一个半球被铺满。另一个半球上的三角形仍有活动余地，两个半球的分界经线也不必对齐。
+
+\nextr
+\secx{卦限与对跖点}
+设 \(e_1,e_2,e_3\) 是一组标准正交基。称
+\[
+ T(e_1,e_2,e_3)=
+ \{x\in\Sph:x\cdot e_i\ge 0,\ i=1,2,3\}
+\]
+为一个\textbf{闭卦限}，简称卦限。它的三个顶点为 \(e_1,e_2,e_3\)，三边的球面长度均为 \(\pi/2\)，三个内角均为直角。记 \(-T=\{-x:x\in T\}\)。
+
+有非空内部的闭凸球面多边形是其内部的闭包。若两个这样的多边形 \(P,Q\) 内部不交，则
+\begin{equation}\label{eq:closure}
+ (\inn P)\cap Q=P\cap(\inn Q)=\varnothing .
+\end{equation}
+事实上，若 \(Q\) 有一点在 \(\inn P\) 中，则该点附近就有 \(Q\) 的内点属于 \(\inn P\)。
+
+\lem{对跖相交}\label{lem:antipodal}
+若两个卦限 \(T,T'\) 内部不交，则 \(T\cap(-T')\ne\varnothing\)。
+\pf
+先证一个分离事实。设 \(v_1,\ldots,v_N\) 是有限个向量，\(N\ge1\)。若不存在严格正系数的零组合 \(\sum_i\lambda_i v_i=0\)，则存在单位向量 \(n\) 使所有 \(n\cdot v_i\ge0\)。
+
+在所有非负系数的零组合中，选取正系数个数最多的一组，正系数的下标集记为 \(A\)，允许 \(A\) 为空。设 \(L\) 为相应向量张成的子空间。\(L\) 的每个向量都能用这些向量的非负组合表示，因为可在任一线性表示中加上充分多倍的上述零组合。
+
+因 \(A\) 不含全部下标，可将其余向量正交投影到 \(L^\perp\)，记投影的凸包为 \(K\)。必有 \(0\notin K\)。否则其余向量的某个凸组合落在 \(L\) 内。把它的相反向量用 \(A\) 中向量的非负组合表示，两式相加并加上所选零组合，便得到正系数更多的零组合，矛盾。
+
+有限点集的凸包 \(K\) 是紧致凸多面体，故可取其中离原点最近的点 \(w\)。若某个 \(y\in K\) 使 \(w\cdot(y-w)<0\)，则在
+\[
+ \norm{w+t(y-w)}^2=\norm w^2+2t\,w\cdot(y-w)+t^2\norm{y-w}^2
+\]
+中取充分小的 \(t>0\) 就得到 \(K\) 中更近的点，矛盾。故 \(w\cdot y\ge\norm w^2>0\)。于是 \(n=w/\norm w\) 与 \(A\) 中向量垂直，与其余向量的内积严格为正。分离事实得证。
+
+现在记两组顶点为 \(a_i,b_j\)（\(1\le i,j\le3\)）。向量组 \(a_1,a_2,a_3,-b_1,-b_2,-b_3\) 没有严格正系数的零组合，否则 \(\sum_i\alpha_i a_i=\sum_j\beta_j b_j\) 且所有系数为正，公共向量的单位方向即为两卦限的公共内点。故存在单位向量 \(n\) 使 \(n\cdot a_i\ge0,\ n\cdot b_j\le0\)，即 \(n\in T\cap(-T')\)。\fin
+
+\lem{半球与极点}\label{lem:pole}
+对任何单位向量 \(p\)，有 \(T\subseteq H_p\) 当且仅当 \(p\in T\)。
+\pf
+两者都等价于 \(p\) 与 \(T\) 的三个顶点的内积均非负。\fin
+
+\subx{四个卦限铺满半球的充分条件}
+若四个内部两两不交的卦限有共同顶点 \(p\)，它们都在 \(H_p\) 内，各从 \(p\) 沿一个直角范围的经线延伸至赤道。这四个方向区间内部不交，总长为一周，故恰铺满 \(H_p\)。
+
+
+\nextr
+\secx{七个卦限的顶点重合引理}
+给定内部两两不交的七个卦限 \(T_1,\ldots,T_7\)。记
+\[
+ \nu(x)=\#\{\,i:x\text{ 是 }T_i\text{ 的顶点}\,\}.
+\]
+\lem{顶点重合}\label{lem:key}
+存在 \(p\in\Sph\) 使得 \(\nu(p)\ge2\) 且 \(\nu(-p)\ge1\)。
+\pf
+反设对每个 \(x\in\Sph\) 都有
+\begin{equation}\label{eq:forbid}
+ \nu(x)\ge2\quad\Longrightarrow\quad\nu(-x)=0.
+\end{equation}
+记红色卦限 \(R_i=T_i\)，蓝色卦限 \(B_i=-T_i\)。同色卦限内部不交。
+由引理 \ref{lem:antipodal}，只要 \(i\ne j\)，就有 \(R_i\cap B_j\ne\varnothing\)。我们将在假设 \eqref{eq:forbid} 下选出其中九对画成球面图，导出矛盾。
+
+\subx{3.1\quad 特殊交叠的几何性质}
+若异色的 \(R,B\) 有公共内点，称它们有\textbf{交叠}。若至少一方有顶点严格位于另一方内部，称为普通交叠；其余交叠称为特殊交叠。仅在边界相接的情形稍后处理。
+
+\step{事实 A}
+特殊交叠 \(R\cap B\) 接触双方的每一条边。若 \(R\) 的顶点 \(x\) 在 \(B\) 的一条边的相对内部，则 \(x\) 的某个邻域内，\(R\) 的点全属于 \(B\)。
+
+
+\smallskip
+\noindent\begin{minipage}[c]{.38\linewidth}\centering
+\begin{tikzpicture}[scale=1,font=\small,thick, line join=round]
+  \fill[warm!12] (90:1.55)--(210:1.55)--(330:1.55)--cycle;
+  \fill[cool!12] (270:1.55)--(30:1.55)--(150:1.55)--cycle;
+  \begin{scope}
+   \clip (90:1.55)--(210:1.55)--(330:1.55)--cycle;
+   \fill[petrol!24] (270:1.55)--(30:1.55)--(150:1.55)--cycle;
+  \end{scope}
+  \draw[warm] (90:1.55)--(210:1.55)--(330:1.55)--cycle;
+  \draw[cool] (270:1.55)--(30:1.55)--(150:1.55)--cycle;
+  \foreach \t/\i in {90/1,210/2,330/3}{
+   \node[warm,inner sep=0pt] at (\t:1.85){\(p_{\i}\)};
+   \node[cool,inner sep=0pt] at (\t+180:1.85){\(q_{\i}\)};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.59\linewidth}
+\small\color{slate}\noindent\lbl{图 2}\quad 特殊交叠的一例。取正交单位向量 \(p_1,p_2,p_3\)，令
+\[
+ q_i=\tfrac23(p_1+p_2+p_3)-p_i .
+\]
+三个 \(q_i\) 也构成标准正交基。投影到三点 \(p_i\) 所在平面后，两个三角形关于重心对称，公共六边形接触全部六条边。
+\end{minipage}
+\par\smallskip
+一般地，记双方顶点分别为 \(p_i,q_j\)（\(1\le i,j\le3\)）。分三种情况证明。
+
+\step{（一）有公共顶点。}
+设 \(p_1=q_1\)。公共顶点已经接触双方各两条边。将公共内点向量减去它在 \(p_1\) 上的分量，所得非零向量在两组基的其余两个方向上都有正坐标，故其方向在两条对边上。此时若还有顶点落在对方边的相对内部，仍适用下一段的论证。
+
+\step{（二）一方顶点在对方的边内。}
+不妨设 \(p_1\) 在 \(q_2q_3\) 的相对内部。在 \(p_i\) 基下，设 \(q_1=(0,u,v)\)。有公共内点，故 \(u,v\) 至少一个为正。
+又 \(p_1\cdot q_2,p_1\cdot q_3>0\)，且 \(q_2,q_3\) 在 \(p_2,p_3\) 所张平面上的投影方向相反，因为 \(p_1\) 是它们的正系数组合。
+
+若 \(u,v\) 异号，则垂直于 \((u,v)\) 的这两个投影中，有一个的两坐标都为正。于是 \(q_2,q_3\) 中有一个严格在 \(R\) 内，矛盾。故 \(u,v\ge0\)，即 \(q_1\) 在 \(p_2p_3\) 上。
+交集含 \(p_1,q_1\)，已接触双方所有边。又 \(R\) 上恒有 \(x\cdot q_1\ge0\)，在 \(p_1\) 附近另两项 \(x\cdot q_2,x\cdot q_3\) 仍严格为正。这也证明了所述邻域性质。
+
+\nextr
+\step{（三）双方均无顶点属于对方。}
+正交矩阵 \(M=(p_i\cdot q_j)\) 的每行正负兼有。若某行全非负，则 \(p_i\in B\)。若全非正，则 \(B\) 中没有 \(R\) 的内点。列也同理。
+
+若 \(M_{11}=0\)，第一行和第一列各自的其余两项异号。
+由第一列与第二、三列正交，后两列各自的末两项必同号且非零（若皆为零，则第一行有元素绝对值为 \(1\)）。每列都正负兼有，故第二、三列逐项异号，违反正交。重排下标可知 \(M\) 没有零元。
+
+两行中各自唯一的异号元素不能在同一列，否则两行对应元素之积全部同号。把这些异号元素排在对角线上。若三行的多数符号不全相同，就有一行的多数符号与其余两行相反，该行的对角元所在列将全部同号，仍然矛盾。故符号表只有两种可能：
+\[
+ \begin{pmatrix}-&+&+\\+&-&+\\+&+&-\end{pmatrix}
+ \quad\text{或}\quad
+ \begin{pmatrix}+&-&-\\-&+&-\\-&-&+\end{pmatrix}.
+\]
+若为后者，公共内点在两组基下的坐标列 \(z\) 和 \(Mz\) 都严格为正，但每个分量都满足 \(0<(Mz)_i<M_{ii}z_i\le z_i\)，与 \(\norm{Mz}=\norm z\) 矛盾。
+
+故为前者。令 \(w=q_1-(q_1\cdot p_1)p_1\)，则
+\[
+ \begin{aligned}
+ w\cdot p_1&=0, & w\cdot p_2,\ w\cdot p_3&>0,\\
+ w\cdot q_1&=1-(q_1\cdot p_1)^2>0, &
+ w\cdot q_j&=-(q_1\cdot p_1)(p_1\cdot q_j)>0\quad(j=2,3).
+ \end{aligned}
+\]
+故 \(w\) 的方向在 \(p_2p_3\) 的相对内部，也在 \(B\) 的内部。循环换标，再交换双方，即得事实 A。
+
+\subx{3.2\quad 特殊交叠形成匹配}
+\step{事实 B}
+在假设 \eqref{eq:forbid} 下，每个卦限至多参与一次特殊交叠。
+
+若 \(R\) 与两个不同的蓝色卦限 \(B,B'\) 都特殊交叠，则 \(K=R\cap B\) 和 \(K'=R\cap B'\) 都有正面积，内部不交，且都接触 \(R\) 的三条边。由球心向 \(R\) 三顶点所在平面作中心投影。该投影在 \(R\) 上把短大圆弧映成线段，把 \(K,K'\) 映成凸多边形。
+
+设所得多边形 \(P,Q\) 的顶点分别为 \(y_i,z_j\)。若差向量 \(y_i-z_j\) 有严格正系数的零组合，归一化并移项便得一点，能分别写成两组顶点的严格正凸组合。因 \(P,Q\) 都有正面积，这一点必在二者内部，矛盾。在平面内用引理 \ref{lem:antipodal} 的分离事实，得单位向量 \(n\) 使 \(\min_i n\cdot y_i\ge\max_j n\cdot z_j\)。于是有直线将两多边形分置于两个闭半平面。
+
+若分隔线不过原三角形的顶点，就有一边严格落在一侧，另一侧的多边形不能接触它。分隔线也不能包含整条边，因为两多边形均有正面积。
+
+
+故分隔线恰过一个顶点 \(x\)。若另两顶点严格同侧，三角形与对侧闭半平面的交集就只有 \(x\)，其中一个多边形的面积将为零。故另两顶点严格分居两侧。从 \(x\) 发出的两条边各有一条只能在 \(x\) 处接触另一侧多边形，故两个多边形都包含 \(x\)。回到球面，因 \(R,B\) 特殊交叠，\(R\) 的顶点 \(x\) 不在 \(B\) 内部。若 \(x\) 在 \(B\) 的边内，事实 A 使 \(R\) 在 \(x\) 附近全落入 \(B\)，而 \(K'\) 的内点任意接近 \(x\)，与 \eqref{eq:closure} 矛盾。所以 \(x\) 是 \(B\) 的顶点，同理也是 \(B'\) 的顶点。于是 \(\nu(-x)\ge2\) 且 \(\nu(x)\ge1\)，违反 \eqref{eq:forbid}。交换两色即得全部结论。
+
+\nextr
+\subx{3.3\quad 选取三红三蓝并切去普通交叠}
+取对跖像可知，\(R_i,B_j\) 特殊交叠当且仅当 \(R_j,B_i\) 特殊交叠。又 \(R_i\cap B_i=\varnothing\)，故由事实 B，特殊交叠在七个指标上形成匹配。任意补成三对，重编号为 \((1,2),(3,4),(5,6)\)，剩下 \(7\)。只保留
+\[
+ R_1,R_2,R_7\qquad\text{与}\qquad B_3,B_4,B_5 .
+\]
+两组指标不交且没有匹配边跨组，故九对异色卦限都相交且均无特殊交叠。下文只讨论这六片。
+
+设 \(R\) 的顶点 \(a\) 严格位于 \(B\) 内。对一切 \(v\in B\)，都有 \(a\cdot v>0\)，所以 \(R\) 的对边与 \(B\) 不交。从 \(a\) 出发的两条边的另一端点都在 \(B\) 外，故各自穿出 \(B\) 一次，退出点记为 \(X,Y\)。由凸性，除退出点外，从 \(a\) 到这两点的弧都在 \(B\) 内部，故
+\[
+ \partial R\cap\partial B=\{X,Y\}.
+\]
+将 \(R\cap B\) 中心投影到 \(R\) 三顶点所在的平面。这是一个平面凸多边形，其顶点只能是边界交点或者一方严格落在对方内部的顶点。一个卦限的两个内点内积严格为正，故不可能有两个互相垂直的顶点同时严格位于另一卦限内部。
+
+若 \(B\) 没有顶点严格落在 \(R\) 内，则交多边形为 \(aXY\)。若 \(B\) 有一个顶点 \(b\) 严格在 \(R\) 内，则从 \(b\) 出发的两条边也恰在 \(X,Y\) 处穿出，交多边形为 \(aXbY\)。此时 \(XY\) 是对角线，\(a,b\) 位于其两侧。
+\begin{center}
+\begin{tikzpicture}[scale=.96,line join=round,font=\small]
+ \begin{scope}[shift={(-3.48,0)}]
+ \coordinate (a) at (0,1.1);
+ \coordinate (x) at (-.825,0); \coordinate (y) at (.825,0);
+ \filldraw[fill=warm!11,draw=warm,thick] (-1.8,-1.3)--(a)--(1.8,-1.3)--cycle;
+ \filldraw[fill=cool!10,draw=cool,thick] (-2,0)--(0,2.15)--(2,0)--cycle;
+ \filldraw[draw=warm,fill=warm!20!mist,thick] (x)--(a)--(y);
+ \draw[petrol,line width=1.25pt](x)--(y);
+ \foreach \v/\pos/\m in {a/above/a,x/above left/X,y/above right/Y}{
+   \fill[ink] (\v) circle (1.4pt) node[\pos,inner sep=2pt] {\(\m\)};}
+ \node[warm] at (0,-.85){\(R\)};\node[cool] at (.86,.83){\(B\)};
+ \end{scope}
+ \begin{scope}[shift={(3.48,.4)}]
+ \coordinate (a) at (0,.8); \coordinate (b) at (0,-.8);
+ \coordinate (x) at (-.64,0); \coordinate (y) at (.64,0);
+ \filldraw[fill=warm!11,draw=warm,thick] (-2,-1.7)--(a)--(2,-1.7)--cycle;
+ \filldraw[fill=cool!10,draw=cool,thick] (-2,1.7)--(b)--(2,1.7)--cycle;
+ \fill[fill=warm!20!mist](x)--(a)--(y)--(b)--cycle;
+ \draw[warm,thick](x)--(a)--(y);
+ \draw[cool,thick](x)--(b)--(y);
+ \draw[petrol,line width=1.25pt](x)--(y);
+ \foreach \v/\pos/\m in {a/above/a,b/below/b,x/left/X,y/right/Y}{
+   \fill[ink] (\v) circle(1.4pt) node[\pos,inner sep=2pt] {\(\m\)};}
+ \node[warm] at (1,-1.28){\(R\)};\node[cool] at (1,1.28){\(B\)};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\figtxt{3}{普通交叠的两种局部示意。左图只切去一个角块，右图切去两个，均保留 \(XY\)。}
+在球面上沿 \(\arcxy\) 从 \(R\) 切去含 \(a\) 的角块，保留 \(\arcxy\)。若存在 \(b\)，对 \(B\) 作同样的切割。双方的公共部分于是恰为 \(\arcxy\)。
+
+\step{同时切割的合法性}
+因 \(a\) 严格在 \(B\) 内，从 \(a\) 到保留弧上任一点的短弧除末端外都在 \(B\) 内部。这些弧扫过整个角块，故从 \(R\) 删去的每一点都严格位于 \(B\) 内。由 \eqref{eq:closure} 不可能属于另一个蓝色卦限。蓝方的切割同理。所以不同切割不会破坏其他红蓝接触。
+
+同一卦限的每个顶点至多切一次。每条边至多从两端各删去一段，所删的两段互不相交，即使退出点重合也保留该点。故每条边上均有相对内点留下。投影后三边各取一个这样的点，三点不共线，故切后六个闭凸多边形均有正面积，内部两两不交。
+
+\nextr
+\subx{3.4\quad 单点接触的局部分类}
+普通交叠经切割后留下一条公共弧。原来仅在边界相接的异色卦限，其交集由凸性知为一段弧或一个点，且完整保留。
+
+\step{事实 C}
+在六个选定的卦限中，每个球面点 \(x\) 至多是一个异色对的单点交集。
+
+只需讨论确有这种接触的点。由 \eqref{eq:closure}，任何经过 \(x\) 的卦限都以 \(x\) 为边界点。在 \(x\) 的邻域作中心投影 \(y\mapsto y/(x\cdot y)\)，投到切平面 \(x\cdot z=1\) 上。经过 \(x\) 的边精确变为直线段。顶点处占一个直角，边的相对内点处占一个闭半平面。下文只比较这些角形在 \(x\) 处的方向。单点接触的两个角形没有公共方向，否则有一小段公共弧。特别地，两个闭半平面不可能只在一点接触。
+
+\step{（一）只有一色在此有顶点。}
+设为红色。经过 \(x\) 的蓝色半平面至多两个。一个蓝色半平面至多与一个红色直角单点接触，因为两个内部不交的直角不能同时严格放在长 \(180^\circ\) 的开方向区间内。
+
+若有两次接触，两个蓝色半平面恰好互补。每个参与接触的红色直角都严格落在另一个蓝色半平面内。设该红色卦限的顶点为 \(x,u,v\)，这个包含它的蓝色半平面所对应的边的对顶点为 \(q\)。于是
+\[
+ q\cdot x=0,\qquad q\cdot u>0,\qquad q\cdot v>0.
+\]
+故 \(q\) 在红色对边 \(uv\) 的相对内部。红色顶点 \(u,v\) 均垂直于蓝色卦限中的 \(x\)，不可能严格在蓝色卦限内。另两个蓝色顶点均垂直于红色卦限中的 \(q\)，也不可能严格在红色卦限内。两者在 \(x\) 附近有公共内点，故为特殊交叠，与选法矛盾。
+
+\step{（二）两色在此都有顶点。}
+由 \eqref{eq:forbid}，红蓝各恰有一个顶点在此，记相应卦限为 \(R,B\)。此外每一色至多还有一个卦限以边经过 \(x\)，记为 \(R',B'\)。可能的单点接触只有
+\[
+ (R,B),\qquad (R,B'),\qquad (R',B).
+\]
+实际上后两对都不可能是单点接触。若 \(R,B'\) 只交于 \(x\)，则 \(R\) 的直角严格落在 \(B'\) 的补半平面内。因 \(B,B'\) 同色，\(B\) 的直角也在这个闭半平面内。两个长 \(90^\circ\) 的区间同处长 \(180^\circ\) 的闭区间，其中一个不碰端点，必有正长度交集。故 \(R,B\) 有公共内点。除共有顶点 \(x\) 外，两片的其余顶点都与 \(x\) 垂直，不可能在对方内部。故为特殊交叠，矛盾。交换两色排除 \(R',B\)。只剩 \(R,B\) 一种可能，事实 C 得证。
+
+\begin{center}
+\begin{tikzpicture}[scale=.92,thick,font=\small]
+\foreach \x in {0,3,6}{
+ \draw[slate,dashed] (\x,1.45)--++(1.05,0);
+}
+\foreach \x/\i in {0/1,1.05/2,3/3,4.05/4,6/5,7.05/6,9/7}{
+ \node[draw=slate,circle,fill=white,inner sep=3pt] at (\x,1.45) {\(\i\)};
+}
+\foreach \x/\i in {0/1,1.05/2,9/7}{
+ \draw[warm,->] (\x,1.04)--(\x,.45);
+ \node[warm] at (\x,.13) {\(R_{\i}\)};
+}
+\foreach \x/\i in {3/3,4.05/4,6/5}{
+ \draw[cool,->] (\x,1.04)--(\x,.45);
+ \node[cool] at (\x,.13) {\(B_{\i}\)};
+}
+\end{tikzpicture}
+\end{center}
+\figtxt{4}{虚线表示补足后的匹配。取左端一对及未匹配指标为红色，从另外两对中选三个蓝色指标，舍去指标 \(6\)。}
+
+\nextr
+\subx{3.5\quad 九个连接点与球面图}
+为九对异色多边形各取一个连接点。先取全部单点交集，由事实 C，这些点互异。对其余各对，在公共弧的相对内部依次取点并避开先前所取的有限个点。这样就得到九个互异的连接点。
+
+在六个多边形内各取一个内点为中心，把它与本片的三个连接点分别用短大圆弧相连。中心与连接点同属一个卦限，且中心在卦限内部，故两点内积为正，短弧唯一且长小于 \(\pi/2\)。由凸性，短弧除连接点外都在多边形内部。
+
+每个多边形都是其内部的闭包。因各片内部不交，一片的内点不能属于另一片，故连接点必在所涉两片的边界上。不同片的弧只能在共同的连接点相遇。同一中心发出的两条弧若在别处相遇，因弧长小于 \(\pi/2\)，它们必沿同一方向出发。较近的连接点便是该片的内点，矛盾。
+
+于是每个连接点处的两条弧拼成一条边，得到完全二部图 \(K_{3,3}\) 的球面嵌入。该图连通、简单，每条边都属于一个四边形，故没有桥。又因二部图无奇圈，每个面的边界长度至少为四。记面数为 \(F\)，则
+\[
+ 4F\le 2E,\qquad V-E+F=2
+ \quad\Longrightarrow\quad E\le 2V-4 .
+\]
+但 \(V=6,\ E=9>8\)，矛盾。引理 \ref{lem:key} 得证。\fin
+
+\step{边界接触的作用}
+若七个闭卦限两两无公共点，则同色卦限互不相交，九个连接点自然互异。引理 \ref{lem:key} 还允许同色卦限沿边或在顶点相接，这正是等号分类所需的情形。事实 C 保证这些退化接触不会迫使两条边共用连接点。
+
+\nextr
+\secx{公共内角的最优值}
+设一个正球面三角形的顶点为 \(a,b,c\)，边长为 \(s\)，记
+\[
+ q=a\cdot b=b\cdot c=c\cdot a=\cos s .
+\]
+由 \(a,b,c\) 线性无关知 \(a+b+c\ne0\)，故 \(\norm{a+b+c}^2=3+6q>0\)。又因三点互异，\(q<1\)。合起来得到 \(-\tfrac12<q<1\)。
+在 \(a\) 处，两条边的方向分别为 \(b-qa,c-qa\)。这是因为边所在的大圆平面与 \(a\) 处切平面相交于相应的切线。因此公共内角 \(\theta\) 满足
+\begin{equation}\label{eq:angle}
+ \cos\theta
+ =\frac{(b-qa)\cdot(c-qa)}{\norm{b-qa}\,\norm{c-qa}}
+ =\frac{q-q^2}{1-q^2}=\frac{q}{1+q}.
+\end{equation}
+所以 \(\theta>90^\circ\) 等价于三个顶点两两内积为负，而 \(\theta=90^\circ\) 恰好对应卦限。
+
+\step{在内部放入一个闭卦限。}
+设 \(a,b,c\) 线性无关且两两内积为负。以下构造不要求三边相等。对非零向量 \(v\)，记 \([v]=v/\norm v\)。取充分小的 \(\varepsilon>0\)，使
+\[
+ x=[a+\varepsilon(b+c)]\quad\text{满足}\quad x\cdot b<0,\quad x\cdot c<0.
+\]
+再依次作正交投影并归一化，令
+\[
+ y=[b-(b\cdot x)x],\qquad
+ z=[c-(c\cdot x)x-(c\cdot y)y].
+\]
+这里 \(c\cdot y<0\)，因为 \(c\cdot b-(b\cdot x)(c\cdot x)<0\)。故 \(x,y,z\) 都是 \(a,b,c\) 的严格正系数组合，特别地两个待归一化的投影都非零。它们两两垂直，因而 \(T(x,y,z)\) 的每一点都是 \(a,b,c\) 的严格正系数组合，整个闭卦限均在原三角形内部。
+
+\step{推论（钝角三面角）}
+共顶点、内部两两不交且所有面角均为钝角的凸三面角至多有六个。事实上，截以顶点为球心的单位球面，每片的三个单位棱向量两两内积为负。由上述构造，每片内部含一个闭卦限。若有七片，所得七个闭卦限两两无公共点，违反引理 \ref{lem:key}。
+
+三面角上界只用到闭卦限两两无公共点的情形。等号分类则需要引理 \ref{lem:key} 允许边界接触，特别是单点接触。
+
+\step{第一部分的结论}
+由 \eqref{eq:angle} 和此推论，七片的公共内角至多为 \(90^\circ\)。另一方面，三个坐标平面所分成的八个卦限中任取七个即达到 \(90^\circ\)。故
+\[
+ \boxed{\theta^*(7)=90^\circ}.
+\]
+
+\secx{选择极轴与划分类型}
+由 \eqref{eq:angle}，现在只需研究七个内部两两不交的闭卦限。取引理 \ref{lem:key} 所给的对跖点为南、北极，记北极为 \(p\)，南极为 \(-p\)。对调两极后可设 \(a=\nu(p)\ge b=\nu(-p)\)。一个极点至多容纳四个直角。若 \(a=4\)，由第 2 节已经得到所需的四个卦限。以下设
+\begin{equation}\label{eq:ab}
+ 2\le a\le3,\qquad 1\le b\le a .
+\end{equation}
+
+
+\nextr
+\subx{5.1\quad 三类不以两极为顶点的卦限}
+称以 \(p\) 或 \(-p\) 为顶点的卦限为北极卦限或南极卦限。由 \eqref{eq:closure}，没有卦限以极点为内点。因此，其余卦限的三个顶点不能全在同一开半球 \(x\cdot p>0\) 或 \(x\cdot p<0\) 中。若有两个顶点在赤道上，第三个就必为极点。由此只余三类。表中“北”“南”均指严格在相应半球内。
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}clc@{}}
+\toprule
+类型 & 三个顶点的位置 & 数量\\
+\midrule
+\(\U\) & 两个在北，另一个在南或赤道上 & \(u\)\\
+\(\D\) & 两个在南，另一个在北或赤道上 & \(d\)\\
+\(\C\) & 北、南和赤道上各一个 & \(c\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+于是
+\begin{equation}\label{eq:total}
+ a+b+u+d+c=7 .
+\end{equation}
+以一个直角为经度单位，全周为 \(4\)。经度按模 \(4\) 计算，在长度小于 \(4\) 的同一闭弧内时，一律沿该弧展开成实数。每个极点卦限占据一个长 \(1\) 的经度区间，两个端点正是其赤道顶点的经度。
+
+\subx{5.2\quad 完整经度区间与赤道截弧}
+对其余卦限 \(T\)，记 \(J\) 为它的全部非极点的经度集合，\(I\) 为它在赤道上截出的部分的经度集合。称 \(I\) 为赤道截弧，允许退化为一点。记 \(v_h=v-(v\cdot p)p\) 为水平投影。经度与相应的水平单位向量将交替使用。
+
+\lem{经度区间}\label{lem:interval}
+对 \(\U,\D\) 类，若 \(I=[l,r]\)，则
+\begin{equation}\label{eq:interval}
+ 0\le r-l<1,\qquad J=[r-1,l+1].
+\end{equation}
+\(\U\) 类严格在北的非极点遍历 \(J\) 的全部经度，严格在南的点的经度必在 \((l,r)\) 中。\(\D\) 类南北对换。\(\C\) 类有 \(I=J\)，长为 \(1\)。
+
+\pf
+先看 \(\U\) 类，记严格在北的两个顶点为 \(x,y\)，另一个为 \(z\)。三顶点都不是极点，且 \(x_h\cdot y_h=-(x\cdot p)(y\cdot p)<0\)。由 \(p\) 在这组正交基下的展开式，
+\begin{equation}\label{eq:proj}
+ -(p\cdot z)z_h=(p\cdot x)x_h+(p\cdot y)y_h .
+\end{equation}
+若 \(z\) 严格在南，\(x_h,y_h\) 不共线，否则由 \eqref{eq:proj} 三顶点共面于过原点的平面。它们所张的较短方向区间记作 \([L,R]\)，则 \(1<R-L<2\)，且 \(z_h\) 的方向严格在其间。所有非负组合的水平方向都在此区间中，而边 \(xy\) 严格在北，已经给出整个区间。故 \(J=[L,R]\)。
+
+
+\nextr
+赤道上的单位向量属于 \(T\)，当且仅当它与 \(x_h,y_h,z_h\) 的内积都非负，即与 \([L,R]\) 中各方向的角距离都不超过 \(1\)。所以 \(I=[R-1,L+1]\)，这与 \eqref{eq:interval} 等价。若 \(w\in T\) 严格在南，则
+\[
+ w_h\cdot x_h=w\cdot x-(w\cdot p)(x\cdot p)>0,\qquad
+ w_h\cdot y_h>0 .
+\]
+故其经度严格在 \(R-1\) 与 \(L+1\) 之间。
+\begin{center}
+\begin{tikzpicture}[x=4.1cm,y=.88cm,font=\small,thick]
+ \foreach \y in {0,1}{\draw[rulecol] (-.16,\y)--(2.06,\y);}
+ \foreach \x in {.2,.62,1.2,1.62}{\draw[rulecol,dashed,thin] (\x,-.10)--(\x,1.10);}
+ \draw[cool,very thick] (.2,1)--(1.62,1);
+ \draw[warm,very thick] (.62,0)--(1.2,0);
+ \foreach \x/\t in {.2/L,1.62/R}{\fill[cool](\x,1)circle(1.8pt)node[above]{\(\t\)};}
+ \fill[warm](.62,0)circle(1.8pt)node[below]{\(l=R-1\)};
+ \fill[warm](1.2,0)circle(1.8pt)node[below]{\(r=L+1\)};
+ \node[cool,left] at (-.16,1){\(J\)};\node[warm,left] at (-.16,0){\(I\)};
+ \draw[slate,thin,<->] (.2,.66)--(1.2,.66) node[midway,fill=white,inner sep=1.5pt]{\(1\)};
+ \draw[slate,thin,<->] (.62,.32)--(1.62,.32) node[midway,fill=white,inner sep=1.5pt]{\(1\)};
+\end{tikzpicture}
+\end{center}
+\figtxt{5}{非退化时的两个区间。两条双向箭头分别表示 \(r-L=1\) 和 \(R-l=1\)。}
+
+\step{退化情形。}
+若 \(z\) 在赤道上，边 \(xy\) 经过北极 \(p\)，除极点外只给出两种经度。此时 \(x_h,y_h\) 方向相反且都垂直于 \(z\)。由顶点内积条件，赤道截弧只有 \(\{z\}\)，卦限全部位于闭北半球。任一非极点的水平单位方向 \(h\) 满足 \(h\cdot z\ge0\)。
+
+反之，任给这样的 \(h\)，取充分小的 \(\varepsilon>0\)。由于
+\[
+ (p+\varepsilon h)\cdot x>0,\quad
+ (p+\varepsilon h)\cdot y>0,\quad
+ (p+\varepsilon h)\cdot z=\varepsilon h\cdot z\ge0 ,
+\]
+向量 \(p+\varepsilon h\) 的单位方向在 \(T\) 中，严格在北且经度为 \(h\)。所以 \(J\) 是以 \(z\) 为中点的闭半圆，\eqref{eq:interval} 仍然成立。交换南北即得 \(\D\) 类的结论。
+
+\smallskip
+\noindent\begin{minipage}[c]{.37\linewidth}\centering
+\begin{tikzpicture}[line cap=round,>=Stealth,font=\small]
+  \fill[cool!10](0,0)--(1.64,0) arc[start angle=0,end angle=180,radius=1.64]--cycle;
+  \draw[cool,very thick](1.64,0) arc[start angle=0,end angle=180,radius=1.64];
+  \draw[slate,->] (0,0)--(1.45,0)node[below]{\(x_h\)};
+  \draw[slate,->] (0,0)--(-1.45,0)node[below]{\(y_h\)};
+  \draw[petrol,->] (0,0)--(36:1.64) node[above right]{\(h\)};
+  \draw[slate,dashed] (0,0)--(0,1.64);
+  \fill[ink](0,0)circle(1.5pt) node[below]{\(O\)};
+  \fill[warm](0,1.64)circle(2.1pt) node[above]{\(z\)};
+  \node[cool] at (137:1.98){\(J\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.59\linewidth}
+\small\color{slate}\noindent\lbl{图 6}\quad 从极轴方向看退化情形的水平投影。边 \(xy\) 投到过原点的线段上。图中的半圆表示可取的水平方向，只有中点 \(z\) 是卦限上的赤道点。
+\end{minipage}
+\par\smallskip
+\step{两侧各有一个顶点的情形。}
+对 \(\C\) 类，设赤道顶点为 \(z\)，另外两个顶点为 \(x,y\)。因 \(x_h,y_h\) 都垂直于 \(z\)，且 \(x_h\cdot y_h=-(x\cdot p)(y\cdot p)>0\)，两者同向，记其单位方向为 \(m\)。边 \(xy\) 在相对内部与赤道交于 \(m\)。因此 \(J=I\) 就是从 \(z\) 到 \(m\) 的长 \(1\) 的短弧。在经度 \(m\) 处沿经线向南、向北各走一小段都仍在边 \(xy\) 上。\fin
+
+\step{互不相交的限制。}
+三类中，正长度截弧 \(I\) 的每个内点都严格在相应卦限内。这对 \(\U,\D\) 类由三个内积都为正得出，对 \(\C\) 类由 \(m\) 为 \(x,y\) 的正组合得出。因此各 \(I\) 的内部互不相交，也要避开所有极点卦限的赤道边。由 \eqref{eq:closure}，\(\U\) 类的 \(J\) 须避开北极卦限经度区间的内部，\(\D\) 类同理避开南极卦限，\(\C\) 类同时受两侧限制。
+
+
+\nextr
+\secx{同侧卦限的数量限制}
+\lem{共同半圆}\label{lem:semicircle}
+若两个 \(\U\) 类的 \(J\) 同在一个闭半圆内，则两卦限有公共内点。若一个 \(\U\) 类和一个 \(\C\) 类的 \(J\) 同在一个闭半圆内且两卦限内部不交，则半圆中点必为该 \(\C\) 类的赤道顶点。将 \(\U\) 换成 \(\D\) 后结论相同。
+
+\pf
+以半圆中点对应的赤道单位向量为 \(m\)。两个卦限都在 \(H_m\) 中，故由引理 \ref{lem:pole} 都含 \(m\)。对 \(\U\) 类沿用引理 \ref{lem:interval} 的记号。必有 \(m\cdot z>0\)，否则 \(m\) 是 \(x,y\) 的非负组合，不可能在赤道上。因此对充分小的 \(\varepsilon>0\)，\(m+\varepsilon p\) 与三个顶点的内积全为正。沿经线从 \(m\) 向北走一小段便进入该卦限的内部。
+
+两个 \(\U\) 类就会有公共内点。若另一个是 \(\C\) 类而 \(m\) 不是它的顶点，则 \(m\) 在该卦限内部或在连接南北两顶点的边内，沿经线向北走一小段仍属于它。这与 \eqref{eq:closure} 矛盾。向南的结论同理。\fin
+
+由此得到
+\begin{equation}\label{eq:counts}
+ \begin{aligned}
+ a=2&\ \Longrightarrow\ u\le1, & a=3&\ \Longrightarrow\ u=0,\\
+ b=2&\ \Longrightarrow\ d\le1, & b=3&\ \Longrightarrow\ d=0 .
+ \end{aligned}
+\end{equation}
+当 \(a=2\) 时，北极卦限留下的空隙总长为 \(2\)，每个 \(\U\) 类的 \(J\) 长度严格大于 \(1\)。若有两个，它们只能处于同一空隙，违反引理 \ref{lem:semicircle}。当 \(a=3\) 时空隙总长只有 \(1\)。南侧同理。又因每个 \(\C\) 类占去长 \(1\) 的赤道弧，
+\begin{equation}\label{eq:c}
+ a+c\le4,\qquad b+c\le4.
+\end{equation}
+
+\hypertarget{adjacent}{}\step{推论 5.1}
+若 \(a=2,\ u\ge1,\ c\ge1\)，则两个北极卦限的经度区间相邻。余下半圆的中点 \(m\) 是每个 \(\C\) 类的赤道顶点，且两个北极卦限都以 \(-m\) 为顶点。南北可互换。
+
+\pf
+\(\U\) 类的 \(J\) 长于 \(1\)，\(\C\) 类的 \(J\) 长 \(1\)，故二者不可能位于不同空隙。若共同空隙长小于 \(2\)，就可以用两个中点不同的闭半圆分别覆盖这一空隙。由引理 \ref{lem:semicircle}，两个中点都须是同一个 \(\C\) 类的唯一赤道顶点，矛盾。因此共同空隙恰长 \(2\)，所有 \(\C\) 类都在其中。两个北极卦限平分另一半圆，分点恰为 \(-m\)。\fin
+
+\step{极点处的角度限制。}
+若 \(\U\) 类的截弧退化为一点，则由引理 \ref{lem:interval} 的证明，\(p\) 在其一条边的相对内部，它在 \(p\) 处占两个直角。反过来，正长度截弧的 \(\U\) 类有严格在南的顶点，不含 \(p\)。设 \(\U,\D\) 类中截弧退化的数目分别为 \(u_0,d_0\)，则
+\begin{equation}\label{eq:poleangles}
+ a+2u_0\le4,\qquad b+2d_0\le4 .
+\end{equation}
+
+
+\nextr
+\subx{6.1\quad 两个截弧的端点必须严格分开}
+\lem{端点间距}\label{lem:strict}
+若两个内部不交的 \(\D\) 类卦限 \(D_1,D_2\) 的完整经度区间都包含在同一长 \(3\) 的区间内，在其中写 \(I_i=[l_i,r_i]\)，则
+\begin{equation}\label{eq:strict}
+ \boxed{\max\{|l_1-l_2|,\ |r_1-r_2|\}>1}.
+\end{equation}
+
+\pf
+平移经度使共用区间为 \([0,3]\)。由引理 \ref{lem:antipodal}，有 \(v\in D_1\) 且 \(-v\in D_2\)。两个卦限都不含北极，故这两点都不是极点。必要时互换下标，使 \(v\) 在闭北半球。设 \(v,-v\) 在 \([0,3]\) 内的经度分别为 \(\alpha,\beta\)，则由引理 \ref{lem:interval}，
+\[
+ |\beta-\alpha|=2,\qquad
+ \alpha\in[l_1,r_1],\qquad \beta\in[r_2-1,l_2+1].
+\]
+关键是后两处区间包含中，至少有一处严格落在内部。
+
+若 \(v\) 严格在北，则 \(v_h\) 与 \(D_1\) 的两个南侧顶点的水平投影的内积均严格为正，故 \(l_1<\alpha<r_1\)。若 \(v\) 在赤道上，则 \(-v\) 也在赤道上，而 \(r_2-l_2<1\)，故
+\[
+ r_2-1<l_2\le\beta\le r_2<l_2+1.
+\]
+即使 \(l_2=r_2\)，两端的严格不等号也成立。两种情形都给出
+\begin{equation}\label{eq:double}
+ r_2-1-r_1<\beta-\alpha<l_2+1-l_1 .
+\end{equation}
+若 \(\beta-\alpha=2\)，得 \(l_2-l_1>1\)。若 \(\beta-\alpha=-2\)，得 \(r_1-r_2>1\)。这就证明了 \eqref{eq:strict}。\fin
+
+\subx{6.2\quad 南极只有一个顶点时}
+\lem{南侧数量上界}\label{lem:three}
+在给定的七个卦限中，若 \(a\ge2,\ b=1\)，则 \(d\le2\)。
+
+\pf
+令唯一南极卦限的经度区间为 \([3,4]\)。每个 \(\D\) 类的 \(J\) 均在 \([0,3]\) 内。由 \eqref{eq:interval}，其截弧的端点满足
+\begin{equation}\label{eq:bounds}
+ 0\le l\le 2,\qquad 1\le r\le3,\qquad 0\le r-l<1 .
+\end{equation}
+由引理 \ref{lem:strict}，两截弧不能有包含关系，否则两左端点和两右端点的间距都小于 \(1\)。故可按左、右端点同时严格递增排列。每一步，左端点或右端点至少有一个增量严格大于 \(1\)。由 \eqref{eq:bounds}，两列各至多有一次这样的增量，所以 \(d\le3\)。
+
+若 \(d=3\)，两个增量必各出现一次。不能先有 \(r_2-r_1>1\) 再有 \(l_3-l_2>1\)，否则 \(r_2>2,\ l_2<1\)，与 \(r_2-l_2<1\) 矛盾。因此
+\begin{equation}\label{eq:jumps}
+ l_2-l_1>1,\qquad r_3-r_2>1 .
+\end{equation}
+
+
+\nextr
+由 \eqref{eq:bounds} 和 \eqref{eq:jumps} 得 \(l_1<1,\ l_2>1,\ r_2<2,\ r_3>2\)，并且
+\[
+ r_3-l_1=(r_3-r_2)+(r_2-l_2)+(l_2-l_1)>2.
+\]
+第一、三条截弧均有正长度。北极卦限的经度区间必须避开它们的内部，因而只能放在下列两段内：
+\[
+ [r_1,l_3]\quad\text{长至多为 }1,\qquad
+ [r_3,4+l_1]\quad\text{长严格小于 }2.
+\]
+每段至多放一个北极卦限，而 \(a\ge2\)，故 \(a=2\)，第一段必须恰长 \(1\)。由 \(r_1\ge1,\ l_3\le2\)，得到 \(r_1=1,\ l_3=2\)。两个北极卦限的经度区间为
+\begin{equation}\label{eq:remaining}
+ [1,2],\qquad [w,w+1],\qquad r_3\le w\le3+l_1.
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[x=2.35cm,y=1.04cm,font=\small,line cap=round]
+ \foreach \t in {1,2,3.07,4.07,5}{\draw[dashed,rulecol,thin](\t,-.5)--(\t,1.15);}
+ \foreach \t in {0,1}{\draw[rulecol,thin](0,\t)--(5.17,\t);}
+ \foreach \l/\r/\n in {.25/1/I_1,2/2.75/I_3,4.25/5/I_1+4}{
+   \draw[warm,line width=2.1pt](\l,1)--(\r,1)node[midway,above=3pt]{\(\n\)};
+   \fill[warm](\l,1)circle(1.75pt);\fill[warm](\r,1)circle(1.75pt);}
+ \fill[warm](1.5,1)circle(1.9pt)node[above=3pt]{\(I_2\)};
+ \foreach \t/\n in {.25/l_1,1/1,2/2,2.75/r_3,4.25/4+l_1,5/5}{
+   \node[below,inner sep=2pt] at (\t,1){\(\n\)};}
+ \foreach \l/\r in {1/2,3.07/4.07}{
+   \draw[cool,line width=2.1pt](\l,0)--(\r,0);
+   \fill[cool](\l,0)circle(1.75pt);\fill[cool](\r,0)circle(1.75pt);}
+ \foreach \t/\n in {1/1,2/2,3.07/w,4.07/w+1,5/5}{
+   \node[below,inner sep=2pt] at (\t,0){\(\n\)};}
+ \draw[petrol,thin,<->](2,-.52)--(3.07,-.52);
+ \draw[petrol,thin,<->](4.07,-.52)--(5,-.52);
+ \node[warm,left] at (0,1){截弧};
+ \node[cool,left] at (0,0){北极};
+\end{tikzpicture}
+\end{center}
+\figtxt{7}{假设 \(d=3\) 时的必要位置示意。图中 \(I_2\) 画成一点，箭头标出北侧空隙。}
+任何 \(\U\) 类或 \(\C\) 类的完整经度区间 \(J\) 只能位于 \([2,w]\) 或 \([w+1,5]\) 中。因 \(2<r_3\le w\le3+l_1<4\)，两个空隙都严格短于 \(2\)。故其截弧 \(I=[l,r]\) 必有正长度，且两类都满足 \(J=[r-1,l+1]\)。
+
+\step{若 \(J\subseteq[2,w]\)，}
+由 \(I\subseteq J\) 和 \(l+1\le w\) 得
+\[
+ 2\le l\le w-1\le2+l_1<r_3.
+\]
+于是 \(I\) 与第三条截弧 \([2,r_3]\) 的内部相交，矛盾。
+
+\step{若 \(J\subseteq[w+1,5]\)，}
+由 \(r-1\ge w+1\) 得
+\[
+ 4+l_1<r_3+2\le w+2\le r\le5.
+\]
+于是 \(I\) 与第一条截弧的平移 \([4+l_1,5]\) 的内部相交，仍然矛盾。
+
+所以 \(u=c=0\)。但此时总数仅为 \(a+b+d=2+1+3=6\)，与 \eqref{eq:total} 矛盾。故 \(d\le2\)。\fin
+
+
+\nextr
+\secx{最优排列中必有四个卦限共顶点}
+由 \eqref{eq:ab}、\eqref{eq:counts} 和引理 \ref{lem:three}，
+\[
+ a+u\le3,\qquad b+d\le3.
+\]
+结合 \eqref{eq:total} 和 \eqref{eq:c} 得 \(1\le c\le2\)。以下所说的经度点，均指赤道上具有该经度的点。
+
+\subx{7.1\quad 恰有一个 \texorpdfstring{\(\C\)}{C} 类}
+此时 \(a+u=b+d=3\)。记唯一的 \(\C\) 类卦限为 \(C\)。
+
+\step{（一）\(a=3\)。}
+三段北极区间和 \(C\) 的截弧铺满赤道。可取 \(C\) 的区间为 \([0,1]\)，三段北极区间为 \([1,2],[2,3],[3,4]\)。任何 \(\D\) 类的截弧都只能是一个点，故 \(d_0=d=3-b\)。由 \eqref{eq:poleangles} 得 \(b+2(3-b)\le4\)，即 \(b\ge2\)。
+
+若 \(b=3\)，则三个南极卦限也只能占据上述三个单位区间，经度 \(2\) 处就有四个卦限以它为顶点。若 \(b=2\)，则 \(d=1\)。在南侧用\hyperlink{adjacent}{推论 5.1}，两个南极卦限共有赤道顶点 \(-m\)，其中 \(m\) 为 \(C\) 的赤道顶点。因 \(m\) 的经度为 \(0\) 或 \(1\)，故 \(-m\) 的经度为 \(2\) 或 \(3\)，两者也都是两个北极卦限的公共顶点。
+
+\step{（二）\(a=b=2\)。}
+此时 \(u=d=1\)。在南、北两侧分别用\hyperlink{adjacent}{推论 5.1}，所得 \(m\) 都是 \(C\) 的唯一赤道顶点，因而四个极点卦限都以 \(-m\) 为顶点。
+
+\step{（三）\(a=2,\ b=1\)。}
+此时 \(u=1,\ d=2\)。由\hyperlink{adjacent}{推论 5.1}，取 \(C\) 的赤道顶点为经度 \(0\)，必要时反转经度正向，使 \(C\) 的区间为 \([0,1]\)。两段北极区间于是为 \([1,2],[2,3]\)。
+
+每个正长度的 \(\D\) 类截弧只能在 \([-1,0]\) 内。若两条都为正长度，则两个 \(J\) 都在 \([-2,1]\) 内，而两左端点和两右端点的间距都至多为 \(1\)，与引理 \ref{lem:strict} 矛盾。两条都退化又违反 \eqref{eq:poleangles}。故两条截弧分别为
+\[
+ [l,r]\subseteq[-1,0],\quad l<r,\qquad \{t\}.
+\]
+在唯一南极区间所留的长 \(3\) 的空隙内展开经度，取其表示为 \([k,k+3]\)，使它包含 \([0,1]\)。因 \(J=[r-1,l+1]\) 也含 \(0\)，且空隙长度小于全周，这个 \(J\) 在同一展开中仍取上述表示。另一个区间写成 \([t-1,t+1]\)。于是
+\[
+ -2\le k\le r-1\le-1,\qquad k+1\le t\le k+2,\qquad -1\le t\le1.
+\]
+由引理 \ref{lem:strict} 得 \(\max\{|t-l|,|t-r|\}>1\)。因 \(-1\le l<r\le0\)，只能是 \(t-l>1\)，故 \(0<t\le1\)。若 \(t<1\)，该点严格在 \(C\) 内。若 \(t=1\)，它在 \(C\) 的一条边内，沿经线向南走一小段仍在此边上，同时由引理 \ref{lem:semicircle} 证明中的经线论证，已进入截弧为 \(\{t\}\) 的 \(\D\) 类内部。两者均违反 \eqref{eq:closure}，故此情形不可能。
+
+
+\nextr
+\subx{7.2\quad 恰有两个 \texorpdfstring{\(\C\)}{C} 类}
+由 \eqref{eq:ab} 和 \eqref{eq:c} 得 \(a=2\)。两个北极卦限和两个 \(\C\) 类的赤道截弧共四段，均长 \(1\)，故恰好铺满赤道。所有 \(\U,\D\) 类的截弧都只能是一个点，即 \(u=u_0,\ d=d_0\)。由 \eqref{eq:poleangles} 和 \eqref{eq:total} 得
+\[
+ u\le1,\qquad d\le1,\qquad b+u+d=3 .
+\]
+
+\step{（一）\(b=2\)。}
+此时 \(u+d=1\)。在有 \(\U\) 或 \(\D\) 类的那一侧应用\hyperlink{adjacent}{推论 5.1}，可知该侧两个极点卦限相邻，而两个 \(\C\) 类的经度区间恰好平分其余半圆。另一侧的两个极点卦限也必须避开这两个 \(\C\) 类的区间内部，因而只能平分与前一侧相同的半圆。这个半圆的中点就是四个卦限的公共顶点。
+
+\step{（二）\(b=1\)。}
+此时 \(u=d=1\)。在北侧用\hyperlink{adjacent}{推论 5.1}，两个 \(\C\) 类共有赤道顶点 \(m\)。取其经度为 \(0\)，两个区间就是 \([-1,0],[0,1]\)。唯一的 \(\U\) 类有长 \(2\) 的完整经度区间，只能恰为 \([-1,1]\)，故它的赤道顶点也是 \(m\)。
+
+设唯一的 \(\D\) 类的赤道顶点经度为 \(t\)，取 \(-1\le t<3\)，其完整经度区间为 \([t-1,t+1]\)。若 \(-1<t<0\) 或 \(0<t<1\)，该顶点就在一个 \(\C\) 类内部。若 \(t=\pm1\)，则与第 7.1 节末尾相同，沿经线向南走一小段仍在一个 \(\C\) 类的边上，却已进入 \(\D\) 类内部。这些情形均不可能。
+
+只剩 \(t=0\) 或 \(1<t<3\)。若 \(1<t<3\)，唯一的南极卦限必须在 \([1,3]\) 内占据一个完整的单位区间，还须避开 \((t-1,t+1)\)。左右两侧的可用长度分别为
+\[
+ \max\{t-2,0\},\qquad \max\{2-t,0\},
+\]
+都严格小于 \(1\)。故 \(t=0\)，从而两个 \(\C\) 类和各一个 \(\U,\D\) 类共四个卦限以 \(m\) 为顶点。
+
+\subx{7.3\quad 半球铺砌}
+综上，总能找到四个卦限的公共顶点 \(p'\)。由第 2 节，四个卦限恰好铺满 \(H_{p'}\)。若余下任一卦限有一点严格位于这个半球内，由闭包性质，它也有内点严格位于这个半球内。在这片开集中避开铺砌的有限条边取一点，就会得到两个卦限的公共内点，矛盾。
+
+故其余三个卦限均在 \(H_{-p'}\) 中。结合第 4 节的最优值，主定理的两部分均得证。\fin
+\secx{另一半球内三个卦限的分类}
+固定上节得到的 \(H_{p'}\)，记 \(q=-p'\)，把其余三个卦限记为 \(S_1,S_2,S_3\)。由引理 \ref{lem:pole}，它们都含 \(q\)。事实上，
+\[
+ S_1\cap S_2\cap S_3=\{q\}.
+\]
+否则三者还含有从 \(q\) 到另一公共点的整条短弧。在弧上避开所有顶点取一点，由 \eqref{eq:closure}，它只能在每个卦限的边内。于是三个卦限在那里各占 \(180^\circ\)，矛盾。再用引理 \ref{lem:pole} 可知，\(H_q\) 是同时容纳这三个卦限的唯一闭半球。
+
+\nextr
+\subx{8.1\quad 固定铺满的半球}
+设 \(k\) 个卦限以边的相对内部经过 \(q\)，其余 \(3-k\) 个都以 \(q\) 为顶点。于是
+\[
+ (3-k)\cdot90^\circ+k\cdot180^\circ\le360^\circ,\qquad k\in\{0,1\}.
+\]
+
+\step{（一）三个卦限都以 \(q\) 为顶点。}
+它们各占一个 \(90^\circ\) 的经度区间。按圆周顺序记相邻区间的三个空隙为 \(g_1,g_2,g_3\)，则 \(g_i\ge0\)，且 \(g_1+g_2+g_3=90^\circ\)。反过来，任取这样的三个数和第一段的起始经度，就得到一个可行排列。
+
+\step{（二）两个卦限以 \(q\) 为顶点，第三个以边经过 \(q\)。}
+取 \(q=(0,0,-1)\)，记标准基为 \(e_x,e_y,e_z\)。第三个卦限中，经过 \(q\) 的边所对的顶点垂直于 \(q\)，可取为 \(v_1=-e_y\)。该卦限在 \(q\) 处占据 \(y\le0\) 一侧的整个半平面，另外两个直角只好相邻并恰好平分 \(y\ge0\) 一侧。故这两个卦限为
+\[
+ T(q,e_y,e_x),\qquad T(q,e_y,-e_x).
+\]
+第三个卦限的另两个顶点 \(v_2,v_3\) 在 \(xz\) 平面内，彼此垂直，\(q\) 在短弧 \(v_2v_3\) 的相对内部。令 \(v_2\) 的横坐标为正，则必有
+\[
+ v_2=(\cos\alpha,0,-\sin\alpha),\qquad
+ v_3=(-\sin\alpha,0,-\cos\alpha),\qquad 0<\alpha<90^\circ .
+\]
+反之，对每个这样的 \(\alpha\)，有 \(q=\sin\alpha\,v_2+\cos\alpha\,v_3\)。第三个卦限在 \(y\le0,\ z\le0\) 内，故与前两个内部不交。两类排法都可与 \(H_{p'}\) 上的任意四卦限铺砌相配。
+\begin{center}
+\begin{tikzpicture}[scale=1,font=\small,thick,line join=round,line cap=round]
+\begin{scope}[shift={(-3.35,0)},scale=1.27]
+ \fill[cool!14] (0,0)--(1,0) arc[start angle=0,end angle=90,radius=1]--cycle;
+ \fill[petrol!19] (0,0)--(0,1) arc[start angle=90,end angle=180,radius=1]--cycle;
+ \draw[slate,thin] (0,0) circle (1);
+ \draw[cool] (1,0) arc[start angle=0,end angle=180,radius=1]--(1,0);
+ \draw[cool] (0,0)--(0,1);
+ \filldraw[fill=warm!16,draw=warm] (-.5,0) arc[start angle=180,end angle=270,x radius=.5,y radius=1]
+ arc[start angle=270,end angle=360,x radius=.8660254,y radius=1]--cycle;
+ \fill[ink] (0,0)circle(1.5pt)node[below,inner sep=4pt]{\(q\)};
+ \fill[cool] (0,1)circle(1.35pt)node[above,inner sep=2pt]{\(e_y\)};
+ \fill[warm] (0,-1)circle(1.35pt)node[below,inner sep=2pt]{\(v_1\)};
+ \fill[warm] (-.5,0)circle(1.35pt)node[above,inner sep=2pt]{\(v_3\)};
+ \fill[warm] (.8660254,0)circle(1.35pt)node[above left,inner sep=2pt]{\(v_2\)};
+\end{scope}
+\begin{scope}[shift={(3,0.97)},scale=1.82]
+ \draw[slate,thin] (-1,0) arc[start angle=180,end angle=360,radius=1];
+ \draw[slate,thin] (-1.1,0)--(1.15,0)node[right]{\(x\)};
+ \draw[slate,dashed,thin] (0,0)--(0,-1);
+ \draw[slate,thin] (-30:1)--(0,0)--(-120:1);
+ \draw[petrol,thin] (.43,0) arc[start angle=0,end angle=-30,radius=.43];
+ \node[petrol] at (-15:.60){\(\alpha\)};
+ \draw[warm,very thick] (-120:1)arc[start angle=-120,end angle=-30,radius=1];
+ \fill[ink](0,0)circle(1.1pt)node[above,inner sep=2pt]{\(O\)};
+ \fill[ink](0,-1)circle(1.5pt)node[below,inner sep=4pt]{\(q\)};
+ \fill[warm](-120:1)circle(1.35pt)node[below left,inner sep=1.5pt]{\(v_3\)};
+ \fill[warm](-30:1)circle(1.35pt)node[below right,inner sep=1.5pt]{\(v_2\)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\figtxt{8}{第二类取 \(\alpha=30^\circ\)。左图为向 \(xy\) 平面的正投影，右图为 \(xz\) 平面截得的半圆。}
+
+\subx{8.2\quad 能否重选半球使余下三个卦限共有顶点}
+铺满半球的四个卦限都含其极点，故由角度之和知它们都以该点为顶点。第二类中，\(S_1,S_2,S_3\) 仅在 \(e_y\) 处有重复的赤道顶点。因此除 \(p'\) 外，只有 \(e_y\) 可能是四个卦限的公共顶点。
+
+若 \(e_y\) 是铺满一侧的赤道顶点，则恰有四个卦限以它为顶点。改选 \(H_{e_y}\) 后，余下的两个原铺砌卦限和倾斜卦限都以 \(-e_y\) 为顶点。若原铺砌的赤道顶点避开 \(e_y\)，例如取 \((\pm e_x\pm e_y)/\sqrt2\) 的四种符号组合，就无别的半球可选。此时余下三者共有极点，却不共有顶点。
+\nextr
+\linespread{1.235}\selectfont
+\subx{8.3\quad 猜想中的八面体类比与刚性问题}
+文献 \cite{HS} 第 5.5 节在猜想 5.12 中以正八面体删去一面作类比，随即说明该例中未铺满一侧的卦限可绕极轴转动。我们把猜想的结构断言理解为主定理中的半球分解。下文分别讨论铺满一个半球后，余下三片是否共有顶点，以及能否连续移动余下三片而得到八面体删面构型。
+
+\step{反例（余下三片不必共有顶点）}
+在第 8.1 节第二类中取 \(\alpha=45^\circ\)，令 \(p'=e_z,\ q=-e_z\)。取
+\[
+ u=(e_x+e_y)/\sqrt2,\qquad w=(-e_x+e_y)/\sqrt2 .
+\]
+北侧取 \(T(p',\varepsilon u,\delta w)\)，其中 \(\varepsilon,\delta\in\{-1,1\}\) 独立取值。南侧取
+\[
+ T(q,e_y,\pm e_x),\qquad
+ T\bigl(-e_y,(e_x-e_z)/\sqrt2,(-e_x-e_z)/\sqrt2\bigr).
+\]
+南侧前两片在 \(y\ge0\) 内，内部由 \(x\) 的符号分开。第三片在 \(y\le0\) 内，且 \(q\) 是其一条边的中点。七片因而组成最优排列。只有 \(p'\) 在四片中同时出现为顶点。由第 8.2 节，重选极轴或整体旋转都不能使余下三片共有顶点。故要求它们也以对极点为顶点会得到一个不成立的加强命题。
+
+\step{连续变形}
+固定铺满的一侧。若为第二类，使 \(\alpha\) 连续减至 \(0\)，第三片始终在 \(y\le0,\ z\le0\) 内，最终以 \(q\) 为顶点。现在按圆周次序给三片编号。保持第一段的起始经度不变，把三段之间的空隙换为
+\[
+ ((1-r)g_1,\ (1-r)g_2,\ g_3+r(g_1+g_2)),\qquad 0\le r\le1.
+\]
+各空隙非负且总长不变。最后将三片一同绕极轴旋转，使连续三段的端点与北侧赤道顶点对齐，即得正八面体删面构型。全程各片作刚体运动，内部始终两两不交。仅绕极轴旋转不会使倾斜片获得南极顶点，而删面终态的南三片都有该顶点。具体时间表与旋转矩阵见第 9.5 节。
+
+\step{推论（最优排列空间的道路连通性）}
+七片最优排列按整体旋转、七片重排及各片内部的顶点重排取商后，所得空间道路连通。这里先给最优排列的有序顶点数组赋予子空间拓扑，再取商拓扑。上述连续运动投影到商空间仍连续。正八面体的旋转群在八个面上传递，故所有删面终态代表同一点。将一条路径与另一条的逆路径拼接即得结论。
+
+\secx{主定理与第 8 节的 Lean 4 形式化}
+\subx{9.1\quad 形式命题与球面模型}
+随文项目 \texttt{Seven-Unified.zip} 中，入口文件 \texttt{Seven.lean} 给出无额外前提的定理
+\texttt{Seven.hass\_schlafly\_5\_12}。设 \(A\) 为所有可行内角组成的集合，\(\mathcal A(v,\theta)\) 表示七组三个顶点 \(v\) 构成公共内角为 \(\theta\) 的合法排列，\(\mathcal T(v)\) 表示主定理的半球分解。定理的类型 \texttt{Seven.MainTheorem} 展开为
+\[
+ \sup A=\pi/2\quad\land\quad \pi/2\in A\quad\land\quad
+ \forall v\,\bigl(\mathcal A(v,\sup A)\Rightarrow\mathcal T(v)\bigr).
+\]
+另有 \texttt{Seven.optimal\_attained} 直接证明 \(\pi/2\) 是 \(A\) 的最大元。
+
+\nextr
+\linespread{1.365}\selectfont
+\step{顶点与内角}
+为与第 8 节的极点记号区别，以 \(s\) 表示同一片内两个不同顶点的内积。按文献 \cite{HS} 第 2 节的小圆表示，\(0<R<\pi/2\) 时有
+\[
+ s=(3\cos^2R-1)/2,\qquad \det G=(1-s)^2(1+2s)>0,
+\]
+其中 \(G\) 是三个顶点的 Gram 矩阵。故 \texttt{Arrangement} 要求线性无关并未排除合法三角形。反之，公共边长给出所有片统一的 \(s\)，线性无关给出 \(-1/2<s<1\)。令
+\[
+ c=\frac{\sum_i v_i}{\norm{\sum_i v_i}},\qquad
+ h=c\cdot v_i=\sqrt{(1+2s)/3}.
+\]
+则 \((v_i-hc)/\sqrt{1-h^2}\) 两两内积为 \(-1/2\)，恢复了半径 \(\arccos h\) 的小圆上等间隔三点。切向量 \(v_j-sv_i\) 给出 \(\cos\theta=s/(1+s)\)。即便计入极限半球，也不可能排下七个内部不交的半球。
+
+\step{内部与覆盖}
+同一开半球内，归一化的非负组合给出短弧球面凸包。\texttt{Seven/Sphere.lean} 中的 \texttt{triangle\_interior} 证明球面相对内部恰对应严格正组合，允许边界接触。\par
+\texttt{SphericalTiles} 用单射选出四片，逐点断言其并恰等于 \(H_p\)，其余每片都包含于 \(H_{-p}\)。任意单位极点均可旋至北极。反过来，最优时每片为卦限，位于 \(H_p\) 内的一片与赤道至多交于长 \(\pi/2\) 的弧，因为赤道上的非负组合只能使用赤道顶点。四片须盖满赤道，故每片必有两个赤道顶点，第三个顶点只能是 \(p\)。这解释了形式命题中显式写出的公共顶点条件。
+
+\subx{9.2\quad 从行列式符号到顶点重合}
+形式证明与第 3 节使用相同的三红三蓝选取，最后用奇偶性代替欧拉公式。若引理失败，\texttt{grid\_of\_failure} 选出三红三蓝六个卦限，九对异色卦限均相交，但无特殊交叠，允许仅在边界接触。切割平面、各片中心与九个连接点给出 \(K_{3,3}\) 的九条两段路径。没有公共端点的两条路径彼此分离。单点接触时，行列均不同的两对不能被迫选用同一点。分离条件是开条件，故可将辅助路径置于一般位置。
+
+引入辅助向量 \(Q\)，以 \([abc]\) 表示 \(\det(a,b,c)\) 的符号。对有向段 \(ab\) 和测试点 \(x\)，令
+\[
+ (A,B,C,D)=([Qab],[Qax],[Qbx],[abx]).
+\]
+若 \(A=B\ne C\)，则依 \(A=D\) 或 \(A\ne D\) 分别记 \((1,0)\) 或 \((0,1)\)，其余情形记 \((0,0)\)。固定红点，沿红至蓝方向，对每条路径的两段分别用另两个蓝点测试。把三条路径的结果按分量模二相加，得 \(T_i,U_i\)。\texttt{Parity.table} 用内核计算核验五个向量的十个行列式符号间的局部恒等式。对两行中无公共端点的六对路径求和，含另一红点的项成对消去。对同一行求和时，折点项各出现两次，余项的和等于三个符号 \([QR_iB_j]\) 中同号对数的奇偶性，它总为奇。这里 \(R_i,B_j\) 为红、蓝点。于是 \texttt{GP.rows} 与 \texttt{GP.oddRow} 分别给出
+\[
+ i\ne k\ \Longrightarrow\ T_i=U_k,\qquad T_i\ne U_i.
+\]
+于是 \(T_1=U_2=T_0=U_1\)，矛盾。这就证明了 \texttt{Seven.no\_grid}，无须在 Lean 中形式化第 3 节的球面嵌入与面数估计。
+
+\nextr
+\subx{9.3\quad 最优排列的半球分解}
+\texttt{Seven.chart\_realization} 从实际卦限构造第 5 至第 7 节所用的经度数据。有跨赤道卦限时，先将其中一片的赤道截弧定为 \([0,1]\)，其中 \(1\) 表示一个直角。没有这类卦限时改从极点卦限定向。构造保留退化为单点的截弧。端点的严格不等式由 \texttt{Polar.strict\_endpoints} 给出。\texttt{Seven/Labels.lean} 证明各组排序后拼接的编号仍为单射，从而区间分类所选的四片确实互异。最后由 \texttt{Seven.optimal\_structure} 得到半球分解。
+
+\subx{9.4\quad 第 8 节的分类与刚性问题}
+以下定理名均属 \texttt{Seven.Eight} 命名空间。第 8 节以 \(p'\) 表示铺满一侧的极点，以 \(q=-p'\) 表示对极点。源码中 \texttt{Full} 的极点参数对应 \(p'\)。它只要求所选四片的并恰为该闭半球。由 \texttt{cap\_iff}，在最优排列中，这已足以推出四片共有顶点。因而下列结论对每一种完整半球的选法都成立。
+
+\step{唯一性和分类}
+\texttt{both\_unique} 证明，余下三片的公共点与同时容纳它们的闭半球的极点都唯一，且同为 \(q\)。\texttt{complete\_classification} 给出第 8.1 节的两类构型。第一类中，三个非负空隙之和为一个直角。第二类中，极点在第三片一条边的相对内部，倾角参数 \(s\) 满足 \(0<s<1\)，即 \(\alpha=s\pi/2\)。\texttt{any\_gaps} 和 \texttt{any\_tilt} 实现每一组允许的参数。\texttt{arbitrary\_replacement} 还证明，固定铺满一侧的四片后，替换余下三片仍得到合法排列，当且仅当替换的三片具有这两种形式之一。
+
+\step{重选极轴与反例}
+\texttt{Slant.poles} 穷尽倾斜构型中可选的极点，\texttt{Slant.rigid\_iff} 给出第 8.2 节的充要条件。设 \(L\) 是从四个编号到七个编号的单射。加强条件 \texttt{Strong} 的含义为
+\[
+ \exists\,p',L\quad \mathrm{Full}(X,p',L)\ \land\ \mathrm{Shared}(X,L),
+\]
+其中 \(\mathrm{Shared}\) 允许余下三片的公共顶点为球面上任意一点。第 8.3 节的 \(45^\circ\) 构型由 \texttt{counter\_model} 实现。\texttt{rigidity\_counterexample} 证明存在满足主定理却不满足 \texttt{Strong} 的最优排列，故反例排除了所有重选方案。
+
+\step{任意四片铺砌}
+\texttt{north\_alone} 直接从北侧四片的内部两两不交及其并恰为半球出发，不预设它们已扩充成七片排列。对任给的南侧三个有序正交归一基，七片组成合法排列当且仅当这三片满足 \texttt{Forms}。再用上述参数实现定理，即得第 8.1 节最后的拼接结论。
+
+\step{精确反例与旋转限制}
+\texttt{exact\_counter\_model} 在结论中同时指定北侧四段的起始经度 \(1/2,3/2,5/2,7/2\) 和南侧倾角 \(1/2\)，单位均为直角。\texttt{no\_reorientation} 证明，在原排列与像均合法的条件下，对全部顶点统一施以同一双射保留反例性质，特别适用于整体旋转。
+
+\texttt{deleted\_south} 证明，删面构型一旦有指定的四片铺满北侧，余下每片都以南极为顶点。\texttt{axial\_obstruction} 因而排除只绕极轴转动的方案。即使只要求倾斜片的顶点由固定南极的双射搬移，只要北侧不动、终态合法，就不能达到删面构型。
+
+\nextr
+\subx{9.5\quad 分阶段时间表与显式旋转}
+\texttt{timed\_motion} 对每个最优排列及其每一种铺满半球的选法分别给出一组有编号的顶点轨迹 \(G\) 和旋转矩阵 \(R\)。谓词 \texttt{Timed} 要求 \(G(0)\) 逐顶点等于初态，北侧四片恒定，在整个闭区间 \([0,1]\) 上保持最优排列及原半球分解。时间条件 \texttt{Clock} 和旋转条件 \texttt{Rotates} 同时施加于这个 \(G\)。Lean 用实轴上的连续函数表示轨迹。对 \([0,1]\) 上的顶点轨迹和旋转矩阵同时作时间代换 \(t\mapsto\min\{1,\max\{0,t\}\}\)，即可在区间外作常值延拓，区间内的运动保持不变。
+
+\step{全局时间与局部参数}
+取北侧赤道顶点的经度为 \(0,1,2,3\)，仍以直角为单位。\texttt{Schedule} 按初态选择下表的一行。每段 \([a,b]\) 的局部参数为 \(r=(t-a)/(b-a)\)，包括两端。分段在接合处逐编号相等。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccc}
+\hline
+初态 & 倾角复位 & 收拢空隙 & 共同转动\\
+\hline
+三片共顶点 & 省略 & \([0,1/2]\) & \([1/2,1]\)\\
+一片倾斜 & \([0,1/2]\) & \([1/2,3/4]\) & \([3/4,1]\)\\
+\hline
+\end{tabular}
+\end{center}
+倾斜截面的坐标方向只选一次。复位时，南侧另两片保持原位，倾角为 \((1-r)\alpha_0\)。按圆周次序读出三片，次序在余下运动中固定。在收拢开始时，选定第一段起始经度的实数代表 \(s\)，记此时的空隙为 \(g_i\ge0\)，其和为 \(1\)。\texttt{OrderedRun} 要求收拢时第一段起点保持为 \(s\)，三个空隙依次为
+\[
+ (1-r)g_1,\qquad (1-r)g_2,\qquad g_3+r(g_1+g_2).
+\]
+共同转动时三段起点为 \(s+j-rs\)，其中 \(j=0,1,2\)。终点恰为 \(0,1,2\)。\texttt{Deleted} 还要求可补入第八片，使八片都取顶点于同一正交归一基及其相反向量，内部两两不交，闭锥覆盖 \(\R^3\)。
+
+\step{保持顶点编号的旋转}
+令 \(A_n(t)\) 的三列为第 \(n\) 片按原编号排列的顶点。令 \(v_{nj}(t)\) 表示第 \(j\) 列。\texttt{rotationPath} 显式构造
+\[
+ R_n(t)=A_n(t)A_n(0)^{\mathsf T},\qquad
+ R_n(t)v_{nj}(0)=v_{nj}(t).
+\]
+由列正交归一得 \(R_nR_n^{\mathsf T}=I\)，故 \((\det R_n)^2=1\)。行列式连续，且 \(R_n(0)=I\)。若行列式为负，中间值性质将迫使行列式取零，矛盾。故 \(R_n(t)\in\mathrm{SO}(3)\)，北侧四片的旋转矩阵恒为 \(I\)。这里直接使用 Mathlib 的 \texttt{Matrix.specialOrthogonalGroup} 定义三维特殊正交群。
+
+\step{同一条轨迹}
+在 \texttt{Seven/Motion.lean} 中，\texttt{Clock} 从 \(G\) 取出三片的轨迹，\texttt{Rotates} 逐时刻核对 \(R\) 对 \(G(0)\) 的作用。具体地，若初始有倾斜，收拢空隙和共同转动两段分别代入 \(r=4t-2\) 和 \(r=4t-3\)。若无倾斜，则分别代入 \(r=2t\) 和 \(r=2t-1\)。因此时间表直接约束最终给出的运动，连续重参数化不一定保留这些等式。
+
+共同转动是相对于末段起点 \(a\) 而言。南三片的起始经度都增加 \(-rs\)，故相对矩阵 \(R_n(t)R_n(a)^{\mathsf T}\) 相同。确实，同一轴转动给出三个连续的候选顶点，它们间距恒为 \(\sqrt2\)，故连续的顶点编号无法换位。这不要求累计矩阵相同，也不要求转角最短。
+
+\nextr
+\linespread{1.21}\selectfont
+\subx{9.6\quad 顶点编号、共同旋转与商空间}
+\step{编号和时间表}
+在 \texttt{Seven.MotionAudit} 中，\texttt{Audit.fixed\_label} 证明，在单位时间区间内，连续选取运动框架的顶点时，其列编号固定。\texttt{Audit.unique\_rotation} 证明给定有序轨迹后满足 \texttt{Rotates} 的旋转矩阵唯一。\texttt{Audit.exact\_starts} 从 \texttt{OrderedRun} 得到收拢空隙时三片的起始经度代表元
+\[
+ s,\qquad s+1+(1-r)g_1,\qquad s+2+(1-r)(g_1+g_2).
+\]
+在交接时刻，这三个值恰为共同转动的初值。
+
+\step{末段同步}
+令 \(L\) 选出北侧四片。初始共有南极顶点时取 \(a=1/2\)，有倾斜时取 \(a=3/4\)。对满足 \texttt{Clock} 与 \texttt{Rotates} 的每一条连续有序轨迹，\texttt{shared\_turn} 证明
+\[
+ R_n(t)R_n(a)^{\mathsf T}=R_m(t)R_m(a)^{\mathsf T}
+ \quad(a\le t\le1,\quad n,m\notin\operatorname{im}L).
+\]
+左端等于 \(A_n(t)A_n(a)^{\mathsf T}\)。忽略各片内部的列次序，按选定的圆周次序，三片的赤道顶点对依次为 \((x,y)\)、\((y,-x)\) 和 \((-x,-y)\)。编号固定，故三者对极向量及两个赤道基向量的作用相同。\par 定理 \texttt{synchronized\_iff} 的证明直接沿用 \texttt{Timed} 给出的同一组 \(G,R\)，加入上述等式得到 \texttt{Synchronized}。
+
+\step{商拓扑}
+最优数组构成子空间 \texttt{Optimal}，其商空间 \texttt{Moduli} 赋予商拓扑。由 \texttt{orbit\_exact}，两组数组代表同一个商点当且仅当存在一个整体旋转 \(U\in\mathrm{SO}(3)\)、七片的一个置换 \(\sigma\) 及每片各自的顶点置换 \(\tau_n\)，使
+\[
+ U X_{nj}=Y_{\sigma(n),\tau_n(j)}\qquad(\text{对一切 }n,j).
+\]
+为证明 \texttt{deleted\_congruent}，对两个终态分别补回缺失的一片。以补片的顶点为基，八片恰对应八个不同的符号三元组。对齐两个补片时，必要时交换目标基的两列，使行列式为 \(+1\)，再按符号三元组配对其余七片。因此 \texttt{to\_deleted} 构造的道路在商空间中终点相同。反向其中一条再拼接，即得 \texttt{moduli\_path\_connected}。
+
+\nextr
+\subx{9.7\quad 复验方法与验证范围}
+工程采用 Lean 4.29.0 和 Mathlib v4.29.0，后者是唯一的直接外部依赖。解压 \texttt{Seven-Unified.zip}，进入含 \texttt{lakefile.toml} 的目录。首次配置可在装有 elan、Git 和 Bash 的联网环境中运行 \texttt{bash run.sh}。已有依赖和缓存时执行
+\begin{quote}\small\ttfamily
+lake build Seven.Unified\\
+lake env lean -DwarningAsError=true Check.lean\\
+lake env lean -DwarningAsError=true Audit.lean\\
+lake env lean -DwarningAsError=true Each.lean\\
+lake env bash verify.sh
+\end{quote}
+构建后，随附的三个检查文件依次打印合并命题及关键定义、审计全部显式定理的公理依赖、逐条列出依赖。最后一行在临时目录重编译项目、审计并重放声明。
+
+\step{合并定理}
+导入 \texttt{Seven.Unified} 后，可用以下两行查看无额外前提的合并定理及其公理依赖。
+\begin{quote}\small\ttfamily
+\#check Seven.Eight.unified\_result\\
+\#print axioms Seven.Eight.unified\_result
+\end{quote}
+前九项沿用 \texttt{complete\_result}，含 \texttt{Seven.MainTheorem}、\texttt{SectionEight}、第 9.4 节的 \texttt{IndependentNorth}、\texttt{Reorientation}、\texttt{SouthVertex}、\texttt{AxisLimit}、\texttt{ExactExample}，以及 \texttt{AllParameters} 与 \texttt{AllMotions}。后三组结论共六项，合计十五项。
+\begin{itemize}
+\item \texttt{FixedLabels}、\texttt{UniqueRotations}、\texttt{ExactStarts} 分别给出编号固定、旋转唯一和起始经度公式。
+\item \texttt{EveryTurn} 断言所有合格轨迹末段同步。\texttt{AllSynchronized} 断言对任一最优排列和任一铺满半球的选择，都存在同时满足全部运动条件及同步等式的轨迹。
+\item \texttt{PathConnectedSpace Moduli} 给出商空间道路连通性。
+\end{itemize}
+
+\step{核验记录}
+工程含 81 个证明模块，共 7,566 行。使用锁定依赖的本地缓存，从空的项目构建目录重新编译。480 条显式定理的合并审计仅检出 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。未使用 \texttt{sorry}、自设公理或 \texttt{native\_decide}。LeanChecker 在已导入依赖的环境中重放了全部 1,623 个项目声明，其中 1,124 个为定理声明，含生成的辅助定理。未重放 Mathlib 本身。合并记录见 \texttt{verification.log}。逐条记录 \texttt{each.log} 汇集了未变模块的 453 条既有结果和本次新增的 27 条结果。将上述 \texttt{Each.lean} 换成 \texttt{NewChecks.lean} 可单独检查新增部分。
+
+第 9.1 节与原文定义的语义对照仍由纸面论证给出。形式证明还使用了 Mathlib 的分离、紧致性和稠密性等结果。
+
+\nextr
+\linespread{1.33}\selectfont
+\subx{人工智能贡献与审查说明}
+人类参与者选定猜想、提出方法限制和独立审查要求，并提供早期材料及审阅意见。据其说明，Anthropic's Claude Opus 5.6 对相关钝角三面角问题的解答引入了内接卦限、对跖像、特殊交叠及平面图估计。OpenAI's GPT-6.3 Astra 在此基础上完成本题的数学论证、绘图、中英文撰稿和修订。三名未继承先前对话的 GPT-6.3 Astra 子智能体分别审查了第二部分的证明，指出单点截弧情形需要修正，并就平面图构造及严格不等式提出补充意见。参与者提供的署名为 Google's Gemini 4 Neon 的评阅意见建议研究第 8 节的分类与倾斜例，GPT-6.3 Astra 补全论证并给出连续变形证明。
+
+GPT-6.3 Astra 还设计了行列式奇偶性证明，完成主定理及第 8 节运动与分类的 Lean 形式化，编写和调试复验脚本，并在云端执行验证。另三名未继承先前对话的 GPT-6.3 Astra 子智能体分别对照原论文与猜想 5.12 的形式命题。又有三名未继承上下文的子智能体分别核对第 8 节与当时的源码。GPT-6.3 Astra 据此补证五条定理，形式化时间表及旋转路径并复验。另三名子智能体核对了运动定理。Anthropic's Claude Opus 5.6 的评阅建议促成第 3 节的简化及道路连通性推论。GPT-6.3 Astra 随后将三条运动核查定理、末段同步和商空间道路连通性纳入合并定理，重新审计并重放项目声明。本文模型名称据参与者提供的信息列出。上述工作不代替人类同行评议。
+\begingroup
+\small
+\makeatletter\let\@mkboth\@gobbletwo\makeatother
+\renewcommand{\refname}{\sffamily\color{petrol}\normalsize 参考文献}
+\pdfbookmark[1]{参考文献}{references}
+\begin{thebibliography}{1}
+\bibitem{HS} {\latin Joel Hass and Roger Schlafly.
+\textit{Maximal Polygonal Packings on the Sphere}.
+\href{https://arxiv.org/abs/2612.01131v1}{arXiv:2612.01131v1} (2026), \S\,5.5, p.\,30, Conjecture~5.12.}
+\end{thebibliography}
+\endgroup
+\end{document}

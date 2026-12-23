@@ -1,0 +1,1612 @@
+% !TeX program = xelatex
+% Self-contained manuscript. Run XeLaTeX twice (again if references change).
+% Revised English edition with Lean verification.
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[margin=30mm,top=28mm,bottom=28mm,headheight=14pt,headsep=9mm]{geometry}
+\usepackage{fontspec,unicode-math,tikz}
+\setmainfont{Latin Modern Roman}[SmallCapsFont=lmromancaps10-regular.otf]
+\setmathfont{Latin Modern Math}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{ink}{HTML}{162332}
+\definecolor{petrol}{HTML}{145768}
+\definecolor{slate}{HTML}{485D6D}
+\definecolor{cool}{HTML}{21628A}
+\definecolor{warm}{HTML}{AB462E}
+\definecolor{mist}{HTML}{DAEBEE}
+\definecolor{rulecol}{HTML}{B8C9CD}
+\usepackage[colorlinks=true,linkcolor=petrol,citecolor=petrol,urlcolor=petrol,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Optimal packings of seven equilateral spherical triangles},
+ pdfsubject={Conjecture 5.12 of Hass and Schlafly},pdfauthor={}}
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}[lemma]
+\newtheorem*{prop}{Proposition}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\inn}{\operatorname{int}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\U}{\mathrm U}
+\newcommand{\D}{\mathrm D}
+\newcommand{\C}{\mathrm C}
+\newcommand{\claim}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\partcase}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.7}
+\title[Seven equilateral spherical triangles]{Optimal packings of seven equilateral\\ spherical triangles}
+% No personal name or affiliation was supplied. See the disclosure below.
+\date{}
+\subjclass[2020]{Primary 52C15, Secondary 51M15, 05C10}
+\keywords{Spherical packing, equilateral triangle, spherical octant, planar graph, Lean 4}
+\begin{document}
+\begin{abstract}
+We prove that the largest common angle of seven congruent equilateral
+triangles with pairwise disjoint interiors on the unit sphere is
+\(90^\circ\). In every extremal packing, four triangles share a vertex
+and tile a hemisphere. This proves both parts of Conjecture~5.12 of
+Hass and Schlafly. The key step is to show that in any packing of seven spherical
+octants there is a repeated vertex whose antipode is also a vertex.
+Otherwise, selecting three octants and three antipodal images yields an embedding on the sphere
+of \(K_{3,3}\). We then compare longitude intervals with equatorial
+traces. We also classify the three octants in the other hemisphere
+and show that their unique common point need not be a vertex of all three.
+The deformation to the octahedral example gives path connectedness
+modulo rotations and relabelling. We verify the Main Theorem,
+classification, counterexample, timed \(\mathrm{SO}(3)\) paths, equality of the
+final-stage relative rotations and path connectedness of the quotient in Lean~4, using
+determinant signs and parity in place of the embedding argument.
+\end{abstract}
+\maketitle
+\markboth{Seven equilateral spherical triangles}{Seven equilateral spherical triangles}
+
+\section{Introduction}
+A closed spherical triangle on the unit sphere \(\Sph\subset\R^3\)
+is the intersection of the sphere with the cone of nonnegative linear
+combinations of three linearly independent unit vectors. Its edges are
+shorter great-circle arcs. We call the triangle equilateral if its
+three edges have equal length. A packing is a family of such triangles
+with pairwise disjoint interiors relative to the sphere. Boundary
+contacts are allowed.
+
+Following Hass and Schlafly~\cite{HS}, let \(\theta^*(7)\) be the
+supremum of the common interior angle over packings of seven congruent
+equilateral spherical triangles. Deleting one face from the spherical
+octahedral tiling gives the lower bound \(90^\circ\). The spherical
+excess formula gives only \(7(3\theta-\pi)\le4\pi\), or
+\(\theta\le11\pi/21\) in radians. The following result settles
+both assertions of \cite[Section~5.5, Conjecture~5.12]{HS}.
+\begin{mainthm}
+We have \(\theta^*(7)=90^\circ\). In every packing attaining this
+value, four of the triangles have a common vertex \(p\) and tile the
+closed hemisphere \(H_p=\{x\in\Sph:x\cdot p\ge0\}\).
+The other three lie in \(H_{-p}\).
+\end{mainthm}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.09]
+\begin{scope}[shift={(-2.45,0)}]
+  \foreach \t/\c in {0/mist,90/cool!26,180/mist,270/cool!26}{
+    \fill[\c] (0,0)--(\t:1.2) arc[start angle=\t,delta angle=90,radius=1.2]--cycle;
+    \draw[petrol,semithick](0,0)--(\t:1.2);}
+  \draw[petrol,semithick] (0,0) circle(1.2);
+  \fill[petrol] (0,0) circle(1.55pt) node[above right,inner sep=2pt] {\small \(p\)};
+  \node[font=\small] at (0,-1.5){\(H_p\)};
+\end{scope}
+\begin{scope}[shift={(2.45,0)}]
+  \foreach \t in {10,125,253}{
+   \filldraw[fill=warm!13,draw=warm,semithick] (0,0)--(\t:1.2) arc[start angle=\t,delta angle=90,radius=1.2]--cycle;}
+  \draw[slate,semithick] (0,0) circle(1.2);
+  \fill[warm] (0,0) circle(1.55pt) node[above right,inner sep=2pt,yshift=4pt] {\small \(-p\)};
+  \node[font=\small] at (0,-1.5){\(H_{-p}\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Axial views of the two hemispheres in an optimal packing.
+The three gaps on the right may have unequal widths.}\label{fig:hem}
+\end{figure}
+
+The same incidence lemma drives both parts of the proof.
+Section~\ref{sec:key} establishes it by a planar graph argument.
+Section~\ref{sec:value} deduces a bound for obtuse trihedral angles and hence the optimal angle. Sections~\ref{sec:axis}--\ref{sec:tile}
+use it to select a polar axis and find four coincident vertices.
+Section~\ref{sec:other} describes the freedom left in the opposite hemisphere
+and clarifies the comparison with an octahedron in the conjecture.
+Section~\ref{sec:lean} describes the formal verification.
+
+\section{Octants and antipodes}\label{sec:pole}
+For an orthonormal basis \(e_1,e_2,e_3\), write
+\[
+ T(e_1,e_2,e_3)=\{x\in\Sph:x\cdot e_i\ge0\quad (1\le i\le3)\}.
+\]
+We call this triangle a \emph{spherical octant}, or simply an octant.
+Its vertices are the \(e_i\), its edges have length \(\pi/2\),
+and its angles are right angles. Write \(-T=\{-x:x\in T\}\).
+
+A closed convex spherical polygon with nonempty interior is the closure
+of its interior. Hence if two such polygons \(P,Q\) have disjoint interiors,
+\begin{equation}\label{eq:closure}
+ (\inn P)\cap Q=P\cap(\inn Q)=\varnothing.
+\end{equation}
+Indeed, any neighborhood of a point of \(Q\) contains an interior point
+of \(Q\). The implication holds for any two sets that are the closures
+of their interiors.
+
+\begin{lemma}[Antipodal intersection]\label{lem:anti}
+If octants \(T,T'\) have disjoint interiors, then \(T\cap(-T')\ne\varnothing\).
+\end{lemma}
+\begin{proof}
+We first establish a finite separation principle. If vectors
+\(v_1,\ldots,v_N\), \(N\ge1\), admit no relation
+\(\sum_i\lambda_i v_i=0\) with all \(\lambda_i>0\), there is a unit
+vector \(n\) with \(n\cdot v_i\ge0\) for every \(i\).
+
+Among nonnegative relations, including the zero relation, choose one
+with as many positive coefficients as possible. Let \(A\) be the set of
+their indices and \(L\) the span of the corresponding vectors.
+Every vector of \(L\) is a nonnegative combination of those vectors:
+add a sufficiently large multiple of the chosen relation to any
+linear representation in them. This also holds if \(A\) is empty.
+
+Project the remaining vectors, of which there is at least one,
+orthogonally onto \(L^\perp\). Their convex hull \(K\) omits the origin.
+Otherwise a convex combination of the remaining vectors would lie in
+\(L\). Expressing its negative as above and adding the original relation
+would enlarge the positive support. Since \(K\) is a compact convex
+polytope, it has a point \(w\) nearest the origin. For every \(y\in K\),
+\(w\cdot(y-w)\ge0\), since otherwise
+\[
+ \norm{w+t(y-w)}^2=\norm w^2+2t\,w\cdot(y-w)+t^2\norm{y-w}^2
+\]
+would be smaller than \(\norm w^2\) for sufficiently small \(t>0\).
+Thus \(n=w/\norm w\) is orthogonal to the vectors indexed by \(A\)
+and has strictly positive inner product with every remaining vector.
+
+Apply this principle to \(a_1,a_2,a_3,-b_1,-b_2,-b_3\), where the
+\(a_i\) and \(b_j\) are the vertices of \(T\) and \(T'\), respectively.
+A strictly positive relation would give
+\(\sum_i\alpha_i a_i=\sum_j\beta_j b_j\) with all coefficients
+positive. The direction of this nonzero vector would be interior to
+both octants. Thus there is a unit \(n\) with \(n\cdot a_i\ge0\)
+and \(n\cdot b_j\le0\), as required.
+\end{proof}
+
+\begin{lemma}[Hemisphere criterion]\label{lem:pole}
+For each \(p\in\Sph\), an octant \(T\) lies in \(H_p\) if and only if
+\(p\in T\).
+\end{lemma}
+\begin{proof}
+Both conditions say that \(p\) has nonnegative inner product with every
+vertex of \(T\).
+\end{proof}
+
+Four octants in a packing that share a vertex \(p\) tile \(H_p\).
+Indeed, each extends from the pole to the equator along a right angle
+of meridians. The four sectors have disjoint interiors and together
+span a full turn.
+
+\section{A vertex incidence lemma for seven octants}\label{sec:key}
+Let \(T_1,\ldots,T_7\) be a packing of octants and put
+\[
+ \nu(x)=\#\{i:x\text{ is a vertex of }T_i\}.
+\]
+\begin{lemma}[Vertex incidence]\label{lem:key}
+There is a point \(p\in\Sph\) with \(\nu(p)\ge2\) and \(\nu(-p)\ge1\).
+\end{lemma}
+
+\noindent\textit{Proof.}
+Suppose, to the contrary, that for every \(x\in\Sph\),
+\begin{equation}\label{eq:forbid}
+ \nu(x)\ge2\quad\Longrightarrow\quad \nu(-x)=0.
+\end{equation}
+Color \(R_i=T_i\) red and \(B_i=-T_i\) blue. Octants of the same
+color have disjoint interiors. Lemma~\ref{lem:anti} gives
+\(R_i\cap B_j\ne\varnothing\) whenever \(i\ne j\).
+We shall represent nine of these incidences by a graph on the sphere.
+
+\subsection{Two kinds of overlap}
+A red octant \(R\) and a blue octant \(B\) \emph{overlap} if their
+interiors meet. Call an overlap \emph{ordinary} if a vertex of one
+octant lies in the interior of the other, and \emph{special} otherwise.
+We treat boundary contacts separately below.
+
+\claim{Claim A}
+In a special overlap, \(R\cap B\) meets all three edges of each octant.
+If a vertex \(x\) of \(R\) is in the relative interior of an edge of \(B\),
+then \(R\) is contained in \(B\) in some neighborhood of \(x\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1,font=\small,thick, line join=round]
+  \fill[warm!12] (90:1.55)--(210:1.55)--(330:1.55)--cycle;
+  \fill[cool!12] (270:1.55)--(30:1.55)--(150:1.55)--cycle;
+  \begin{scope}
+   \clip (90:1.55)--(210:1.55)--(330:1.55)--cycle;
+   \fill[petrol!24] (270:1.55)--(30:1.55)--(150:1.55)--cycle;
+  \end{scope}
+  \draw[warm] (90:1.55)--(210:1.55)--(330:1.55)--cycle;
+  \draw[cool] (270:1.55)--(30:1.55)--(150:1.55)--cycle;
+  \foreach \t/\i in {90/1,210/2,330/3}{
+   \node[warm,inner sep=0pt] at (\t:1.85){\(p_{\i}\)};
+   \node[cool,inner sep=0pt] at (\t+180:1.85){\(q_{\i}\)};}
+\end{tikzpicture}
+\caption{A special overlap. For an orthonormal basis \(p_1,p_2,p_3\),
+put \(q_i=\frac23(p_1+p_2+p_3)-p_i\). The \(q_i\) are also orthonormal.
+Central projection onto the plane through the \(p_i\) gives two triangles
+symmetric about their common centroid.}\label{fig:special}
+\end{figure}
+
+Write \(p_i,q_j\) for the vertices of \(R,B\), respectively.
+
+\partcase{A common vertex}
+Suppose \(p_1=q_1\). This point meets two edges of each octant.
+Subtract from a common interior point its component along \(p_1\).
+The remaining vector has strictly positive coordinates along the
+other two vectors of each basis. Its direction lies on both opposite
+edges. If there is also a vertex in the relative interior of an edge,
+the next argument applies to that incidence.
+
+\partcase{A vertex in the relative interior of an edge}
+Suppose \(p_1\) is interior to the edge \(q_2q_3\). In the \(p_i\)
+basis write \(q_1=(0,u,v)\). At least one of \(u,v\) is positive,
+since there is a common interior point. Both \(p_1\cdot q_2\) and
+\(p_1\cdot q_3\) are positive. The projections of \(q_2,q_3\) onto
+the \(p_2p_3\)-plane point in opposite directions, since \(p_1\) is a
+positive combination of \(q_2,q_3\).
+
+If \(u,v\) had opposite signs, one of these two projections, both
+perpendicular to \((u,v)\), would have two positive coordinates.
+Then \(q_2\) or \(q_3\) would be interior to \(R\), a contradiction.
+Thus \(u,v\ge0\), so \(q_1\) lies on \(p_2p_3\). The points \(p_1,q_1\)
+together meet every edge of each octant. Moreover \(y\cdot q_1\ge0\)
+on \(R\), and the other two inequalities defining \(B\) are strict
+near \(p_1\). This proves the local containment assertion.
+
+\partcase{Neither octant contains a vertex of the other}
+Every row and column of the orthogonal matrix \(M=(p_i\cdot q_j)\)
+has both signs. Indeed, a nonnegative row would put \(p_i\) in \(B\),
+and a nonpositive row would preclude a common interior point.
+The column argument is symmetric.
+
+If an entry vanishes, say \(M_{11}=0\), the remaining entries of
+the first row have opposite signs, as do those of the first column.
+Orthogonality to the first column forces the last two entries of
+each remaining column to have the same sign and to be nonzero.
+They cannot both vanish, since the first row would then contain
+an entry of absolute value one. As each column has both signs,
+columns two and three now have opposite signs in every position,
+contrary to orthogonality.
+
+The unique minority signs of two rows cannot occur in the same
+column, since then all three products of corresponding entries
+would have the same sign. Permute the columns to put the minority
+signs on the diagonal. If one row had a different majority sign from
+the other two, its diagonal entry would belong to a column of constant
+sign. Thus the only possibilities are
+\[
+ \begin{pmatrix}-&+&+\\+&-&+\\+&+&-\end{pmatrix}
+ \quad\text{and}\quad
+ \begin{pmatrix}+&-&-\\-&+&-\\-&-&+\end{pmatrix}.
+\]
+In the second case the coordinates \(z\) and \(Mz\) of a common
+interior point in the two bases are positive, yet
+\(0<(Mz)_i<M_{ii}z_i\le z_i\) for all \(i\), contradicting
+\(\norm{Mz}=\norm z\).
+
+In the first case set \(w=q_1-(q_1\cdot p_1)p_1\). Then
+\[
+ \begin{aligned}
+ w\cdot p_1&=0,& w\cdot p_2,\ w\cdot p_3&>0,\\
+ w\cdot q_1&=1-(q_1\cdot p_1)^2>0,&
+ w\cdot q_j&=-(q_1\cdot p_1)(p_1\cdot q_j)>0\quad(j=2,3).
+ \end{aligned}
+\]
+Thus the direction of \(w\) lies in the relative interior of \(p_2p_3\)
+and in the interior of \(B\). Cycling the indices and interchanging
+the colors proves Claim~A.
+
+\subsection{Special overlaps form a matching}
+\claim{Claim B}
+Under \eqref{eq:forbid}, each octant belongs to at most one special overlap.
+
+Suppose \(R\) overlaps two distinct blue octants \(B,B'\) specially.
+The sets \(K=R\cap B\) and \(K'=R\cap B'\) have positive area,
+have disjoint interiors and meet every edge of \(R\). Project from
+the sphere's center onto the plane through the vertices of \(R\).
+On \(R\) this sends short great-circle arcs to segments and sends
+\(K,K'\) to convex polygons \(P,Q\).
+
+Let their vertices be \(y_i,z_j\). A strictly positive relation among
+the differences \(y_i-z_j\) would, after normalizing the coefficients,
+give a point expressible as a strictly positive convex combination
+of each set of vertices. Since both polygons have positive area,
+such a point is interior to both. Applying the separation principle
+of Lemma~\ref{lem:anti} in the plane gives a unit vector \(n\)
+with \(\min_i n\cdot y_i\ge\max_j n\cdot z_j\). A line therefore
+separates the polygons weakly.
+
+If the line missed all vertices of the projected triangle, one edge
+would lie strictly on one side and could not meet the polygon on the
+other side. The line cannot contain a whole edge, since both polygons
+have positive area. Thus the line contains exactly one vertex \(x\).
+If the other two vertices lay strictly on the same side, the triangle
+would meet the opposite closed half-plane only at \(x\), so one polygon
+would have zero area. The other two vertices therefore lie strictly
+on opposite sides. Each polygon can meet
+one of the two edges incident to \(x\) only at \(x\), so both contain it.
+
+Back on the sphere, the vertex \(x\) of \(R\) is not interior to
+\(B\), by the definition of a special overlap. If \(x\) were in the relative interior of an
+edge of \(B\), Claim~A would put all nearby points of \(R\) in \(B\).
+Interior points of \(K'\) arbitrarily close to \(x\) would then
+contradict \eqref{eq:closure} for \(B,B'\). Thus \(x\) is a vertex
+of \(B\) and likewise of \(B'\). This gives \(\nu(-x)\ge2\) and
+\(\nu(x)\ge1\), contrary to \eqref{eq:forbid}. Interchange the colors
+to finish the proof of Claim~B.
+
+\subsection{Selecting six octants and trimming ordinary overlaps}
+Taking antipodes interchanges the colors, so \(R_i,B_j\) overlap
+specially if and only if \(R_j,B_i\) do. Since \(R_i\cap B_i=\varnothing\),
+Claim~B gives a matching on the seven indices. Extend it arbitrarily
+to three pairs and relabel them \((1,2),(3,4),(5,6)\), leaving \(7\)
+unmatched. Retain just
+\[
+ R_1,R_2,R_7\qquad\text{and}\qquad B_3,B_4,B_5.
+\]
+The index sets are disjoint and no matched pair runs between them.
+Thus all nine red--blue pairs meet and none overlaps specially.
+In the rest of the proof we consider only these six octants.
+
+Suppose a vertex \(a\) of \(R\) lies in \(\inn B\). Then \(a\cdot v>0\)
+for every \(v\in B\), so the opposite edge of \(R\) misses \(B\).
+The two edges from \(a\) leave \(B\) at points \(X,Y\), respectively.
+By convexity their initial arcs, up to but excluding the exit points,
+lie in \(\inn B\). Thus \(\partial R\cap\partial B=\{X,Y\}\).
+
+Project the intersection onto the plane of the vertices of \(R\).
+The vertices of the resulting polygon can only be \(X,Y\) and
+vertices of either octant strictly inside the other. No two orthogonal
+vectors can both lie inside an octant, since two interior points have
+positive inner product. If \(B\) has no vertex in \(\inn R\), the
+polygon is \(aXY\). Otherwise the two edges from its interior vertex
+\(b\) also exit \(R\) at \(X,Y\). The polygon is \(aXbY\), with
+\(a,b\) on opposite sides of the diagonal \(XY\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.96,line join=round,font=\small]
+ \begin{scope}[shift={(-3.48,0)}]
+ \coordinate (a) at (0,1.1);
+ \coordinate (x) at (-.825,0); \coordinate (y) at (.825,0);
+ \filldraw[fill=warm!11,draw=warm,thick] (-1.8,-1.3)--(a)--(1.8,-1.3)--cycle;
+ \filldraw[fill=cool!10,draw=cool,thick] (-2,0)--(0,2.15)--(2,0)--cycle;
+ \filldraw[draw=warm,fill=warm!20!mist,thick] (x)--(a)--(y);
+ \draw[petrol,line width=1.25pt](x)--(y);
+ \foreach \v/\pos/\m in {a/above/a,x/above left/X,y/above right/Y}{
+   \fill[ink] (\v) circle (1.4pt) node[\pos,inner sep=2pt] {\(\m\)};}
+ \node[warm] at (0,-.85){\(R\)};\node[cool] at (.86,.83){\(B\)};
+ \end{scope}
+ \begin{scope}[shift={(3.48,.4)}]
+ \coordinate (a) at (0,.8); \coordinate (b) at (0,-.8);
+ \coordinate (x) at (-.64,0); \coordinate (y) at (.64,0);
+ \filldraw[fill=warm!11,draw=warm,thick] (-2,-1.7)--(a)--(2,-1.7)--cycle;
+ \filldraw[fill=cool!10,draw=cool,thick] (-2,1.7)--(b)--(2,1.7)--cycle;
+ \fill[fill=warm!20!mist](x)--(a)--(y)--(b)--cycle;
+ \draw[warm,thick](x)--(a)--(y);
+ \draw[cool,thick](x)--(b)--(y);
+ \draw[petrol,line width=1.25pt](x)--(y);
+ \foreach \v/\pos/\m in {a/above/a,b/below/b,x/left/X,y/right/Y}{
+   \fill[ink] (\v) circle(1.4pt) node[\pos,inner sep=2pt] {\(\m\)};}
+ \node[warm] at (1,-1.28){\(R\)};\node[cool] at (1,1.28){\(B\)};
+ \end{scope}
+\end{tikzpicture}
+\caption{Ordinary overlaps, schematically. Cut off one corner on the
+left and two on the right. In both cases retain the common chord \(XY\).}
+\end{figure}
+
+Cut off the corner of \(R\) containing \(a\) along the short arc
+\(\widehat{XY}\), retaining the arc. If \(b\) exists, cut \(B\) in the
+same way. The two remaining polygons meet precisely along the arc.
+
+These cuts can all be made simultaneously. The arcs from \(a\) to
+points of \(\widehat{XY}\) sweep out the corner and, except for their
+last points, lie in \(\inn B\). By \eqref{eq:closure}, no deleted point
+belongs to another blue octant. The analogous statement holds for blue
+corners. Hence cuts preserve all other red--blue incidences.
+
+Each vertex is cut at most once. On any original edge, the two
+possibly deleted end intervals are disjoint and their exit points
+are retained, even if the two exits coincide. Thus a relative interior
+point survives on each edge. After projection these three points are
+noncollinear, so the remaining convex polygon has positive area.
+
+The six resulting closed convex polygons have pairwise disjoint interiors.
+
+\subsection{Contacts at a single point}
+An ordinary overlap now gives a common arc. A boundary contact
+of the original octants is an arc or a single point by convexity,
+and the cuts preserve the entire contact.
+
+\claim{Claim C}
+For each \(x\), at most one of the nine original red--blue pairs
+has intersection exactly \(\{x\}\).
+
+Consider such a contact. By \eqref{eq:closure}, every octant containing
+\(x\) has \(x\) on its boundary. Project a neighborhood of \(x\) by
+\(y\mapsto y/(x\cdot y)\) onto the tangent plane \(x\cdot z=1\).
+Edges through \(x\) become straight segments. Locally each octant
+occupies a right angle at a vertex or a closed half-plane at an
+interior point of an edge. We compare the closed intervals of directions
+of these sectors. A single-point contact admits no common direction,
+since a shared ray gives a short common arc. In particular, two
+half-planes cannot meet only at \(x\).
+
+\partcase{Only one color has a vertex at \(x\)}
+Suppose it is red. At most two blue half-planes occur. Each makes
+single-point contact with at most one red right angle, since two
+interior-disjoint right angles cannot both fit strictly inside an
+open semicircle of directions.
+
+If two contacts occur, the blue half-planes are complementary.
+Each red right angle in a contact lies strictly inside the other blue
+half-plane in direction space. Write \(x,u,v\) for its octant's
+vertices and \(q\) for the vertex opposite the blue edge defining
+this other half-plane. Then
+\[
+ q\cdot x=0,\qquad q\cdot u>0,\qquad q\cdot v>0.
+\]
+Thus \(q\) lies in the relative interior of the red edge \(uv\).
+Since \(u,v\) are perpendicular to the point \(x\) of the blue octant,
+neither lies inside it. The two remaining blue vertices are perpendicular
+to the red point \(q\) and cannot lie inside the red octant.
+The two octants have common interior points near \(x\), so this
+overlap is special, contrary to our selection.
+
+\partcase{Both colors have vertices at \(x\)}
+By \eqref{eq:forbid}, exactly one octant of each color has a vertex
+there, say \(R,B\). At most one further octant of each color has an
+edge through \(x\), say \(R',B'\). The only possible single-point
+contacts are
+\[
+ (R,B),\qquad (R,B'),\qquad (R',B).
+\]
+In fact neither of the last two can occur. If \(R,B'\) meet only
+at \(x\), the directions of \(R\) lie strictly in the
+semicircle complementary to \(B'\), and those of \(B\) lie in that
+closed semicircle. Two intervals of length \(90^\circ\) in an interval
+of length \(180^\circ\), one missing both endpoints, overlap in positive
+length. Hence \(R,B\) overlap. The overlap is special because their
+other vertices are perpendicular to their common vertex. This contradicts the selection. Interchanging colors excludes
+\(R',B\), leaving only \(R,B\). This proves Claim~C.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.92,thick,font=\small]
+\foreach \x in {0,3,6}{
+ \draw[slate,dashed] (\x,1.45)--++(1.05,0);
+}
+\foreach \x/\i in {0/1,1.05/2,3/3,4.05/4,6/5,7.05/6,9/7}{
+ \node[draw=slate,circle,fill=white,inner sep=3pt] at (\x,1.45) {\(\i\)};
+}
+\foreach \x/\i in {0/1,1.05/2,9/7}{
+ \draw[warm,->] (\x,1.04)--(\x,.45);
+ \node[warm] at (\x,.13) {\(R_{\i}\)};
+}
+\foreach \x/\i in {3/3,4.05/4,6/5}{
+ \draw[cool,->] (\x,1.04)--(\x,.45);
+ \node[cool] at (\x,.13) {\(B_{\i}\)};
+}
+\end{tikzpicture}
+\caption{Dashed lines indicate the extended matching. Choose one pair
+and the unmatched index for red, and three indices from the other two
+pairs for blue. Index \(6\) is unused.}
+\end{figure}
+
+\subsection{Nine connection points}
+Choose a point in each red--blue intersection. First take all singleton
+contacts, which are distinct by Claim~C. For the remaining pairs choose
+points successively in the relative interiors of their common arcs,
+avoiding all earlier choices. This gives nine distinct points.
+
+Choose an interior center in each polygon and join it to its three
+connection points by short great-circle arcs. The endpoints of each
+arc lie in one octant, with the center interior to it, so their inner
+product is positive. The arc is unique and shorter than \(\pi/2\).
+Except for its connection point it lies in the interior of the polygon.
+
+Each polygon is the closure of its interior. Hence no interior point
+of one belongs to another, and the connection points lie on the two
+respective boundaries. Arcs in different polygons can meet only at
+their shared connection point. If two arcs from one center met again,
+their lengths would force them to leave in the same direction. The
+nearer connection point would then be interior to the polygon,
+a contradiction.
+
+Joining the two arcs at each connection point gives a spherical
+embedding of \(K_{3,3}\). This simple connected bipartite graph has no
+bridges, since every edge lies on a four-cycle. Each face therefore
+has boundary length at least four. Euler's formula gives
+\[
+ 4F\le 2E,\qquad V-E+F=2,\qquad E\le 2V-4.
+\]
+But \(V=6\) and \(E=9>8\). This proves Lemma~\ref{lem:key}.
+\hfill\qedsymbol
+
+If the seven closed octants were pairwise disjoint even on their
+boundaries, no point could belong to two octants of the same color.
+The incidence lemma also allows contacts along edges or at vertices,
+as needed for the equality case. Claim~C ensures that even then no
+two edges are forced to use the same connection point.
+
+\section{The optimal angle}\label{sec:value}
+Let \(a,b,c\) be the vertices of an equilateral spherical triangle
+of side length \(s\). Put \(q=a\cdot b=b\cdot c=c\cdot a=\cos s\).
+Linear independence implies \(a+b+c\ne0\), so
+\(\norm{a+b+c}^2=3+6q>0\). Since the vertices are distinct,
+\(-1/2<q<1\). Intersecting the great-circle planes at \(a\) with
+the tangent plane gives edge directions \(b-qa,c-qa\). Thus the
+common angle \(\theta\) satisfies
+\begin{equation}\label{eq:angle}
+ \cos\theta=\frac{(b-qa)\cdot(c-qa)}{\norm{b-qa}\,\norm{c-qa}}
+ =\frac{q-q^2}{1-q^2}=\frac{q}{1+q}.
+\end{equation}
+In particular \(\theta>90^\circ\) precisely when \(q<0\), and
+\(\theta=90^\circ\) precisely for octants.
+
+\claim{An inscribed closed octant}
+Suppose more generally that \(a,b,c\) are independent unit vectors
+with pairwise negative inner products. Write \([v]=v/\norm v\) for
+\(v\ne0\). Choose \(\varepsilon>0\) so small that
+\(x=[a+\varepsilon(b+c)]\) satisfies \(x\cdot b<0\) and \(x\cdot c<0\).
+Put
+\[
+ y=[b-(b\cdot x)x],\qquad z=[c-(c\cdot x)x-(c\cdot y)y].
+\]
+Here \(c\cdot y<0\) because \(c\cdot b-(b\cdot x)(c\cdot x)<0\).
+Consequently each vector before normalization is a strictly positive
+combination of \(a,b,c\) and is nonzero. The resulting vectors are
+orthonormal. Every point of the closed octant \(T(x,y,z)\) is a
+strictly positive combination of \(a,b,c\), hence interior to the
+original triangle.
+
+\claim{Corollary on obtuse trihedral angles}
+At most six convex trihedral angles with a common apex and pairwise
+disjoint interiors can have all their face angles obtuse. Indeed,
+on intersecting with the unit sphere centered at the apex, each
+triple of unit edge directions has pairwise negative inner products.
+The construction above puts a closed octant inside each triangle.
+Seven such octants would be disjoint even on their boundaries,
+contrary to Lemma~\ref{lem:key}.
+
+The bound for trihedral angles uses only the case of disjoint closed
+octants. To classify equality we need Lemma~\ref{lem:key} even when
+boundaries meet, including contacts at a single point.
+
+By \eqref{eq:angle} the corollary bounds the common angle by \(90^\circ\).
+Any seven coordinate octants attain this bound, proving the first
+assertion of the Main Theorem.
+
+\section{A polar axis and longitude intervals}\label{sec:axis}
+By \eqref{eq:angle} it remains to study seven octants. Use the
+antipodal points of Lemma~\ref{lem:key} as poles \(p,-p\), interchanging
+them if necessary so that \(a=\nu(p)\ge b=\nu(-p)\).
+At most four right angles fit at a pole. If \(a=4\), we already have
+the desired tiling by Section~\ref{sec:pole}. Otherwise
+\begin{equation}\label{eq:ab}
+ 2\le a\le3,\qquad 1\le b\le a.
+\end{equation}
+
+\subsection{The nonpolar octants}
+Call an octant with vertex \(p\) or \(-p\) a north or south polar
+octant, respectively. Neither pole can be interior to any octant,
+by \eqref{eq:closure}. Hence the vertices of an octant cannot all
+lie strictly north of the equator or all strictly south, since that
+would place the corresponding pole in its interior. Two equatorial
+vertices force the third to be a pole. This leaves three types:
+\[
+\begin{array}{c l c}
+\text{Type}&\text{Locations of the vertices}&\text{Count}\\ \hline
+\U&\text{Two north, one south or on the equator}&u\\
+\D&\text{Two south, one north or on the equator}&d\\
+\C&\text{One north, one south, one on the equator}&c
+\end{array}
+\]
+Here north and south refer to the open hemispheres. Thus
+\begin{equation}\label{eq:total} a+b+u+d+c=7.\end{equation}
+Measure longitude in quarter turns, modulo \(4\). On a common arc of
+length less than \(4\), lift longitudes to a real interval along that
+arc. Each polar octant occupies a unit interval whose ends are its
+equatorial vertices.
+
+\subsection{Longitude range and equatorial trace}
+For a nonpolar octant \(T\) let \(J\) be the set of longitudes of
+its points other than the poles, and let \(I\) be the longitudes of
+its equatorial trace, possibly a singleton. Write
+\(v_h=v-(v\cdot p)p\). We identify a longitude with the corresponding
+horizontal unit vector when convenient.
+
+\begin{lemma}[Longitude intervals]\label{lem:int}
+For types \(\U,\D\) the trace is an interval \(I=[l,r]\) and
+\begin{equation}\label{eq:int}
+ 0\le r-l<1,\qquad J=[r-1,l+1].
+\end{equation}
+For type \(\U\), the strictly northern nonpolar points realize all
+of \(J\), and every strictly southern point has longitude in \((l,r)\).
+For type \(\D\) interchange north and south. For type \(\C\),
+\(I=J\) has length \(1\).
+\end{lemma}
+\begin{proof}
+For type \(\U\) denote the northern vertices by \(x,y\) and the third
+by \(z\). We have \(x_h\cdot y_h=-(x\cdot p)(y\cdot p)<0\).
+Expanding \(p\) in this basis and projecting gives
+\begin{equation}\label{eq:pro}
+ -(p\cdot z)z_h=(p\cdot x)x_h+(p\cdot y)y_h.
+\end{equation}
+If \(z\) is strictly south, \(x_h,y_h\) are not collinear, for
+otherwise \eqref{eq:pro} would place all three vertices in a plane
+through the origin. Their shorter direction interval \([L,R]\) has
+\(1<R-L<2\) and contains the direction of \(z_h\) in its interior.
+Every nonnegative combination with nonzero horizontal projection has
+direction in this interval. The edge \(xy\) lies strictly north and
+realizes the whole interval, so \(J=[L,R]\).
+
+An equatorial unit vector belongs to \(T\) precisely when its inner
+products with \(x_h,y_h,z_h\) are nonnegative, equivalently when it
+is within one quarter turn of every direction in \([L,R]\). Thus
+\(I=[R-1,L+1]\), giving \eqref{eq:int}. For a strictly southern
+\(w\in T\),
+\[
+ w_h\cdot x_h=w\cdot x-(w\cdot p)(x\cdot p)>0,\qquad w_h\cdot y_h>0.
+\]
+Its longitude is therefore strictly between \(R-1\) and \(L+1\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=4.1cm,y=.88cm,font=\small,thick]
+ \foreach \y in {0,1}{\draw[rulecol] (-.16,\y)--(2.06,\y);}
+ \foreach \x in {.2,.62,1.2,1.62}{\draw[rulecol,dashed,thin] (\x,-.10)--(\x,1.10);}
+ \draw[cool,very thick] (.2,1)--(1.62,1);
+ \draw[warm,very thick] (.62,0)--(1.2,0);
+ \foreach \x/\t in {.2/L,1.62/R}{\fill[cool](\x,1)circle(1.8pt)node[above]{\(\t\)};}
+ \fill[warm](.62,0)circle(1.8pt)node[below]{\(l=R-1\)};
+ \fill[warm](1.2,0)circle(1.8pt)node[below]{\(r=L+1\)};
+ \node[cool,left] at (-.16,1){\(J\)};\node[warm,left] at (-.16,0){\(I\)};
+ \draw[slate,thin,<->] (.2,.66)--(1.2,.66) node[midway,fill=white,inner sep=1.5pt]{\(1\)};
+ \draw[slate,thin,<->] (.62,.32)--(1.62,.32) node[midway,fill=white,inner sep=1.5pt]{\(1\)};
+\end{tikzpicture}
+\caption{The nondegenerate trace \(I\) and range \(J\).
+The arrows give \(r-L=R-l=1\).}
+\end{figure}
+
+If \(z\) is equatorial, the edge \(xy\) passes through \(p\) and
+realizes only two longitudes away from \(p\). Now \(x_h,y_h\) point
+in opposite directions perpendicular to \(z\). The vertex inequalities
+give \(I=\{z\}\), and the octant lies in \(H_p\). Every horizontal
+unit direction \(h\) realized by the octant satisfies \(h\cdot z\ge0\).
+Conversely, given such an \(h\), for sufficiently small \(\varepsilon>0\),
+\[
+ (p+\varepsilon h)\cdot x>0,\quad
+ (p+\varepsilon h)\cdot y>0,\quad
+ (p+\varepsilon h)\cdot z=\varepsilon h\cdot z\ge0.
+\]
+The direction of \(p+\varepsilon h\) is strictly north in \(T\) with
+longitude \(h\). Hence \(J\) is the closed semicircle centered at \(z\)
+and \eqref{eq:int} still holds. Reflection gives the result for type \(\D\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line cap=round,>=Stealth,font=\small]
+  \fill[cool!10](0,0)--(1.64,0) arc[start angle=0,end angle=180,radius=1.64]--cycle;
+  \draw[cool,very thick](1.64,0) arc[start angle=0,end angle=180,radius=1.64];
+  \draw[slate,->] (0,0)--(1.45,0)node[below]{\(x_h\)};
+  \draw[slate,->] (0,0)--(-1.45,0)node[below]{\(y_h\)};
+  \draw[petrol,->] (0,0)--(36:1.64) node[above right]{\(h\)};
+  \draw[slate,dashed] (0,0)--(0,1.64);
+  \fill[ink](0,0)circle(1.5pt) node[below]{\(O\)};
+  \fill[warm](0,1.64)circle(2.1pt) node[above]{\(z\)};
+  \node[cool] at (137:1.98){\(J\)};
+\end{tikzpicture}
+\caption{The singleton trace. The edge \(xy\) projects onto a segment
+through the origin. The semicircle records horizontal directions,
+of which only \(z\) is an equatorial point of the octant.}
+\end{figure}
+
+For type \(\C\) let \(z\) be the equatorial vertex and \(x,y\) the
+other two. Both \(x_h,y_h\) are perpendicular to \(z\), and
+\(x_h\cdot y_h=-(x\cdot p)(y\cdot p)>0\), so they share a direction
+\(m\). The edge \(xy\) meets the equator at \(m\) in its relative
+interior. Hence \(I=J\) is the unit arc from \(z\) to \(m\).
+A short meridional step from \(m\) in either direction stays on \(xy\).
+\end{proof}
+
+Every interior point of a positive-length trace is interior to its
+octant. For types \(\U,\D\) all three inner products are positive,
+and for type \(\C\) the point \(m\) is a positive combination of
+\(x,y\). Thus trace interiors are disjoint and avoid polar equatorial
+edges. By \eqref{eq:closure} and Lemma~\ref{lem:int}, a type \(\U\)
+range \(J\) avoids the interiors of the north polar intervals. The
+south analogue holds for \(\D\), and both restrictions hold for \(\C\).
+
+\section{Bounds on the numbers of octants}\label{sec:bounds}
+\begin{lemma}[A common semicircle]\label{lem:semi}
+If the ranges of two type \(\U\) octants lie in one closed semicircle,
+their interiors intersect. If a type \(\U\) and a type \(\C\) octant
+with disjoint interiors have ranges in one closed semicircle,
+its midpoint must be the equatorial vertex of the type \(\C\) octant.
+The same statements hold with \(\D\) in place of \(\U\).
+\end{lemma}
+\begin{proof}
+Let \(m\) be the equatorial unit vector at the midpoint. Both octants
+lie in \(H_m\), so both contain \(m\) by Lemma~\ref{lem:pole}.
+For type \(\U\), retain the notation of Lemma~\ref{lem:int}.
+We have \(m\cdot z>0\), since otherwise \(m\) would be a nonnegative
+combination of the two northern vertices and could not be equatorial.
+Thus \(m+\varepsilon p\) has strictly positive inner products with
+all three vertices for sufficiently small \(\varepsilon>0\).
+A short meridional step north from \(m\) enters the interior.
+
+For two type \(\U\) octants this gives a common interior point.
+If the other octant has type \(\C\) and \(m\) is not its equatorial
+vertex, then \(m\) is interior to it or interior to the edge joining
+its northern and southern vertices. A short step north stays in it,
+contradicting \eqref{eq:closure}. The southern argument is identical.
+\end{proof}
+
+It follows that
+\begin{equation}\label{eq:counts}
+\begin{aligned}
+ a=2&\ \Longrightarrow\ u\le1,& a=3&\ \Longrightarrow\ u=0,\\
+ b=2&\ \Longrightarrow\ d\le1,& b=3&\ \Longrightarrow\ d=0.
+\end{aligned}
+\end{equation}
+Indeed, when \(a=2\), the north polar intervals leave gaps of total
+length \(2\). Each type \(\U\) range has length greater than \(1\),
+so two such ranges would have to lie in the same gap, contrary to
+Lemma~\ref{lem:semi}. For \(a=3\) the total gap length is only \(1\).
+The southern bounds follow likewise. Since each type \(\C\) trace
+has length \(1\), we also have
+\begin{equation}\label{eq:cc} a+c\le4,\qquad b+c\le4.\end{equation}
+
+\begin{corollary}\label{cor:adj}
+If \(a=2,\ u\ge1,\ c\ge1\), the north polar intervals are adjacent.
+The midpoint \(m\) of the remaining semicircle is the equatorial vertex
+of every type \(\C\) octant, and both north polar octants have vertex
+\(-m\). The analogous assertion holds in the south.
+\end{corollary}
+\begin{proof}
+A type \(\U\) range and a type \(\C\) range cannot occupy different
+gaps, since their lengths sum to more than \(2\). If the common gap
+had length less than \(2\), two closed semicircles with different
+midpoints could each cover it. Lemma~\ref{lem:semi} would make both
+midpoints the unique equatorial vertex of the same type \(\C\) octant.
+Thus the gap is a semicircle containing all type \(\C\) ranges.
+The two north polar intervals bisect the complementary semicircle at
+\(-m\).
+\end{proof}
+
+Write \(u_0,d_0\) for the numbers of singleton traces of types
+\(\U,\D\), respectively. In the singleton case of type \(\U\),
+\(p\) lies in the relative interior of an edge, accounting for two
+right angles at \(p\). A positive-length trace of this type requires
+a strictly southern vertex, so the octant does not contain \(p\).
+Counting at both poles gives
+\begin{equation}\label{eq:poles} a+2u_0\le4,\qquad b+2d_0\le4.\end{equation}
+
+\subsection{Strict separation of trace endpoints}
+\begin{lemma}\label{lem:strict}
+Suppose two type \(\D\) octants \(D_1,D_2\) have disjoint interiors
+and their ranges lie in a common interval of length \(3\).
+Writing their traces in that interval as \(I_i=[l_i,r_i]\), we have
+\begin{equation}\label{eq:strict}
+ \max\{|l_1-l_2|,|r_1-r_2|\}>1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Translate the interval to \([0,3]\). By Lemma~\ref{lem:anti}, choose
+\(v\in D_1\) with \(-v\in D_2\). Neither octant contains the north
+pole, so neither point is a pole. Interchanging indices if necessary,
+take \(v\) in the closed northern hemisphere. With \(\alpha,\beta\)
+the respective longitudes of \(v,-v\) in \([0,3]\), Lemma~\ref{lem:int}
+gives
+\[
+ |\beta-\alpha|=2,\qquad \alpha\in[l_1,r_1],\qquad
+ \beta\in[r_2-1,l_2+1].
+\]
+At least one of the last two inclusions is strict at both ends.
+If \(v\) is strictly north, its horizontal projection has positive
+inner product with the horizontal projections of both southern
+vertices of \(D_1\), so \(l_1<\alpha<r_1\).
+If \(v\) is equatorial, so is \(-v\). Since \(r_2-l_2<1\),
+\[
+ r_2-1<l_2\le\beta\le r_2<l_2+1,
+\]
+even when \(l_2=r_2\). In either case
+\begin{equation}\label{eq:double}
+ r_2-1-r_1<\beta-\alpha<l_2+1-l_1.
+\end{equation}
+The value \(2\) gives \(l_2-l_1>1\), and the value \(-2\) gives
+\(r_1-r_2>1\). This proves \eqref{eq:strict}.
+\end{proof}
+
+\subsection{A single south polar octant}
+\begin{lemma}\label{lem:south}
+In the packing of seven octants, if \(a\ge2\) and \(b=1\), then \(d\le2\).
+\end{lemma}
+\begin{proof}
+Place the south polar interval at \([3,4]\). Every type \(\D\)
+range lies in \([0,3]\). By \eqref{eq:int}, its trace satisfies
+\begin{equation}\label{eq:lr}
+ 0\le l\le2,\qquad 1\le r\le3,\qquad 0\le r-l<1.
+\end{equation}
+No two traces can be nested, since then both endpoint distances
+would be less than \(1\), violating Lemma~\ref{lem:strict}.
+Thus we can order both endpoint sequences strictly increasingly
+at once. At every step at least one sequence increases by more
+than \(1\). Each can do so at most once by \eqref{eq:lr}, so \(d\le3\).
+
+Suppose \(d=3\). Each sequence must have one such increase.
+If \(r_2-r_1>1\) and \(l_3-l_2>1\), then \(r_2>2\) and \(l_2<1\),
+contradicting \(r_2-l_2<1\). Hence
+\begin{equation}\label{eq:jumps} l_2-l_1>1,\qquad r_3-r_2>1.\end{equation}
+It follows that \(l_1<1,\ l_2>1,\ r_2<2,\ r_3>2\) and
+\[
+ r_3-l_1=(r_3-r_2)+(r_2-l_2)+(l_2-l_1)>2.
+\]
+The first and third traces have positive length. The north polar
+intervals must avoid their interiors, leaving only
+\[
+ [r_1,l_3]\quad\text{of length at most }1,\qquad
+ [r_3,4+l_1]\quad\text{of length less than }2.
+\]
+Each gap accommodates at most one north polar interval. Since
+\(a\ge2\), we have \(a=2\) and the first gap has length \(1\).
+Thus \(r_1=1,\ l_3=2\), and the north polar intervals are
+\begin{equation}\label{eq:remain}
+ [1,2],\qquad [w,w+1],\qquad r_3\le w\le3+l_1.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.12cm,y=1.04cm,font=\small,line cap=round]
+ \foreach \t in {1,2,3.07,4.07,5}{\draw[dashed,rulecol,thin](\t,-.5)--(\t,1.15);}
+ \foreach \t in {0,1}{\draw[rulecol,thin](0,\t)--(5.17,\t);}
+ \foreach \l/\r/\n in {.25/1/I_1,2/2.75/I_3,4.25/5/I_1+4}{
+   \draw[warm,line width=2.1pt](\l,1)--(\r,1)node[midway,above=3pt]{\(\n\)};
+   \fill[warm](\l,1)circle(1.75pt);\fill[warm](\r,1)circle(1.75pt);}
+ \fill[warm](1.5,1)circle(1.9pt)node[above=3pt]{\(I_2\)};
+ \foreach \t/\n in {.25/l_1,1/1,2/2,2.75/r_3,4.25/4+l_1,5/5}{
+   \node[below,inner sep=2pt] at (\t,1){\(\n\)};}
+ \foreach \l/\r in {1/2,3.07/4.07}{
+   \draw[cool,line width=2.1pt](\l,0)--(\r,0);
+   \fill[cool](\l,0)circle(1.75pt);\fill[cool](\r,0)circle(1.75pt);}
+ \foreach \t/\n in {1/1,2/2,3.07/w,4.07/w+1,5/5}{
+   \node[below,inner sep=2pt] at (\t,0){\(\n\)};}
+ \draw[petrol,thin,<->](2,-.52)--(3.07,-.52);
+ \draw[petrol,thin,<->](4.07,-.52)--(5,-.52);
+ \node[warm,left] at (0,1){Traces};
+ \node[cool,left] at (0,0){North};
+\end{tikzpicture}
+\caption{Necessary positions if \(d=3\). The middle trace is shown
+as a singleton. Arrows indicate the gaps between north polar intervals.}
+\end{figure}
+
+Any range \(J\) of type \(\U\) or \(\C\) must fit in \([2,w]\)
+or \([w+1,5]\). Since \(2<r_3\le w\le3+l_1<4\), both gaps have
+length less than \(2\). Hence the trace \(I=[l,r]\) has positive
+length, and \(J=[r-1,l+1]\) holds for both types, including
+\(r-l=1\) for type \(\C\).
+
+If \(J\subseteq[2,w]\), then
+\[
+ 2\le l\le w-1\le2+l_1<r_3,
+\]
+so the interiors of \(I\) and the third trace \([2,r_3]\) intersect.
+If \(J\subseteq[w+1,5]\), then
+\[
+ 4+l_1<r_3+2\le w+2\le r\le5,
+\]
+so the interiors of \(I\) and the translated first trace
+\([4+l_1,5]\) intersect. Both are impossible. Hence \(u=c=0\),
+giving only \(a+b+d=2+1+3=6\) octants, contrary to \eqref{eq:total}.
+\end{proof}
+
+\section{Four octants tile a hemisphere}\label{sec:tile}
+By \eqref{eq:ab}, \eqref{eq:counts} and Lemma~\ref{lem:south},
+\(a+u\le3\) and \(b+d\le3\). Together with \eqref{eq:total} and
+\eqref{eq:cc}, these inequalities yield \(1\le c\le2\).
+We identify equatorial points with their longitudes.
+
+\subsection{One octant of type C}
+Now \(a+u=b+d=3\). Denote the unique type \(\C\) octant by \(C\).
+
+\partcase{Case 1: \(a=3\)}
+The three north polar intervals and the trace of \(C\) cover the
+equator. Take the latter to be \([0,1]\) and the former to be
+\([1,2],[2,3],[3,4]\). Every type \(\D\) trace is a singleton,
+so \(d_0=d=3-b\). By \eqref{eq:poles}, \(b+2(3-b)\le4\), hence
+\(b\ge2\).
+
+If \(b=3\), the south polar intervals must occupy the same three
+unit intervals. Four octants have vertex \(2\). If \(b=2\), then
+\(d=1\). By the southern version of Corollary~\ref{cor:adj},
+the south polar octants share vertex \(-m\), where \(m\) is the
+equatorial vertex of \(C\). Its longitude is \(0\) or \(1\), so
+\(-m\) has longitude \(2\) or \(3\). Either is shared by two
+north polar octants.
+
+\partcase{Case 2: \(a=b=2\)}
+Here \(u=d=1\). Apply Corollary~\ref{cor:adj} on both sides.
+Both applications give the same equatorial vertex \(m\) of \(C\),
+so all four polar octants have vertex \(-m\).
+
+\partcase{Case 3: \(a=2,\ b=1\)}
+Here \(u=1,\ d=2\). By Corollary~\ref{cor:adj}, we may take the
+equatorial vertex of \(C\) to be \(0\) and, reversing orientation
+if necessary, its range to be \([0,1]\). The two north polar
+intervals are \([1,2],[2,3]\).
+
+Any positive-length type \(\D\) trace must lie in \([-1,0]\).
+If both have positive length, both ranges lie in \([-2,1]\) and
+the two left endpoints and the two right endpoints of the traces
+each differ by at most \(1\), contradicting Lemma~\ref{lem:strict}.
+Two singletons violate \eqref{eq:poles}. Thus the traces are
+\[
+ [l,r]\subseteq[-1,0],\quad l<r,\qquad \{t\}.
+\]
+Lift the gap left by the south polar interval to \([k,k+3]\)
+containing \([0,1]\). The range \([r-1,l+1]\) also contains \(0\),
+so it has this same representation in the lift, since the gap
+is shorter than a full turn. Choose the lift of \(t\) for which
+\([t-1,t+1]\subseteq[k,k+3]\). We obtain
+\[
+ -2\le k\le r-1\le-1,\qquad k+1\le t\le k+2,\qquad -1\le t\le1.
+\]
+Lemma~\ref{lem:strict} gives \(\max\{|t-l|,|t-r|\}>1\). Only
+\(t-l>1\) is possible, so \(0<t\le1\). If \(t<1\), this point
+is interior to \(C\). If \(t=1\), it is interior to an edge of \(C\).
+A short meridional step south stays on that edge but enters the
+interior of the singleton-trace octant by the argument of
+Lemma~\ref{lem:semi}. Both alternatives violate \eqref{eq:closure}.
+
+\subsection{Two octants of type C}
+Equations \eqref{eq:ab} and \eqref{eq:cc} give \(a=2\). The two
+north polar intervals and the two type \(\C\) traces tile the
+equator. Hence \(u=u_0,\ d=d_0\), and \eqref{eq:poles} and
+\eqref{eq:total} give
+\[
+ u\le1,\qquad d\le1,\qquad b+u+d=3.
+\]
+
+\partcase{Case 1: \(b=2\)}
+Here \(u+d=1\). Apply Corollary~\ref{cor:adj} on the side with a
+type \(\U\) or \(\D\) octant. Its two polar intervals are adjacent,
+and the type \(\C\) intervals bisect the remaining semicircle.
+The opposite polar intervals must avoid the interiors of both
+type \(\C\) intervals, so they bisect the same semicircle as the
+first polar pair. Its midpoint is a vertex of all four polar octants.
+
+\partcase{Case 2: \(b=1\)}
+Here \(u=d=1\). By Corollary~\ref{cor:adj} in the north, the
+type \(\C\) octants share an equatorial vertex \(m\). Set its
+longitude to \(0\). Their intervals are \([-1,0],[0,1]\).
+The type \(\U\) range has length \(2\), so it is \([-1,1]\)
+and its equatorial vertex is also \(m\).
+
+Let \(t\in[-1,3)\) be the longitude of the type \(\D\) equatorial
+vertex. Its range is \([t-1,t+1]\). If \(0<|t|<1\), this vertex
+is interior to a type \(\C\) octant. For \(t=\pm1\), a short step
+south remains on an edge of a type \(\C\) octant while entering
+the type \(\D\) interior, as above. This leaves \(t=0\) or
+\(1<t<3\). In the latter case the south polar octant must occupy
+a unit interval in \([1,3]\) avoiding \((t-1,t+1)\). The available
+lengths on the two sides are
+\[
+ \max\{t-2,0\},\qquad\max\{2-t,0\},
+\]
+both less than \(1\). Therefore \(t=0\). The two type \(\C\) octants
+and the type \(\U\) and \(\D\) octants share vertex \(m\).
+
+\subsection{Completion of the proof}
+In every case four octants have a common vertex \(p'\), so they
+tile \(H_{p'}\) by Section~\ref{sec:pole}. If another octant had
+a point strictly inside that hemisphere, it would also have interior
+points there. Choosing such a point off the finitely many tiling
+edges would violate disjointness of interiors. The other three
+octants therefore lie in \(H_{-p'}\). Together with
+Section~\ref{sec:value}, this proves the Main Theorem.
+\hfill\qedsymbol
+
+
+\section{The three octants in the opposite hemisphere}\label{sec:other}
+Fix a tiled hemisphere \(H_{p'}\) as above, put \(q=-p'\), and
+denote the remaining octants by \(S_1,S_2,S_3\). By
+Lemma~\ref{lem:pole} all three contain \(q\). In fact,
+\[
+ S_1\cap S_2\cap S_3=\{q\}.
+\]
+Otherwise the three would contain the entire short arc from \(q\) to
+another common point. Take a point of that arc distinct from all
+vertices. By \eqref{eq:closure} it must be interior to an edge of
+each octant, giving three angles of \(180^\circ\) there. This is
+impossible. Lemma~\ref{lem:pole} now shows that \(H_q\) is the
+unique closed hemisphere containing these three octants.
+
+\subsection{Classification for a fixed tiled hemisphere}
+\begin{prop}
+Either all three octants have vertex \(q\), or two have vertex \(q\)
+and the third has \(q\) in the relative interior of an edge.
+The following descriptions give all packings in the two cases.
+\end{prop}
+\begin{proof}
+If \(q\) is interior to an edge of \(k\) octants, it is a vertex
+of the other \(3-k\), by \eqref{eq:closure}. Thus
+\[
+ (3-k)\,90^\circ+k\,180^\circ\le360^\circ,
+\]
+so \(k\in\{0,1\}\).
+
+\partcase{Three vertices}
+Each octant occupies a longitude interval of \(90^\circ\). In cyclic
+order, the gaps \(g_1,g_2,g_3\) between consecutive intervals satisfy
+\(g_i\ge0\) and \(g_1+g_2+g_3=90^\circ\). Conversely, any such gaps
+and any starting longitude for the first interval give a packing.
+
+\partcase{Two vertices and an edge}
+Take \(q=(0,0,-1)\) and denote the coordinate vectors by \(e_x,e_y,e_z\).
+The vertex opposite the edge through \(q\) is perpendicular to \(q\),
+so we may take it to be \(v_1=-e_y\). At \(q\) the third octant occupies
+the entire half-plane of directions with \(y\le0\). The other two
+right angles must be adjacent and bisect the complementary half-plane.
+The first two octants are therefore
+\[
+ T(q,e_y,e_x),\qquad T(q,e_y,-e_x).
+\]
+The remaining vertices \(v_2,v_3\) of the third octant are orthogonal
+in the \(xz\)-plane, and \(q\) lies strictly between them on their
+short arc. Labeling them so that \(v_2\) has positive first coordinate
+gives
+\[
+ v_2=(\cos\alpha,0,-\sin\alpha),\qquad
+ v_3=(-\sin\alpha,0,-\cos\alpha),\qquad 0<\alpha<90^\circ.
+\]
+Conversely, for each such \(\alpha\),
+\(q=\sin\alpha\,v_2+\cos\alpha\,v_3\).
+The third octant lies in \(y\le0,\ z\le0\), so its interior misses
+the first two. Either construction can be combined with any tiling
+of \(H_{p'}\) by four octants.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1,font=\small,thick,line join=round,line cap=round]
+\begin{scope}[shift={(-3.35,0)},scale=1.27]
+ \fill[cool!14] (0,0)--(1,0) arc[start angle=0,end angle=90,radius=1]--cycle;
+ \fill[petrol!19] (0,0)--(0,1) arc[start angle=90,end angle=180,radius=1]--cycle;
+ \draw[slate,thin] (0,0) circle (1);
+ \draw[cool] (1,0) arc[start angle=0,end angle=180,radius=1]--(1,0);
+ \draw[cool] (0,0)--(0,1);
+ \filldraw[fill=warm!16,draw=warm] (-.5,0) arc[start angle=180,end angle=270,x radius=.5,y radius=1]
+ arc[start angle=270,end angle=360,x radius=.8660254,y radius=1]--cycle;
+ \fill[ink] (0,0)circle(1.5pt)node[below,inner sep=4pt]{\(q\)};
+ \fill[cool] (0,1)circle(1.35pt)node[above,inner sep=2pt]{\(e_y\)};
+ \fill[warm] (0,-1)circle(1.35pt)node[below,inner sep=2pt]{\(v_1\)};
+ \fill[warm] (-.5,0)circle(1.35pt)node[above,inner sep=2pt]{\(v_3\)};
+ \fill[warm] (.8660254,0)circle(1.35pt)node[above left,inner sep=2pt]{\(v_2\)};
+\end{scope}
+\begin{scope}[shift={(3,0.97)},scale=1.82]
+ \draw[slate,thin] (-1,0) arc[start angle=180,end angle=360,radius=1];
+ \draw[slate,thin] (-1.1,0)--(1.15,0)node[right]{\(x\)};
+ \draw[slate,dashed,thin] (0,0)--(0,-1);
+ \draw[slate,thin] (-30:1)--(0,0)--(-120:1);
+ \draw[petrol,thin] (.43,0) arc[start angle=0,end angle=-30,radius=.43];
+ \node[petrol] at (-15:.60){\(\alpha\)};
+ \draw[warm,very thick] (-120:1)arc[start angle=-120,end angle=-30,radius=1];
+ \fill[ink](0,0)circle(1.1pt)node[above,inner sep=2pt]{\(O\)};
+ \fill[ink](0,-1)circle(1.5pt)node[below,inner sep=4pt]{\(q\)};
+ \fill[warm](-120:1)circle(1.35pt)node[below left,inner sep=1.5pt]{\(v_3\)};
+ \fill[warm](-30:1)circle(1.35pt)node[below right,inner sep=1.5pt]{\(v_2\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The second case with \(\alpha=30^\circ\). Left, orthogonal
+projection onto the \(xy\)-plane. Right, the semicircular section
+in the \(xz\)-plane. The pole \(q\) lies strictly inside the edge
+from \(v_2\) to \(v_3\).}\label{fig:tilt}
+\end{figure}
+
+\subsection{Changing the tiled hemisphere}
+Any four octants tiling a hemisphere contain its pole by
+Lemma~\ref{lem:pole}. The angle count forces that pole to be a vertex
+of all four. In the second case above the only equatorial vertex
+repeated among \(S_1,S_2,S_3\) is \(e_y\). Thus, apart from \(p'\), only \(e_y\)
+can be a vertex common to four octants.
+
+If \(e_y\) is an equatorial vertex of the original tiling, exactly
+four octants have that vertex. Choosing \(H_{e_y}\) as the tiled
+hemisphere leaves two octants from the original tiling and the
+tilted octant, all with vertex \(-e_y\). If the original equatorial
+vertices avoid \(e_y\), for instance if they are the four vectors
+\((\pm e_x\pm e_y)/\sqrt2\) with independent signs, no other tiled
+hemisphere is available. In this example the remaining three
+octants share the pole but have no common vertex.
+
+\subsection{The octahedral comparison in Conjecture~5.12}\label{sec:reading}
+Hass and Schlafly compare the decomposition with an octahedron
+with one face removed and then describe a motion about the pole in
+that example \cite[Section~5.5, p.~30]{HS}. We interpret the structural
+assertion as the hemisphere decomposition in the Main Theorem.
+Two further questions arise. Can one always choose the tiled hemisphere
+so that the other three octants have a common vertex? Can one move
+these three octants continuously to obtain the octahedral example?
+
+\claim{A counterexample to the common-vertex condition}
+Take \(\alpha=45^\circ\) in the second case of Section~\ref{sec:other}
+and put \(p'=e_z\), \(q=-e_z\). Set
+\[
+ u=(e_x+e_y)/\sqrt2,\qquad w=(-e_x+e_y)/\sqrt2.
+\]
+Use the four octants \(T(p',\varepsilon u,\delta w)\) for independent
+signs \(\varepsilon,\delta\in\{-1,1\}\). In the opposite hemisphere use
+\[
+ T(q,e_y,\pm e_x),\qquad
+ T\bigl(-e_y,(e_x-e_z)/\sqrt2,(-e_x-e_z)/\sqrt2\bigr).
+\]
+The first two southern octants lie in \(y\ge0\) and their interiors
+have opposite signs of \(x\). The last lies in \(y\le0\) and has \(q\)
+as the midpoint of an edge. This packing is optimal. Its only vertex
+of multiplicity four is \(p'\). By the preceding subsection, no change
+of pole can make the three remaining octants share a vertex. Thus
+this stronger condition fails even if the decomposition may be
+chosen afresh.
+
+\claim{A deformation to the octahedral example}
+Keep the tiled hemisphere fixed. In the second case first decrease
+\(\alpha\) continuously to zero. The moving octant stays in
+\(y\le0,\ z\le0\) and acquires the vertex \(q\). In either case we now
+have three longitude intervals. Fix the start of the first and vary
+their cyclic gaps according to
+\[
+ ((1-r)g_1,\ (1-r)g_2,\ g_3+r(g_1+g_2)),\qquad 0\le r\le1.
+\]
+The gaps remain nonnegative and their sum is constant. Rotate the
+three consecutive intervals together about the polar axis until their
+endpoints coincide with the equatorial vertices of the fixed tiling.
+This yields the octahedron with one face removed. Each octant moves
+rigidly and the interiors stay disjoint throughout. The example above
+cannot reach this endpoint by axial rotations alone. Such rotations
+preserve the absence of the south pole among the tilted octant's
+vertices, whereas every southern face at the endpoint has that vertex.
+Section~\ref{sec:clock} gives the precise timing and rotation matrices.
+
+\claim{Corollary on path connectedness}
+The space of optimal packings of seven triangles is path connected
+modulo simultaneous rotations, permutations of the seven triangles
+and independent permutations of the vertices of each triangle.
+We use the quotient topology induced by the subspace topology on
+the ordered vertex arrays of optimal packings. The
+continuous motions above project to paths in the quotient. All endpoints
+represent the same point, since rotations of a regular octahedron act
+transitively on its faces. Concatenate one projected path with the
+reverse of another.
+
+\section{Formal verification of the Main Theorem and Section~8}\label{sec:lean}
+\subsection{Formal statement}
+The Lean~4 proof appears in
+\texttt{Seven-Unified.zip}. The root file \texttt{Seven.lean} proves
+\texttt{Seven.hass\_schlafly\_5\_12} with no hypotheses.
+Its type is \texttt{Seven.MainTheorem}.
+Write \(\mathcal A(v,\theta)\) for \texttt{Arrangement}, where \(v\)
+is a family of seven ordered triples of unit vectors, and put
+\(A=\{\theta:\exists v,\ \mathcal A(v,\theta)\}\). Write
+\(\mathcal T(v)\) for \texttt{SphericalTiles}. The statement is
+\[
+ \sup A=\pi/2\quad\land\quad \pi/2\in A\quad\land\quad
+ \forall v\,\bigl(\mathcal A(v,\sup A)\Rightarrow\mathcal T(v)\bigr).
+\]
+The separate theorem \texttt{Seven.optimal\_attained} states directly
+that \(\pi/2\) is the greatest element of \(A\).
+
+\claim{Vertices and angles}
+To distinguish an inner product from the pole \(q\) of
+Section~\ref{sec:other}, write \(s\) for the inner product of any two
+distinct vertices of one triangle. In the small-circle parametrization
+of \cite[Section~2]{HS}, the circumradius
+\(0<R<\pi/2\) gives
+\[
+ s=(3\cos^2 R-1)/2,\qquad \det G=(1-s)^2(1+2s)>0,
+\]
+where \(G\) is the vertex Gram matrix. Thus the linear independence
+required by \texttt{Arrangement} is automatic. Conversely, the common
+edge length gives the same \(s\) for all seven triangles, and independence
+gives \(-1/2<s<1\). For each triple set
+\[
+ c=\frac{\sum_i v_i}{\norm{\sum_i v_i}},\qquad
+ h=c\cdot v_i=\sqrt{(1+2s)/3}.
+\]
+The unit vectors \((v_i-hc)/\sqrt{1-h^2}\) have pairwise inner product
+\(-1/2\). This recovers three equally spaced points on a circle of
+spherical radius \(\arccos h\). The tangent vectors \(v_j-sv_i\)
+give \(\cos\theta=s/(1+s)\). Even if one admits the limiting hemisphere,
+seven such hemispheres cannot have disjoint interiors.
+
+\claim{Interiors and coverage}
+For vertices in a common open hemisphere, normalizing nonzero
+nonnegative combinations gives the spherical convex hull along short
+arcs. In \texttt{Seven/Sphere.lean}, \texttt{triangle\_interior}
+identifies the relative interior on the sphere with the strictly
+positive combinations on the sphere. Boundary contacts are allowed.
+
+The predicate \texttt{SphericalTiles} selects four distinct indices by
+an injection. It asserts pointwise equality of the union with \(H_p\)
+and containment of every other triangle in \(H_{-p}\). Any such \(p\)
+can be rotated to the north pole. Conversely, at equality each triangle
+is an octant. An octant in \(H_p\) meets the equator in at most a
+quarter-circle, since only equatorial vertices can occur with positive
+coefficient in a point of that intersection. Four octants covering the
+equator must therefore each have two equatorial vertices. Their third
+vertices all equal \(p\). This accounts for the explicit common vertex
+in the formal statement.
+
+\subsection{A parity proof of vertex incidence}
+The formal proof of Lemma~\ref{lem:key} uses the same selection as
+Section~\ref{sec:key} and replaces Euler's formula by parity. Under the negation of the lemma,
+\texttt{grid\_of\_failure} selects three red and three blue octants
+such that all nine red--blue pairs meet, none in a special overlap.
+Boundary contacts are allowed. Cutting planes, a center for each
+octant and a point in each intersection give two-segment paths for
+the nine edges of \(K_{3,3}\). Paths for edges without a common
+endpoint are disjoint. In particular, two intersections in different
+rows and columns cannot both force the same singleton contact.
+The separation conditions are open, so the auxiliary drawing can be
+put in general position.
+
+Let \(Q\) be an auxiliary vector and write \([abc]\) for the sign
+of \(\det(a,b,c)\). For a directed segment \(ab\) and a test point \(x\),
+put
+\[
+ (A,B,C,D)=([Qab],[Qax],[Qbx],[abx]).
+\]
+When \(A=B\ne C\), assign the pair of bits \((1,0)\) if \(A=D\)
+and \((0,1)\) otherwise. In all other cases assign \((0,0)\).
+These are the two functions in \texttt{Seven/Link.lean}.
+Orient each path from red to blue.
+For each path from the red vertex of row \(i\), test both segments
+against each of the two blue vertices other than its endpoint.
+Summing each bit modulo two over the three paths gives \(T_i,U_i\).
+The kernel checks the local identity \texttt{Parity.table} on the
+ten determinant signs of five vectors. For two distinct rows sum the
+separation identities over the six pairs of paths with distinct blue
+endpoints. Terms testing the opposite red endpoint cancel in pairs.
+For a single row the bend terms occur twice. The remaining sum is
+the parity of the number of equal pairs among the three signs
+\([QR_iB_j]\), where \(R_i\) is the red vertex and \(B_j\) runs over
+the blue vertices. This number is one or three. These computations give
+\[
+ i\ne k\ \Longrightarrow\ T_i=U_k,\qquad T_i\ne U_i
+\]
+in \texttt{GP.rows} and \texttt{GP.oddRow}. Hence
+\(T_1=U_2=T_0=U_1\), a contradiction. This proves
+\texttt{Seven.no\_grid} without formalizing the embedding and
+face count of Section~\ref{sec:key}.
+
+\subsection{The hemisphere decomposition}
+The theorem \texttt{Seven.chart\_realization} constructs the longitude
+data of Sections~\ref{sec:axis}--\ref{sec:tile} from the octants.
+When an octant crosses the equator, its trace can be chosen as
+\([0,1]\) in units of a right angle. Otherwise polar octants provide
+the reference directions. The construction retains singleton traces.
+The strict endpoint inequalities follow from
+\texttt{Polar.strict\_endpoints}. The file \texttt{Seven/Labels.lean}
+proves that concatenating the sorted lists preserves distinct indices.
+Thus the interval argument selects four distinct triangles.
+The resulting structure theorem is \texttt{Seven.optimal\_structure}.
+
+\subsection{Classification and rigidity}\label{sec:formal8}
+All names in this subsection belong to the namespace \texttt{Seven.Eight}.
+The pole argument of \texttt{Full} corresponds to \(p'\) in
+Section~\ref{sec:other}, with \(q=-p'\). The predicate requires only
+that the four selected triangles have union \(H_{p'}\).
+For an optimal packing, \texttt{cap\_iff} recovers their common vertex.
+The following assertions therefore apply to every choice of a tiled
+hemisphere.
+
+\claim{Uniqueness and classification}
+The theorem \texttt{both\_unique} identifies \(q\) both as the unique
+point common to the other three octants and as the pole of the unique
+closed hemisphere containing them. The theorem
+\texttt{complete\_classification} gives the two cases of
+Section~\ref{sec:other}.1. In the first, the three nonnegative gaps
+sum to a right angle. In the second, \(q\) is interior to an edge
+of the third octant and the tilt parameter \(0<s<1\) corresponds
+to \(\alpha=s\pi/2\). The theorems \texttt{any\_gaps} and
+\texttt{any\_tilt} realize every admissible choice of parameters.
+With the four tiles fixed, \texttt{arbitrary\_replacement} shows that
+a replacement triple gives a packing if and only if it has one of
+the two forms.
+
+\claim{Changing the pole}
+The theorem \texttt{Slant.poles} lists all possible poles of a tiled
+hemisphere in the tilted case. Theorem \texttt{Slant.rigid\_iff}
+gives the criterion in Section~\ref{sec:other}.2. For an injection
+\(L\) from four indices to seven, the strengthening \texttt{Strong}
+asks whether
+\[
+ \exists\,p',L\quad \mathrm{Full}(X,p',L)\ \land\ \mathrm{Shared}(X,L),
+\]
+where the shared vertex of the remaining three triangles may be
+any point on the sphere. The construction \texttt{counter\_model}
+realizes the \(45^\circ\) example of Section~\ref{sec:reading}.
+The theorem \texttt{rigidity\_counterexample} gives an optimal packing
+that satisfies the Main Theorem and fails \texttt{Strong}, ruling out
+every alternative choice of pole.
+
+\claim{An arbitrary tiling of the northern hemisphere}
+The theorem \texttt{north\_alone} starts with four octants with disjoint
+interiors whose union is the northern hemisphere. No extension to a
+packing of seven is assumed. For any three additional ordered
+orthonormal frames, the seven form a packing if and only if the three
+satisfy \texttt{Forms}. Together with the parameter realizations above,
+this proves the last assertion of Section~\ref{sec:other}.1.
+
+\claim{The precise example and the restrictions on rotation}
+The conclusion of \texttt{exact\_counter\_model} fixes the four northern starts \(1/2,3/2,5/2,7/2\) and the southern tilt
+\(1/2\), in units of a right angle. By \texttt{no\_reorientation}, if the
+original configuration and its image are packings, applying the same
+bijection to all vertices preserves the failure of \texttt{Strong}.
+In particular, rotating the whole packing cannot remove the obstruction.
+
+By \texttt{deleted\_south}, once four faces of an octahedron with one
+face deleted tile the northern hemisphere, each remaining face has
+the south pole as a vertex. Thus \texttt{axial\_obstruction} rules out
+a deformation by axial rotations alone. Indeed, keep the northern
+four fixed and apply any bijection fixing the south pole to the vertices
+of the tilted octant. If the resulting configuration is a packing, it
+cannot be the octahedral example.
+
+\subsection{The schedule and explicit rotations}\label{sec:clock}
+For every optimal packing and every choice of a tiled hemisphere,
+\texttt{timed\_motion} supplies a family \(G\) of labelled frames and a
+family \(R\) of rotations. The predicate \texttt{Timed} requires the
+initial vertices to agree label by label with the given packing. The
+four northern frames are fixed, and at every \(t\in[0,1]\) the packing
+remains optimal with the same hemisphere decomposition. Both
+\texttt{Clock} and \texttt{Rotates} refer to this same \(G\).
+Lean represents trajectories by continuous functions on the real line.
+Precomposing both the vertex paths and the rotation paths on \([0,1]\)
+with \(t\mapsto\min\{1,\max\{0,t\}\}\) extends them constantly beyond
+each endpoint without changing the motion on the interval.
+
+\claim{Global and local time}
+Choose longitudes so that the northern equatorial vertices have
+coordinates \(0,1,2,3\), measured in right angles. The initial
+configuration selects one row of the following table in \texttt{Schedule}.
+On each closed interval \([a,b]\) use the local parameter
+\(r=(t-a)/(b-a)\). The labelled frames agree at the joins.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccc}
+\hline
+Initial state & Remove tilt & Close gaps & Rotate together\\
+\hline
+Common vertex & Omitted & \([0,1/2]\) & \([1/2,1]\)\\
+One tilted octant & \([0,1/2]\) & \([1/2,3/4]\) & \([3/4,1]\)\\
+\hline
+\end{tabular}
+\end{center}
+Choose the orientation of the tilt coordinates once. While the tilt decreases to zero as \((1-r)\alpha_0\), the other two
+southern frames stay fixed. Choose the cyclic order once for the
+remaining motion. At the start of the closing stage, fix a real representative \(s\) of the first longitude and write
+\(g_i\ge0\) for the initial gaps, with sum \(1\). During the closing
+stage \texttt{OrderedRun} fixes the first start at \(s\) and prescribes
+the successive gaps
+\[
+ (1-r)g_1,\qquad (1-r)g_2,\qquad g_3+r(g_1+g_2).
+\]
+During the common rotation the starts are \(s+j-rs\), for
+\(j=0,1,2\). They finish at \(0,1,2\). At \(t=1\), \texttt{Deleted}
+requires a completing eighth octant. All eight use vertices from one
+orthonormal basis and its negatives, have pairwise disjoint interiors
+and have closed cones covering \(\R^3\).
+
+\claim{Rotations respecting the labels}
+Let the columns \(v_{nj}(t)\) of \(A_n(t)\) be the vertices of the
+\(n\)-th octant in their original order. The construction
+\texttt{rotationPath} gives
+\[
+ R_n(t)=A_n(t)A_n(0)^{\mathsf T},\qquad
+ R_n(t)v_{nj}(0)=v_{nj}(t).
+\]
+Orthonormality gives \(R_nR_n^{\mathsf T}=I\), so
+\((\det R_n)^2=1\). Since \(R_n(0)=I\), a negative determinant
+would force a zero by continuity and the intermediate value property.
+Thus each \(R_n\) is a continuous path in \(\mathrm{SO}(3)\), represented
+by Mathlib's \texttt{Matrix.specialOrthogonalGroup}. The four northern
+rotations are identically \(I\).
+
+Here common rotation is measured from the start \(a\) of the last
+stage. The three relative matrices \(R_n(t)R_n(a)^{\mathsf T}\) agree
+because the longitudes all change by \(-rs\). Indeed the corresponding
+axial rotation gives three continuous candidate vertices at mutual
+distance \(\sqrt2\), so continuous labels cannot switch between them.
+The cumulative rotations need not agree, and no shortest turn is required.
+
+After an initial tilt the last two stages use \(r=4t-2\)
+and \(r=4t-3\), respectively. Without a tilt they use \(r=2t\) and
+\(r=2t-1\). An arbitrary continuous change of time need not preserve
+these equalities for the labelled motion.
+
+\subsection{Synchronization and the quotient space}
+We first record three facts about labelled motion.
+In the module \texttt{Seven.MotionAudit}, the theorem \texttt{Audit.fixed\_label}
+shows that a continuous choice of a vertex of a continuously moving
+frame on the unit interval follows one fixed column.
+For a given labelled motion, \texttt{Audit.unique\_rotation} gives
+uniqueness of the matrices satisfying \texttt{Rotates}.
+The theorem \texttt{Audit.exact\_starts} recovers the starting longitudes
+from \texttt{OrderedRun}. During gap closure these have representatives
+\[
+ s,\qquad s+1+(1-r)g_1,\qquad s+2+(1-r)(g_1+g_2).
+\]
+At the join these agree with the initial values for the final rotation.
+
+\claim{Relative rotations}
+Let \(L\) select the four northern octants and set \(a=1/2\) in the
+common-vertex case and \(a=3/4\) in the tilted case.
+For every continuous labelled motion satisfying \texttt{Clock} and
+\texttt{Rotates}, the theorem \texttt{shared\_turn} proves
+\[
+ R_n(t)R_n(a)^{\mathsf T}=R_m(t)R_m(a)^{\mathsf T}
+ \quad(a\le t\le1,\quad n,m\notin\operatorname{im} L).
+\]
+Indeed, the left side equals \(A_n(t)A_n(a)^{\mathsf T}\).
+The three equatorial pairs are \((x,y)\), \((y,-x)\) and \((-x,-y)\) in cyclic order,
+up to column permutations. Fixed labels ensure that the relative
+maps agree on the polar vector and on both equatorial basis vectors.
+The proof of \texttt{synchronized\_iff} adds this identity to
+\texttt{Timed} using the very same \(G,R\), yielding \texttt{Synchronized}.
+
+\claim{The quotient topology}
+Give the subtype \texttt{Optimal} of optimal vertex arrays its subspace
+topology. The space \texttt{Moduli} has the quotient topology.
+By \texttt{orbit\_exact}, two arrays represent the same point precisely when
+\[
+ U X_{nj}=Y_{\sigma(n),\tau_n(j)}\quad\text{for all } n,j
+\]
+for one \(U\in\mathrm{SO}(3)\), one permutation \(\sigma\) of the seven
+triangles and a vertex permutation \(\tau_n\) for each triangle.
+To prove \texttt{deleted\_congruent}, complete each endpoint by its
+missing octant. Relative to that octant's frame, the eight octants
+realize the eight distinct sign triples. When matching the missing
+frames, interchange two target columns if necessary to obtain
+determinant \(+1\). Matching sign triples now pairs the seven remaining
+octants. Thus the paths given by \texttt{to\_deleted} end at the same
+quotient point. Reversing one path and concatenating proves
+\texttt{moduli\_path\_connected}.
+
+\newpage
+\subsection{Reproduction and scope}\label{sec:reproduction}
+The project uses Lean~4.29.0 with Mathlib v4.29.0 as its only direct
+external package. Extract \texttt{Seven-Unified.zip} and enter the
+directory containing \texttt{lakefile.toml}. For initial setup with
+elan, Git, Bash and network access, run \texttt{bash run.sh}. With
+dependencies and caches installed, run
+\begin{quote}\small\ttfamily
+lake build Seven.Unified\\
+lake env lean -DwarningAsError=true Check.lean\\
+lake env lean -DwarningAsError=true Audit.lean\\
+lake env lean -DwarningAsError=true Each.lean\\
+lake env bash verify.sh
+\end{quote}
+After the build, the three supplied Lean files print the combined
+statement and key definitions, audit the axiom dependencies jointly,
+and list them theorem by theorem, respectively. The last command
+recompiles the project in a temporary directory, repeats the audit
+and replays the declarations.
+
+\claim{Combined theorem}
+The module \texttt{Seven.Unified} exports a theorem with no
+additional hypotheses. Its name and axiom dependencies can be checked
+directly in Lean.
+\begin{quote}\small\ttfamily
+import Seven.Unified\\
+\#check Seven.Eight.unified\_result\\
+\#print axioms Seven.Eight.unified\_result
+\end{quote}
+The first two conjuncts retain the earlier \texttt{full\_result}.
+The next five correspond to the supplementary theorems of
+Section~\ref{sec:formal8}. Conjuncts eight and nine concern parameters and motion.
+The final six encode the results on labels, timing, synchronization
+and the quotient. In particular, \texttt{AllSynchronized} applies to every
+optimal packing and every choice of tiled hemisphere. The first name below belongs to
+\texttt{Seven} and the other project names to \texttt{Seven.Eight}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}ll@{}}
+\hline
+Conjunct & Content\\
+\hline
+\texttt{MainTheorem} & Optimal angle and hemisphere decomposition\\
+\texttt{SectionEight} & Classification, rigidity and deformation\\
+\texttt{IndependentNorth} & Extension of an arbitrary northern tiling\\
+\texttt{Reorientation} & Persistence of the counterexample under rotation\\
+\texttt{SouthVertex} & Southern vertices at the octahedral endpoint\\
+\texttt{AxisLimit} & Obstruction to axial rotations alone\\
+\texttt{ExactExample} & Specified northern longitudes and southern tilt\\
+\texttt{AllParameters} & Realization of every admissible parameter choice\\
+\texttt{AllMotions} & Schedule and rotations of Section~\ref{sec:clock}\\
+\texttt{FixedLabels} & Constant column index of a tracked vertex\\
+\texttt{UniqueRotations} & Uniqueness for a labelled motion\\
+\texttt{ExactStarts} & Starting longitudes in both stages\\
+\texttt{EveryTurn} & Relative rotations agree for every admissible run\\
+\texttt{AllSynchronized} & Existence of a synchronized motion\\
+\texttt{PathConnectedSpace Moduli} & Path connectedness of the quotient\\
+\hline
+\end{tabular}
+\end{center}
+
+\claim{Verification record}
+The 81 proof modules comprise 7,566 lines. The project was rebuilt
+from an empty build directory using cached, locked dependencies.
+A joint audit of all 480 explicitly declared theorems found only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The proofs use no \texttt{sorry}, additional axioms or
+\texttt{native\_decide}. LeanChecker replayed all 1,623 project
+declarations over the imported dependencies, including 1,124 theorem
+declarations counting generated auxiliary theorems. The replay did
+not extend to Mathlib itself. The file \texttt{verification.log} records
+the checks. The individual record \texttt{each.log} combines 453 earlier
+entries from unchanged modules with 27 new entries. To check just
+the latter, substitute \texttt{NewChecks.lean} for \texttt{Each.lean} above.
+
+The comparison with the original definitions in Section~\ref{sec:lean}.1
+remains a mathematical argument in this paper. The formal proof also
+uses separation, compactness and density results from Mathlib.
+
+\section*{Disclosure of AI contributions}
+The human participant identified the conjecture for investigation,
+specified the restrictions on methods, requested independent checks,
+and supplied earlier material and review comments. An earlier solution
+to a related problem on obtuse trihedral angles, supplied by the
+participant and attributed to Anthropic's Claude Opus 5.6, introduced the use of
+inscribed octants, antipodal copies, exceptional overlaps and planar
+graph bounds in this investigation.
+
+OpenAI's GPT-6.3 Astra developed the proof presented here, including the
+vertex incidence argument and the analysis of equality by longitude
+intervals. It drafted the Chinese manuscript, revised the arguments,
+prepared the figures, and translated and edited this English version.
+Three GPT-6.3 Astra subagents independently examined the proposed proof of
+the second assertion without access to the preceding conversation. Their reports
+identified the need to correct the singleton-trace case of
+Lemma~\ref{lem:int} and suggested details for the graph construction
+and the strict inequalities in Lemma~\ref{lem:strict}.
+
+The participant also supplied an assessment attributed to Google's Gemini 4 Neon.
+It suggested further clarifications and the two cases and tilted
+example in Section~\ref{sec:other}. GPT-6.3 Astra developed the accompanying
+proofs, including uniqueness of the containing hemisphere and the
+criterion for changing the pole. GPT-6.3 Astra also developed the deformation argument.
+
+GPT-6.3 Astra devised the determinant-sign parity argument and formalized
+the Main Theorem, the classification and the explicit motion in Lean~4.
+It wrote and debugged the verification scripts and ran the checks
+in a cloud environment. Three further GPT-6.3 Astra subagents independently
+compared the formal statement of Conjecture~5.12 with the original
+paper without access to the preceding conversation. A separate group of three GPT-6.3 Astra
+subagents, also without that context, independently compared
+Section~\ref{sec:other} with the Lean sources available at the time. Following
+their reports, GPT-6.3 Astra proved the five supplementary results,
+formalized the schedule and rotation paths, and reran the checks. Three other GPT-6.3 Astra subagents reviewed the motion statements. A review attributed to Anthropic's Claude Opus 5.6 suggested the simplification of Section~3 and the path connectedness corollary. GPT-6.3 Astra subsequently formalized the three motion checks,
+synchronization and path connectedness, combined the results and
+repeated the project audit and replay. The model designations in
+this disclosure follow the participant's account. The kernel check has the scope
+specified in Section~\ref{sec:reproduction}. Neither model review nor kernel verification replaces independent human peer review.
+
+\begin{thebibliography}{1}
+\bibitem{HS}
+J.~Hass and R.~Schlafly, \emph{Maximal polygonal packings on the sphere},
+preprint, 2026, \href{https://arxiv.org/abs/2612.01131v1}{arXiv:2612.01131v1}
+[math.MG], Section~5.5, p.~30.
+\end{thebibliography}
+\end{document}
